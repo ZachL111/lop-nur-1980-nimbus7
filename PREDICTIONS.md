@@ -268,3 +268,15 @@ GMS-1 stood over 140 E and took an infrared picture of the whole disc every thre
 ## Note, 24 December 2026: "best height" in the notes above
 
 This changes no rule. The first note on the position calls 11 km "the best height". That is the best of the heights where the rule of Test 1a looks, 8 to 11 km, and it is the edge of that window. Over all heights from 5 to 18 km, air from 17.5 km comes closest to the cloud (0.3 sigma), and air from 11 to 12.5 km and from 14.5 to 18 km ends within 2 sigma of it. The paper says this now. A reviewer pointed it out.
+
+## Addendum 8, 24 December 2026: a check of the one half in Test 2, fixed before it is worked out
+
+What was known: everything above, and the results of all five tests. The original NOAA-6 file of 02:57 UTC has been read, Test 2 is PASS, and the verdict is SUPPORTED. This addendum changes no rule, no ratio and no verdict. The ratio of Test 2 (0.95 / 0.50) rests on a guess: that nature would pass the test in one case of two, because a natural cloud would by then not have been there or not have been in the area. The images of Test 3 can check it. On many days two passes of Nimbus 7 show the region, about 104 minutes apart. Nobody has looked at this yet, except for the natural cloud of 28 October 1979, which both passes show.
+
+- Clouds: the 484 natural clouds of the moisture test (loosely isolated, 36 to 47 N, 76 to 112 E, ground below 3,000 m), without 16 October 1980.
+- A cloud counts if a pass of the same satellite 90 to 120 minutes earlier shows at least 80 % of the area where the cloud would have been by then. The area is worked out as in Test 2: back along the ERA5 winds from 7 to 12 km, with the same errors of size, position and wind, the smallest area that holds 95 %, moved to where the earlier pass would show it. Only the horizontal wind is used.
+- The earlier image is judged by the rule of Test 2. Nature passes if the area holds no cold patch (15 K colder than the surroundings, 30 K at its coldest cell, 500 km2 inside the area) and at least 80 % of it is seen and not hidden (15 K colder than the surroundings or than usual).
+- Main number: the share of all these clouds that pass, with a 95 % range from whole days drawn again. The strictly isolated clouds are reported by themselves. They fit our cloud better, but there will be few of them.
+- In Test 2 the gap was 3.6 hours. If clouds come and go at a steady rate, the share of clouds that were already there falls as the power 3.6 / 1.7. This step is an assumption, and the result is given before and after it.
+- Reported next to the verdict: the probability with this share in place of 0.50, whichever way it goes.
+- Our expectation: nature passes in 30 to 60 % of the cases after 1.7 hours, and in 50 to 80 % after 3.6 hours. That would make the ratio of Test 2 smaller than 1.9 and the probability a little lower.
