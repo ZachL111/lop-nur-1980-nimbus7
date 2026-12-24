@@ -96,6 +96,11 @@ def main():
     wanted = {line.split("\t")[2] for line in (ROOT / "data" / "manifest" / "thir_files.tsv").read_text().splitlines() if line.count("\t") >= 2 and not line.startswith("#")}
     out["thir_files_wanted"] = len(wanted)
     out["thir_files_beside_ours"] = len(wanted - {p.name for p in (ROOT / "data" / "raw").iterdir()})
+    # the second estimate for Test 3: are its predicted areas as large as the real one?
+    areas = [float(r["area_km2"]) for r in csv.DictReader(open(RES / "extra_avhrr.csv"))
+             if r["set"] in ("TIROS-N_asc", "NOAA-07_asc") and float(r["seen"]) >= 0.90 and float(r["clear"]) >= 0.80]
+    out["trials_in_clear_scenes"], out["trial_area_km2"] = len(areas), float(np.mean(areas))
+    out["real_area_km2"] = next(a["area_km2"] for a in load("real_case")["areas"] if a["share"] == 0.9)
     v = load("verdict")
     if v.get("provisional"):
         q = v["provisional"]

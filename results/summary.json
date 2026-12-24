@@ -65,5 +65,8 @@
  },
  "thir_files_wanted": 155,
  "thir_files_beside_ours": 153,
+ "trials_in_clear_scenes": 678,
+ "trial_area_km2": 20022.566371681416,
+ "real_area_km2": 21600.0,
  "if_the_main_assumption_is_worse": 0.8356614626129828
 }
