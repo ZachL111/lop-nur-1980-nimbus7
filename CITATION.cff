@@ -6,8 +6,6 @@ abstract: "Data, programs, rules fixed in advance and paper. Preprint, not peer 
 authors:
   - family-names: Lewis
     given-names: Zachary
-version: 1.0.0
-date-released: 2026-12-24
 repository-code: "https://github.com/ZachL111/lop-nur-1980-nimbus7"
 license:
   - MIT

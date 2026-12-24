@@ -155,6 +155,6 @@ After all of this one more session, which had not seen the work either, got a cl
 
 What it confirms: the rebuild works, and the clone is unchanged afterwards. Its own odds agree with every row of Table 4, and the verdict follows from the rules under both readings of the HIRS rule. With its own program it counts 8 hits in 676 trials where we have 8 in 678. More than 20 rows from 15 sources agree with the source. Five more searches found no earlier report of this cloud.
 
-What it did not check: UNSCEAR, whose site refused it, and the tables of some other sources; how the extracts were cut from the original files; when the data were opened, which nobody outside can check; other operating systems.
+What it did not check: UNSCEAR, whose site refused it, the paper by Bauer and Gilmore, and the tables of seven other sources; how the extracts were cut from the original files; when the data were opened, which nobody outside can check; other operating systems.
 
 Its advice: publish as a preprint with the verdict undetermined, once the major points are corrected. The paper would be much stronger if the author ran Test 3 first.
