@@ -1,6 +1,6 @@
 test,name,result,key number,file
 1,Air: wind and moisture,UNCLEAR,air from 11 km ends 26 km (1.19 sigma) from the cloud; the moisture half has no data yet,results/test1_wind.json
-2,Image before the test (NOAA-6),UNCLEAR,"78 % of the search area seen at 02:57 UTC, 0 cold patches","results/test2_version7.json, results/test2_hirs.json"
+2,Image before the test (NOAA-6),UNCLEAR,"78 % of the search area seen at 02:57 UTC, 0 cold patches; with the rule for a second instrument exactly as first written: FAIL","results/test2_version7.json, results/test2_hirs.json"
 3,How often nature fools us,NO DATA,153 image files behind a free NASA login have not been fetched yet,
 4,Ozone downwind,NEUTRAL,+8.8 DU against a noise of 6.3 DU (1.4 sigma),results/test4_ozone.json
 5,Records of the time,PASS,"main cloud reported at 9.1 to 12.2 km two days later, aircraft found debris from 11.3 km up; no height is known for the first hours",results/test5_records.json

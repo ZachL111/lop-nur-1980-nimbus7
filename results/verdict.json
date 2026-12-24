@@ -8,7 +8,7 @@
   },
   "2": {
    "result": "UNCLEAR",
-   "key": "78 % of the search area seen at 02:57 UTC, 0 cold patches",
+   "key": "78 % of the search area seen at 02:57 UTC, 0 cold patches; with the rule for a second instrument exactly as first written: FAIL",
    "file": "results/test2_version7.json, results/test2_hirs.json"
   },
   "3": {

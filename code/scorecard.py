@@ -69,6 +69,8 @@ def tests():
             h = hirs["result_corrected"]
             r = "FAIL" if "FAIL" in (r, h) else "PASS" if "PASS" in (r, h) else r
             file += ", results/test2_hirs.json"
+            if hirs["result_as_written"] != h:
+                key += f"; with the rule for a second instrument exactly as first written: {hirs['result_as_written']}"
         out[2] = dict(result=r, key=key, file=file)
     if placebo is None:
         out[3] = dict(result="NO DATA", key="153 image files behind a free NASA login have not been fetched yet", file="", waiting=True)

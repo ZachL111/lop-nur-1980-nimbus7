@@ -14,10 +14,12 @@ Dark is cold. The orange cross is the place of the explosion, the orange dot is 
 
 This probability is provisional. It uses a stand-in for Test 3 and leaves out the moisture of the air. By the rules that we fixed in advance, no verdict other than undetermined is possible until Test 3 has its data. The assumption that moves the result most is the chance that such a cloud can still be seen after two hours. Nobody has measured it. If it is 0.1 instead of 0.3, 95 %<!--v verdict/provisional/central scale=100--> becomes 84 %<!--v summary/if_the_main_assumption_is_worse scale=100-->.
 
+One of our rules was faulty, the one for a second instrument in Test 2. Taken exactly as we first wrote it, Test 2 is a FAIL and the probability is 28 %<!--v verdict/provisional/hirs_rule_as_written/central scale=100-->, or 4 %<!--v verdict/provisional/hirs_rule_as_written/least scale=100--> with the least favourable assumptions. The paper says what was wrong with the rule and gives both results.
+
 | Test | Result | In short |
 |---|---|---|
 | 1. The air | UNCLEAR | Wind from a height of 11 km<!--v test1_wind/best/release_km--> ends 26 km<!--v test1_wind/best/miss_km--> from the cloud, which fits. The moisture of the air has not been looked at yet |
-| 2. The image before the test | UNCLEAR | Another satellite saw 78 %<!--v test2_version7/passes/1/areas/corrected/visible scale=100--> of the area before the test, and no cold cloud in it. Our rule asks for 80 % |
+| 2. The image before the test | UNCLEAR | Another satellite saw 78 %<!--v test2_version7/passes/1/areas/corrected/visible scale=100--> of the area before the test, and no cold cloud in it. Our rule asks for 80 %. With the faulty rule as first written: FAIL |
 | 3. How often nature makes such a cloud there | NO DATA | Waits for 153<!--v summary/thir_files_beside_ours--> files from NASA. On two other satellites it happened in 1.2 %<!--v extra_avhrr/sharp/afternoon/rate scale=100 digits=1--> of imagined tests |
 | 4. Ozone on the next day | NEUTRAL | No signal could be expected, and none was found |
 | 5. The records of the time | PASS | A news story put the main cloud at 9.1<!--v test5_records/main_layer_km/0 digits=1--> to 12.2 km<!--v test5_records/main_layer_km/1 digits=1--> two days later |
