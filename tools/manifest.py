@@ -61,7 +61,7 @@ def origin(p):
 
 def write():
     with cf.ThreadPoolExecutor(4) as ex:
-        ext = [p for p in sorted((DATA / "external").rglob("*")) if p.is_file() and p.parent != DATA / "external" and p.suffix not in (".part",) and ".tmp" not in p.name and not p.name.startswith(".")]
+        ext = [p for p in sorted((DATA / "external").rglob("*")) if p.is_file() and p.parent != DATA / "external" and p.suffix not in (".part",) and ".tmp" not in p.name and p.name != SUMS.name and not p.name.startswith(".")]
         if ext:
             with open(LIST, "w", newline="") as f:
                 w = csv.writer(f, delimiter="\t", lineterminator="\n")

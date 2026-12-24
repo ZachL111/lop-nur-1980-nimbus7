@@ -14,11 +14,11 @@
   {
    "test": "1b",
    "name": "1. Moisture",
-   "rules": "08:04:26",
-   "on_github": "08:04:40",
+   "rules": "14:25:39",
+   "on_github": "14:25:41",
    "opened": "waiting",
    "result": "waiting",
-   "rule_commit": "0dc17b7",
+   "rule_commit": "1ed30a6",
    "result_commit": null
   },
   {
@@ -56,10 +56,10 @@
    "name": "3. Look-alikes",
    "rules": "08:04:26",
    "on_github": "08:04:40",
-   "opened": "waiting",
-   "result": "waiting",
+   "opened": "14:18:05",
+   "result": "14:25:39",
    "rule_commit": "0dc17b7",
-   "result_commit": null
+   "result_commit": "1ed30a6"
   },
   {
    "test": "3b",
