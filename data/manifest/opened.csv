@@ -8,3 +8,4 @@ test,data,first opened (UTC),how we know
 3b,"AVHRR of October 1979, 1980 and 1981 (PATMOS-x 5.3), without 16 October 1980",2026-12-24T09:00:17,time stamp of the first file cut out of a download
 3,"Nimbus 7 THIR files of October 1979, 1980 and 1981",2026-12-24T14:18:05,time stamp of the first downloaded file
 1b,ERA5 humidity of 16 October 1980 at the cloud,2026-12-24T14:26:03,clock just before the first field was read
+2d,"NOAA-6 AVHRR of 16 October 1980, original orbit file of the 02:57 pass (EUMETSAT)",2026-12-24T17:39:37,clock printed just before the file was unpacked; its checksum had been pushed to GitHub at 17:39:28
