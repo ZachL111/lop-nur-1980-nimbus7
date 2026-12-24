@@ -54,8 +54,8 @@ def fetch(day):
 class SmallAir(winds.Air):
     """The same interpolation as winds.Air, fed from the small derived file."""
 
-    def __init__(self, day):
-        f = np.load(air_file(day))
+    def __init__(self, day, path=None):
+        f = np.load(path or air_file(day))
         self.lat, self.lon, self.p = f["lat"], f["lon"], f["p"][::-1]
         self.hours = [dt.datetime.fromisoformat(str(h)) for h in f["hours"]]
         self.t0 = self.hours[0]
@@ -67,7 +67,7 @@ class SmallAir(winds.Air):
 
     def _col(self, a, lat, lon):
         from scipy.ndimage import map_coordinates
-        y, x = (lat - self.lat[0]) / 0.25, (lon - self.lon[0]) / 0.25
+        y, x = (lat - self.lat[0]) / (self.lat[1] - self.lat[0]), (lon - self.lon[0]) / (self.lon[1] - self.lon[0])
         n = a.shape[-3]
         k = np.repeat(np.arange(n), len(lat))
         return map_coordinates(a, [k, np.tile(y, n), np.tile(x, n)], order=1, mode="nearest").reshape(n, len(lat))

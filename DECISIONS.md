@@ -17,3 +17,6 @@ Choices made without asking, with the reason. Times are UTC.
 | 24 Dec 2026 | The moisture ratio is measured on the placebo passes instead of assumed | Better than a guess, and fixed before the data were opened |
 | 24 Dec 2026 | The depth of the cloud (73 K) does not enter the verdict | How cold a test cloud should look after two hours is not known. The odds with it are reported separately |
 | 24 Dec 2026 | Commits carry no credit line for the AI tools; the paper has a section on how AI was used | The author's standing preference for commits, and the brief for the paper |
+| 24 Dec 2026 | Test 4 follows air from the cloud with ERA5 at 1 degree and one hour, with vertical motion, to local noon of 17 October | The small file can then be part of the repository. The wind error (200 km after a day) is far larger than what 1 degree leaves out |
+| 24 Dec 2026 | The expected ozone signal counts both the nitrogen dioxide that TOMS would mistake for missing ozone and the ozone that the explosion itself makes | Johnston (1976) shows that both happen, with opposite signs. The rule is therefore two-sided |
+| 24 Dec 2026 | ERA5 winds compared with eight balloon stations | It tests the assumed wind error of 2.5 m/s. The difference is 2.1 m/s per component between 200 and 400 hPa |
