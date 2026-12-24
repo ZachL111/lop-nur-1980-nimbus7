@@ -42,6 +42,16 @@
    "result_commit": "9983256"
   },
   {
+   "test": "2c",
+   "name": "2. NOAA-6, version 7",
+   "rules": "09:25:44",
+   "on_github": "09:25:46",
+   "opened": "09:25:55",
+   "result": "09:31:24",
+   "rule_commit": "6870cd2",
+   "result_commit": "b47dbfb"
+  },
+  {
    "test": "3",
    "name": "3. Look-alikes",
    "rules": "08:04:26",
@@ -49,6 +59,16 @@
    "opened": "waiting",
    "result": "waiting",
    "rule_commit": "0dc17b7",
+   "result_commit": null
+  },
+  {
+   "test": "3b",
+   "name": "3. Look-alikes, second estimate",
+   "rules": "08:58:38",
+   "on_github": "08:58:40",
+   "opened": "09:00:17",
+   "result": "waiting",
+   "rule_commit": "26a5072",
    "result_commit": null
   },
   {
@@ -67,9 +87,9 @@
    "rules": "08:04:26",
    "on_github": "08:04:40",
    "opened": "08:05:23",
-   "result": "waiting",
+   "result": "09:31:24",
    "rule_commit": "0dc17b7",
-   "result_commit": null
+   "result_commit": "b47dbfb"
   }
  ],
  "problems": []

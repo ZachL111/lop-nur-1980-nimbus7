@@ -2,7 +2,8 @@
 
     python code/scorecard.py        -> results/verdict.json, results/scorecard.csv
 
-The rules are those of PREDICTIONS.md. A test whose data have not arrived is marked WAITING, and then there is no verdict.
+The rules are those of PREDICTIONS.md. As long as Test 3 has no data the odds cannot be worked out by the rules. The verdict is then
+UNDETERMINED, and the odds with the look-alike rate of other satellites (Addendum 4) are shown as provisional.
 """
 import csv
 import json
@@ -51,14 +52,14 @@ def tests():
     if not wind["wind_fits"]:
         out[1] = dict(result="FAIL", key=key, file="results/test1_wind.json")
     elif moist is None:
-        out[1] = dict(result="WAITING", key=key + "; moisture needs the Test 3 images", file="results/test1_wind.json")
+        out[1] = dict(result="UNCLEAR", key=key + "; the moisture half has no data yet", file="results/test1_wind.json", waiting=True)
     else:
         out[1] = dict(result="PASS" if moist["result"] == "dry" else "UNCLEAR", key=f"{key}; at most {max([moist['rh_max_at_cloud']] + moist['along_path']):.0f} % humidity over ice, limit {moist['threshold']:.0f} %",
                       file="results/test1_wind.json, results/test1_moisture.json")
     seven = version_7(load("test2_version7.json"))
     t = orbit or seven or daily
     if t is None:
-        out[2] = dict(result="WAITING", key="", file="")
+        out[2] = dict(result="NO DATA", key="", file="", waiting=True)
     else:
         last = max(t["passes"], key=lambda p: p["pass_time"]) if t["passes"] else None
         r = t["result"]
@@ -70,13 +71,13 @@ def tests():
             file += ", results/test2_hirs.json"
         out[2] = dict(result=r, key=key, file=file)
     if placebo is None:
-        out[3] = dict(result="WAITING", key="needs 153 image files behind the NASA login", file="")
+        out[3] = dict(result="NO DATA", key="153 image files behind a free NASA login have not been fetched yet", file="", waiting=True)
     else:
         p = placebo["primary"]
         out[3] = dict(result=placebo["result"], key=f"{p['hits']} hits in {p['trials']} trials, {100 * p['rate']:.1f} % (95 % limit {100 * p['upper95']:.1f} %)", file="results/test3_placebo.json")
     z = ozone["cloud_8_12_km"]
     out[4] = dict(result=ozone["result"], key=f"{z['difference_17']:+.1f} DU against a noise of {z['noise']:.1f} DU ({z['sigma_17']:.1f} sigma)", file="results/test4_ozone.json")
-    out[5] = dict(result="WAITING", key="", file="") if records is None else dict(result=records["result"], key=records["key"], file="results/test5_records.json")
+    out[5] = dict(result="NO DATA", key="", file="", waiting=True) if records is None else dict(result=records["result"], key=records["key"], file="results/test5_records.json")
     gap = orbit is None and hirs is not None and t is not None and last["visible"] < 0.80          # does HIRS have a say?
     return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone, hirs=hirs if gap else None,
                      capped=gap and hirs["result_corrected"] == "PASS", other=load("extra_avhrr.json"))
@@ -106,9 +107,9 @@ def both(f, central_rate, upper_rate):
 def main():
     res, d = tests()
     out = dict(tests={str(k): v for k, v in res.items()}, visible=VISIBLE, inside=INSIDE)
-    waiting = [k for k, v in res.items() if v["result"] == "WAITING"]
+    waiting = [k for k, v in res.items() if v.get("waiting")]
     if waiting:
-        out["verdict"] = "WAITING"
+        out["verdict"] = "UNDETERMINED"
         out["waiting_for_tests"] = waiting
         # what the missing data could still do: the central probability for a range of hit rates
         table = []

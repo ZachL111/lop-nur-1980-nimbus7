@@ -1,0 +1,114 @@
+first,last,where,what_was_asked,language,result
+1,1,Web search,satellite image mushroom cloud Chinese atmospheric nuclear test Lop Nor photographed from space weather satellite,EN,"found: NSArchive EBB488 (KH-4/KH-4A photos of test SITE 8 and 20 Oct 1964, not cloud); SpaceFromSpace (KH-3/4A/7 site images)"
+2,2,Web search,"Vela satellite detected Chinese nuclear test Lop Nor bhangmeter optical flash 1980 1976 ""Chinese"" atmospheric detections list",EN,found: Apollo 8 story (27 Dec 1968 test) - walberque.substack.com 23 Dec 2026
+3,3,Web search,"nuclear explosion cloud visible in weather satellite imagery DMSP NOAA Nimbus Chinese test 1976 debris cloud ""satellite"" stratosphere Lop Nor",EN,again Apollo 8 only
+4,4,Web search,Nitarshan Rajkumar Apollo 8 photograph Chinese thermonuclear test ... AS08-16,EN,"found rh.deese.org, Wikipedia Operation 21-75, press (WION, Numerama, Express Gazette, NewsBreak/Daily Mail)"
+5,5,Web search,"Ankit Panda Nukesletter ""Apollo 8"" ...",EN,"found (panda.substack.com, post itself not found by address)"
+6,6,Web search,Nimbus-7 OR TIROS-N OR NOAA-6 satellite image 16 October 1980 ...,EN,nothing for 1980; Gupta 1995 S&GS (Landsat site images)
+7,7,Web search,"""Verifying If Apollo 8's Crew Saw China's 8th Nuclear Test From Space""",EN,nothing useful
+8,8,Web search,essai nucleaire chinois atmospherique vu par satellite ...,FR,"nothing on 1976/1980; Apollo 8 stories, fr.wikipedia 596 (KH-4 site photo)"
+9,9,Web search,kitayskiy yadernyy vzryv Lobnor snimok so sputnika ... Meteor,RU,"nothing on Meteor; Apollo 8 stories (naked-science, mail.ru); Gupta 1995 Russian version"
+10,10,Web search,1980年10月16日 核试验 卫星云图 蘑菇云 气象卫星 照片 ...,ZH,"nothing on satellite; (side: 163.com memoir of 16 Oct 1980 ""noon"" mushroom cloud)"
+11,11,Web search,中国 核実験 1980年10月16日 気象衛星 ひまわり 雲 写真 ...,JA,nothing on Himawari; (side: hiroshimapeacemedia Oct 1980 chronicle; yahoo.co.jp Nyomura article)
+12,12,Web search,Nimbus 4 BUV ozone satellite nuclear weapons tests ... Chinese test,EN,"found: Miller et al. 1974 NTRS 19750039894; Bauer & Gilmore 1975/76 with chapter ""Nimbus IV Records of the French and Chinese Tests of 1970 and Later"""
+13,13,Web search,GPS satellite nuclear detonation detection NAVSTAR 6 1980 first detected Chinese ...,EN,"nothing confirming; lead UNIDIR RP32, spaceacademy.net.au"
+14,14,Web search,"Bauer Gilmore ""Effect of atmospheric nuclear explosions on total ozone"" IDA P-1076 ...",EN,"record only (OSTI 4049892; Rev. Geophys. 13, 451, 1975; Wiley 403)"
+15,15,archive.org full-text (beta service),"""nuclear cloud"" ""Nimbus 4"" ozone ; ""Chinese nuclear test"" satellite photograph cloud Nimbus",EN,service refused (400) / timed out
+16,16,DTIC,,,site under maintenance on 2026-12-24 (landing page) - nothing could be opened there
+17,17,ROSAP (ntl.bts.gov),Effect of atmospheric nuclear explosions on total ozone,EN,403
+18,18,Web search,"""nuclear cloud"" satellite picture French nuclear test Mururoa 1970 Nimbus 4 ...",EN,nothing (KH-7 Mururoa site image only)
+19,19,Web search,"Vela satellites ""Chinese"" atmospheric nuclear tests recorded optical sensors 41 previous ...",EN,"found Wright & De Geer 2017 (S&GS 25), nuclearweaponarchive.org"
+20,20,Web search,"""Vela"" satellite ""Chinese"" nuclear test detected optical ... June 17 1967 ...",EN,"nothing public naming a 1967 detection; leads NSAEBB190, NSAEBB26"
+21,21,Web search,DMSP OR DAPP satellite photograph Chinese nuclear test cloud Lop Nor declassified ...,EN,nothing (KH-7 site images only)
+22,22,Web search,"satellite-observed ""nuclear"" explosion cloud ""Himawari"" OR ""GMS-1"" ... 核爆発雲",EN/JA,nothing on GMS; gave URL of Nukesletter post
+23,23,Web search,"SAGE satellite stratospheric aerosol 1980 ""Chinese nuclear"" test October 1980 lidar ...",EN,nothing that SAGE saw it; (side lead: Hirose & Povinec 2015 Sci Rep PMC4623714: 1980 test Pu injected in lower stratosphere)
+24,24,"OCR of NSAEBB190 docs 07, 09 (Ruina panel), 10 (DIA Mansfield/Hawkins), 12",grep Chinese/French/DMSP/TIROS,,nothing about Chinese tests seen by satellite
+25,32,Crossref API (query.bibliographic),"""Chinese nuclear test cloud satellite photograph""; ""nuclear explosion cloud observed by weather satellite""; ""satellite observation nuclear test cloud Nimbus""; ""Chinese atmospheric nuclear test satellite detection""; ""nuclear test ozone Nimbus BUV cloud""; ""satellite imagery mushroom cloud nuclear atmospheric test 1970s""; ""Vela satellite optical detection Chinese nuclear explosions""; ""Lop Nor satellite image atmospheric test crater Landsat""",EN,"nothing on a cloud picture. Side leads to other parts of this report: 10.2172/3366847 ""Yield Estimates of three Historical Atmospheric Nuclear Explosions at Lop Nor ..."" (2026); Gupta 1995 S&GS 10.1080/08929889508426423; Matzko 1994 10.1016/0013-7952(94)90002-7"
+33,43,NTRS API,"""Chinese nuclear test""; ""nuclear cloud satellite""; ""nuclear explosion cloud""; ""Chinese nuclear explosion satellite photograph""; ""Lop Nor""; ""nuclear weapons tests ozone satellite""; ""Nimbus nuclear test cloud""; ""bomb cloud ozone""; ""nuclear debris cloud satellite tracking""; ""Chinese atmospheric nuclear test 1980""; ""Skylab Chinese nuclear""",EN,"only NTRS 19750039894 (Miller et al. 1974, Nimbus 4 over a nuclear cloud, abstract)"
+44,44,Web search,"""Nimbus"" ""nuclear cloud"" three hours after detonation ozone IRIS BUV French test 1970 ...",EN,confirms: French thermonuclear test 1970 (Bauer & Gilmore abstract)
+45,49,archive.org advancedsearch (metadata),"title:(atmospheric nuclear explosions total ozone); title:(CIAP monograph); ""Chinese nuclear test"" AND satellite; title:(nuclear cloud) 1965-85; IDA P-1076",EN,nothing useful (CIA reading room items with no satellite cloud)
+50,50,Web search,"Bauer Gilmore 1975 ""French"" ""Chinese"" tests 1970 Nimbus IV BUV ...",EN,only headings (Wiley reprint: section on Nimbus IV records of French and Chinese tests)
+51,51,Web search,Landsat MSS image Lop Nor ... Gupta,EN,found Gupta 1995 S&GS 5:205-244: 27 June 1973 test found in Landsat-1 pair 12 June / 30 June 1973 (ground change)
+52,52,Web search,DSP/Defense Support Program Chinese atmospheric test 1970s Nurrungar,EN,nothing
+53,53,Web search,CIA PDB Chinese nuclear test satellite photography cloud/crater Hexagon 1973 1976,EN,nothing for 1970s; site images only
+54,54,Web search,卫星 拍摄 中国 大气层核试验 氢弹 爆炸 烟云 卫星云图 罗布泊 美国 气象卫星 1976-11-17 / 1967-06-17 / 1980-10-16,ZH,nothing on satellite pictures (H-bomb 1967 memoirs; caep.ac.cn 17 Jun 1967 burst 2960 m)
+55,55,Web search,返回式卫星 核试验场 罗布泊 拍摄 照片 核爆 效应 卫星遥感 1975 1976 1978 尖兵一号,ZH,"lead: 罗布泊核试验区自然环境变化的地球卫星观测分析 (engineering.org.cn 20080801001) - satellite remote sensing of the test area, abstract speaks of ""核爆现场动态材料"" (then opened); plus Chinese press on Apollo 8 (mirrormedia, blocktempo, sina)"
+56,56,Web search,Apollo 8 Chinese nuclear test photo other satellites images 1980 OR 1976 ... December 2026,EN,"only Apollo 8; McDowell on Vela (inference); hn.today, briev.ai, matrixnews"
+57,57,Web search,罗布泊核试验区自然环境变化的地球卫星观测分析 核爆现场 卫星影像 ...,ZH,"record: Hu Dongsheng (胡东生), Zhang Huajing et al., 中国工程科学 2008, 10(9):31-38; site answers HTTP 500 today"
+58,58,Web search,胡东生 张华京 罗布泊核试验区 地球卫星 核爆 图像 蘑菇云 OR 烟云,ZH,"same record; other pages: zhuanlan.zhihu.com/p/1925146665419015296 (从红山到爆心), brofive.net/?p=15583, wenxuecity 2006 commercial satellite pictures of site"
+59,59,Web search,気象衛星 核実験 雲 撮影 中国 核爆発 衛星写真 1976/1980/1970年代 ノア ランドサット 宇宙から キノコ雲,JA,"nothing on Chinese tests; lead world-fusigi.net/archives/9988776.html (nuclear test ""from space"" picture, source disputed in comments) (then opened)"
+60,60,Web search,Салют/Союз/Космос космонавты наблюдали китайский ядерный взрыв ...,RU,"nothing; Apollo 8 press only (science.focus.ua, naked-science.ru, virtualbrest.ru)"
+61,61,Wayback availability API,engineering.org.cn paper,,snapshot 2022-10-02 exists
+62,62,Web search,French test Mururoa satellite picture ATS-1/ATS-3/ESSA/Nimbus,EN,nothing
+63,63,Web search,photo satellite météorologique essai nucléaire français Mururoa ... vu de l'espace,FR,nothing (KH-7 site image 26 May 1967 only)
+64,64,Web search,Skylab astronauts observed/photographed Chinese test 27 June 1973,EN,nothing (Gupta/Landsat-1; Apollo 8)
+65,65,Web search,"""Nimbus"" ""Chinese nuclear"" explosion ozone decrease 1970/1973/1976 BUV/SBUV/TOMS Kondratyev/Angell/Krueger",EN,"leads: Atmos. Oceanic Optics 2022, 35, 402 (Nimbus-7, 1979 Vela event); Christie 1976 JGR 81, 2583 (Nimbus 4, tropical test, little change)"
+66,66,Web search,Chinese nuclear test 17 Nov 1976 cloud weather satellite tracked EPA ERDA,EN,nothing on satellites; EPA-520/5-77-002 found (then text-searched)
+67,67,Web search,Влияние ядерного взрыва на стратосферный озон Nimbus-7 TOMS 1979 Vela ... 16 октября 1980,RU,nothing on 1980
+68,74,Crossref API,"""satellite ozone nuclear explosion cloud observation""; ""Nimbus 4 BUV nuclear explosion ozone Chinese""; ""nuclear tests ozone satellite 1970 French Chinese total ozone""; ""Himawari GMS satellite nuclear explosion China cloud""; ""日本 気象衛星 中国核実験""; ""satellite nuclear explosion cloud visible imagery""; ""atmospheric nuclear explosion satellite observed cloud DMSP""",EN/JA,nothing useful
+75,75,Web search,Bauer Gilmore ... Chinese tests Nimbus IV nuclear cloud 14 Oct 1970 / 27 June 1973,EN,only records; new: Bauer 1979 JGR 84(C11) 6929 catalog of ozone perturbations; OSTI 7217664
+76,84,OSTI API,"q: 4049892; title: atmospheric nuclear explosions total ozone; ""Nimbus nuclear explosion ozone""; satellite ""nuclear cloud"" Nimbus; satellite photograph ""Chinese nuclear""; ""Chinese nuclear test"" satellite cloud; weather satellite Chinese nuclear test cloud 1976; satellite observation nuclear debris cloud Chinese test 1980; bhangmeter satellite Chinese test",EN,"records of Bauer & Gilmore (no full text); lead: 7339273 ""Satellite Ozone Analysis Center (SOAC)"" LLNL 1976 (then opened); rest nothing"
+85,85,Web search,NAS 1975 Long-term worldwide effects ... Nimbus French OR Chinese test ozone,EN,nothing directly; report readable at nap.edu 20139 (then tried)
+86,86,Web search,IONDS / NDS GPS Navstar 6 1980 ... Chinese test October 1980,EN,nothing on the test; lead: RAND MR-614 App. B GPS chronology (cs.cmu.edu copy)
+87,87,Page opened: en.wikipedia Operation 21-75,,,"page = 27 Dec 1968 test; caption Apollo 8 photo ""unknowingly capturing its nuclear fireball, identified in 2026""; no satellite"
+88,88,Page opened: en.wikipedia List of nuclear weapons tests of China,,,no satellite picture/detection; 16 Oct 1980 entry repeats Gupta 1995 time and place
+89,89,Web search,"October 1980 Chinese nuclear test ""satellite"" detected Energy Department ... Vela flash Aviation Week",EN,nothing (OSTI 5936155 thesis Arkansas fallout 16 Oct 1980; Wikipedia Operation 21-716)
+90,90,Web search,"Richelson ""Spying on the Bomb"" VELA satellite detected Chinese test ...",EN,"nothing public (NSAEBB200, NSAEBB190)"
+91,91,Page opened: nuclearweaponarchive.org/Safrica/Vela.html,,,"""41 similar detections"" (The Vela Incident, para 4) no reference, page does not name French or Chinese tests"
+92,92,HathiTrust full-text search,"""nuclear cloud"" Nimbus ozone Chinese ; ""Chinese nuclear test"" ""weather satellite""",EN,"403 (browser check), not pushed"
+93,93,Page opened: en.wikipedia Operation 21-716 (= 16 Oct 1980 test),,,"no satellite picture or detection mentioned; ref. Zhang 2025 pp.115-116, 136, 138"
+94,94,Web search,CIA readingroom Communist China nuclear test satellite photography after the test cloud crater NPIC ...,EN,"site images only. NOTE false lead: ""mushroom clouds in the image"" (NSArchive EBB488) is a drawing of flight paths, not a satellite picture."
+95,95,Web search,"Hui Zhang ""Untold Story ..."" satellite detection flash/cloud 16 Oct 1980",EN,only publisher pages (book itself not opened)
+96,96,Web search,Tiros/Nimbus/ESSA/Cosmos Soviet test Novaya Zemlya cloud seen from orbit,EN,"nothing; leads: LANL ""Witness from the Sky"""
+97,97,"CIA reading room site search (8 queries: ""chinese nuclear"" ""satellite photography"" cloud; ""chinese nuclear test"" vela satellite; ""lop nor"" ""nuclear cloud"" satellite; ""chinese nuclear test"" ""weather satellite""; ""lop nor"" detonation ""satellite photography"" crater; ""chinese nuclear"" ""october 1980""; ""nuclear cloud"" tiros; ""french nuclear test"" satellite photograph cloud)",,EN,search address redirects to the start page: no answer
+98,98,Web search,site:cia.gov readingroom Chinese nuclear test detected satellite VELA bhangmeter NID Oct 1980/Nov 1976/Dec 1978,EN,nothing
+99,99,Web search,核爆 卫星 首次拍到 ... 卫星云图 烟云 跟踪 气象保障 ... NOAA,ZH,nothing (Apollo 8 only)
+100,100,"HN Algolia API (Hacker News) stories/comments: ""Apollo 8 Chinese H-bomb""; ""nuclear test from space photo Lop Nur""; ""Chinese nuclear test 1980 satellite image""; ""nuclear explosion seen by weather satellite""; ""bhangmeter Chinese atmospheric test""",,EN,only the Deese link (22 Dec 2026)
+101,101,Web search,"""ERTS"" OR ""Landsat"" 1973/1974 image Chinese nuclear test site press",EN,nothing beyond Gupta 1995
+102,102,Web search,Кондратьев Никольский озон ядерные взрывы китайские испытания спутник Нимбус,RU,"general statements on Nimbus-4 and 1970 explosions, Nimbus-7 and 1979 Vela event; no Chinese test"
+103,103,Web search,"""Centaure"" 1974 OR ""Licorne"" 1970 ... ""satellite image"" cloud reconstruction Philippe Moruroa Files",EN,"nothing; S&GS 30 Philippe uses models, not satellite pictures (snippet)"
+104,104,Web search,"Vela satellite detected ""Chinese"" explosion 14 Dec 1978 / 15 Mar 1978 / 17 Sep 1977",EN,"Wright & De Geer again; lflank blog (""12 double flashes, French or Chinese""); Weiss ch.13 npolicy.org (then opened)"
+105,105,Web search,中国 核実験 衛星 探知 閃光 バンメーター ベラ衛星 1980年 ... アポロ8号,JA,nothing on Chinese tests besides Apollo 8; ja.wikipedia ヴェラ事件 (41 earlier double flashes)
+106,106,Web search,"""Vela"" bhangmeter ""Chinese"" ... number list De Geer Wright ...",EN,no list public
+107,107,Web search,Gemini/Mercury/Apollo 7/Skylab/Apollo-Soyuz astronauts saw nuclear explosion Chinese OR French,EN,nothing except Apollo 8
+108,108,Web search,"""nuclear test"" cloud Himawari/GMS/NOAA-6/TIROS-N ""October 1980"" ... Kyushu/Japan/Korea",EN,"nothing; OSTI 5936155, 6716897; UPI 18 Oct 1980 cites NOAA forecast, no satellite picture"
+109,109,"grep ""satellit"" over all press/report texts collected for this work (UPI of 1980 and others)",,,nothing on a satellite picture or detection of the 1980 test
+110,110,Web search,ESSA-7/ESSA-8/ATS-1 image 27 Dec 1968 Lop Nur cloud,EN,nothing
+111,111,Web search,photos of atmospheric nuclear tests taken from space list ...,EN,only Apollo 8
+112,117,"archive.org advancedsearch (title + description, for CIA files the description holds OCR text)","""perturbing influences on stratospheric ozone""; ""stratospheric ozone nuclear explosions Bauer""; ""Nimbus satellite nuclear cloud""; ""CIAP stratosphere perturbed""; ""Chinese nuclear cloud""; ""nuclear explosion satellite photography cloud""",EN,"leads: DTIC_ADA063650 (Bauer 1978 catalog, full text); CIA OAK supplement KH-9 mission 1207"
+118,126,archive.org advancedsearch (OCR text in description of CIA files),"""Lop Nor"" AND: ""nuclear cloud"" / ""ground zero"" satellite / ""KH-4"" / ""KH-9"" / ""KH-7"" / mushroom / VELA / photographic detonation / crater",EN,found: CIA-RDP78B04558A001500020015-8
+127,143,archive.org advancedsearch (CIA OCR),"""CHIC 4""; ""CHIC 5"" nuclear; ""CHIC 6"" nuclear; ""CHIC 8"" nuclear; ""CHIC-6""; ""CHIC-8""; ""Lop Nor nuclear test""; ""Lop Nor"" NPIC (38 files); ""Lop Nor"" ""nuclear test"" (51 files); ""Chinese nuclear test"" photography; Chinese ""nuclear cloud""; Chinese ""post-shot""; ""Lop Nor"" ""post-event""; ""Lop Nor"" ""atmospheric test"" satellite; ""Communist China"" ""nuclear cloud""; bhangmeter; satellite ""Chinese atmospheric test""",EN,found on ground effects only:
+144,151,archive.org advancedsearch (CIA OCR),"""Vela"" ""Chinese nuclear""; ""VELA"" ""Lop Nor""; title National Intelligence Daily 15-20 Oct 1980; ""nuclear test"" China 15-31 Oct 1980; ""satellite"" ""ground scarring""; ""nuclear test"" atmospheric Chinese satellite 1970-1981; President's Daily Brief 27-31 Dec 1968; PDB 17-21 Jun 1967",EN,nothing on clouds or flashes; PDB 28 Dec 1968 item 6 names no sensor
+152,152,Web search,Corona KH-4A June 1965 OR Nov 1966 Lop Nor ground scarring ... cloud still visible,EN,"Oct 1964 frames only; new pointers: github nicolegrajewski/nuclearimagery, Science Photo Library C019/6881, Smithsonian NASM-9A10641"
+153,166,archive.org advancedsearch (CIA OCR),"""GZ-2"" China (8); ""GZ-3"" China (2); ""GZ-4"" (7); ""GZ-5"" (5); ""GZ-1"" ""GZ-2"" (1); ""nuclear test site"" China NPIC (11); ""ground zero"" China NPIC (2); ""CHIU-HO-SHIH"" ""nuclear test"" (0); ""nuclear test site"" China ""KH-4"" (0); same ""KH-8"" (0); ""Shuang-cheng-tzu"" ""nuclear test site"" (5); ""1042-1"" ""Lop Nor"" (0); ""airdrop marker"" (4); ""Lop Nor"" OAK (22)",EN,"only the cables already known (Jun 1965, Dec 1966); no cloud"
+167,167,Web search,nicolegrajewski nuclearimagery github ... Lop Nur KH-9 KH-4B after atmospheric test 1967 1969 1973 cloud OR smoke OR burn scar,EN,nothing useful
+168,168,Web search,essai nucleaire chinois 16 octobre 1980 satellite detecte nuage ... Vela detection,FR,nothing on 1980 detection; Apollo 8 press; UPI 17 Oct 1980; moruroa.assemblee.pf page on Chinese tests
+169,169,Web search,Chinese atmospheric nuclear explosion ionospheric disturbance satellite beacon total electron content Faraday rotation ETS-2 OR ATS 1976 OR 1980,EN,nothing by satellite; Nature 218:155 (1968) is a ground VLF record of a June 1967 shot
+170,170,Web search,gamma-ray OR X-ray satellite detected Chinese test Oct 1980 OR Nov 1976 SMM/P78-1/ISEE-3/Ariel/HEAO,EN,nothing
+171,171,Web search,1980年10月16日 中国最后一次大气层核试验 美国卫星 探测到 闪光 维拉卫星 ... 70万吨,ZH,nothing on satellites
+172,172,Web search,中国 核爆発 電離層 静止衛星 電波 全電子数 じょう乱 1980年10月 OR 1976年11月 電波研究所,JA,nothing
+173,178,Crossref API,"six queries on ionosphere, beacon satellites, gamma-ray satellites and Chinese explosion",EN,nothing by satellite
+179,179,Web search,Barasch Light Flash Produced by an Atmospheric Nuclear Explosion LASL-79-84 Vela ... French Chinese,EN,nothing on Chinese tests
+180,180,Web search,Vela satellites detected atmospheric nuclear tests 1969-1980 by France and China ... last atmospheric 1980,EN,"blogs only (lflank; roninsgrips) say Vela followed French and Chinese tests; no list, no 1980"
+181,181,Web search,AFTAC history declassified satellite detected Chinese atmospheric test CHIC 1970s VELA ...,EN,NSArchive pages already known; no Vela record of a Chinese test
+182,184,OSTI API,Vela satellite Chinese atmospheric nuclear test; light flash atmospheric nuclear explosion satellite bhangmeter; bhangmeter satellite atmospheric nuclear explosion French Chinese,EN,"opened 10185731 (GPS detection system 1993, whole text searched), 2208758 (Heritage of Vela 2023), 1095885 (50 years since Vela 2013), 10176867 (CTB monitoring 1994), 10143735 (1993), 10193318 (CTBT handbook 1994): none says a satellite recorded a Chinese test"
+185,185,Web search,"""nuclear detonation detection"" satellites history ""last atmospheric"" nuclear test China 1980 detected GPS OR DSP OR Vela ...",EN,Sandia pages (opened): nothing on Chinese tests
+186,186,Web search,"Bauer Gilmore ""Nimbus IV Records of the French and Chinese Tests"" ...",EN,heading confirmed again as snippet; no text. Wiley refuses programs (403); OSTI 7217664 record opened (no Nimbus text)
+187,187,Web search,nuclear test cloud found in archived weather satellite image Nimbus infrared ... preprint 2024-2026,EN,nothing (ANuC arXiv 2612.26751 = ground films of US tests only)
+188,188,Web search,阿波罗8号 拍到 中国 氢弹 ... 其他 卫星 也拍到 ... 2026年12月,ZH,Apollo 8 only
+189,189,Web search,спутник сфотографировал облако ядерного взрыва ... другие снимки,RU,Apollo 8 only: science.mail.ru
+190,190,Web search,Виктор Булыбенко RST Space Аполлон-8 ... облако высота 16 км github,RU,naked-science: repository link
+191,191,Web search,github Apollo 8 Lop Nur nuclear cloud height wind analysis AS08-16-2653 ... Bulybenko,EN,known pages
+192,202,"GitHub repository search API, 11 queries (apollo 8 lop nur; apollo8 nuclear; AS08-16-2650; apollo-8 chic-8; apollo 8 hydrogen bomb; apollo 8 flash nuclear test; lop nur; lop nor nuclear; nuclear test cloud satellite; atmospheric nuclear test weather satellite; nuclear explosion satellite imagery historical)",,EN,found vbklgd/apollo8-chinese-nuclear-test and ankitpanda/Apollo8CHIC8; nothing for other tests or satellites
+203,203,Web search,"""ESSA-7"" OR ""ATS-1"" OR ""Nimbus 3"" 27 December 1968 satellite picture Lop Nur nuclear cloud Apollo 8 comparison reddit OR metabunk OR forum",EN,nothing beyond known pages
+204,204,Web search,"DMSP OR ""weather satellite"" photographed mushroom cloud Chinese nuclear test Lop Nor 1973/1974/1976/1980, Air Weather Service, debris tracking, declassified",EN,nothing; site pictures and Apollo 8 only
+205,205,Web search,"Bauer Gilmore 1975 ""Effect of atmospheric nuclear explosions on total ozone"", Nimbus IV BUV, French and Chinese tests, 14 October 1970",EN,"records, abstract and headings only"
+206,212,"Internet Archive catalogue, seven queries by title, author, report number and description for the Bauer and Gilmore report",,EN,no entry
+213,213,"Web-archive index, five addresses at DTIC and the US transport library where the report might be",,EN,no copy of the report
+214,214,Web search,"Nimbus-7 THIR infrared image of the nuclear explosion cloud, Lop Nor, 16 October 1980",EN,nothing
+215,215,Web search,Nimbus-7 TOMS or SBUV ozone decrease after the test of 16 October 1980,EN,nothing
+216,216,Web search,"SAM II, LIMS or SAMS on Nimbus-7 and a Chinese nuclear explosion, October 1980",EN,nothing; led to two NASA reports
+217,217,"NASA RP-1107 and RP-1140 (SAM II aerosol reports, April 1980 to April 1981), text searched for nuclear, weapon, bomb, China, Chinese, Lop Nor",,EN,no mention (they cover the polar regions only)
+218,218,Web search,"nuclear cloud found in the Nimbus-7, NOAA-6 or GMS-1 archive, papers of 2025 and 2026",EN,nothing
+219,219,"OSTI search and text search of HASL-294, HASL-298, HASL-328 and EML-356 (stratosphere after Chinese tests, 1975 to 1979) for satellite, visual, photograph",,EN,nothing by satellite; one sighting from an aircraft (17 November 1976)
+220,220,"LA-9381-PR, EML-427 and UCRL-95497, text searched for Chinese, Lop Nor, October 1980",,EN,nothing on this test

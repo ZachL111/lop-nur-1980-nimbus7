@@ -1,14 +1,14 @@
 {
  "image_after_test": "2 h 04 min",
- "sample_km_along_track": 14.267657072872165,
- "sample_km_along_scan": 41.512319907061745,
+ "sample_km_along_track": 14.412330271667656,
+ "sample_km_along_scan": 42.76413227559216,
  "surroundings_minus_coldest": 68.609375,
- "cloud_km": 128.56245743595966,
- "cloud_bearing": 117.96672519282552,
- "cloud_lat": 40.16905429802311,
- "cloud_lon": 90.98738787526784,
- "cloud_speed_m_s": 17.314016251910303,
- "patch_across_km": 85.93479713983122,
+ "cloud_km": 145.40219862226036,
+ "cloud_bearing": 111.91642083764306,
+ "cloud_lat": 40.21998469375515,
+ "cloud_lon": 91.23982440486976,
+ "cloud_speed_m_s": 19.581891014049237,
+ "patch_across_km": 92.3618154310838,
  "gap_start": "04:08",
  "gap_end": "04:54",
  "gap_covers_minutes_after": 23.921666666666667,
@@ -18,33 +18,42 @@
  "wind_9.5": {
   "km": 104.39789023478875,
   "bearing": 130.70681391981188,
-  "sigma": 1.5666586590287663,
-  "miss_km": 35.34316975337836
+  "sigma": 2.5496948009528273,
+  "miss_km": 57.50245474245935
  },
  "wind_11": {
   "km": 137.66239186348662,
   "bearing": 123.19761869945349,
-  "sigma": 0.7378370945746868,
-  "miss_km": 16.082722493952257
+  "sigma": 1.1903475879584549,
+  "miss_km": 26.21313711519585
  },
- "within_2_sigma_from": 9.5,
- "within_2_sigma_to": 11.5,
- "worst_12_16": 3.672962643896138,
+ "within_2_sigma_from": 10.5,
+ "within_2_sigma_to": 12.0,
+ "worst_12_16": 2.9154161682022646,
+ "wind_10.5": {
+  "sigma": 1.6956714418016483,
+  "miss_km": 37.8258868756574
+ },
  "lowest_air_km": 29.60645538642083,
  "lowest_air_bearing": 288.57385821614355,
- "strip_kelvin": 4.34454345703125,
+ "strip_kelvin": 2.06744384765625,
+ "first_version_off_km": 22.762145942684896,
+ "blind_centre_off_km": 5.841713083522357,
+ "first_version_best_sigma": 0.7378370945746868,
+ "orbit_minutes": 104.20903333333334,
+ "pass_before_minutes_after_test": 19.546633333333332,
  "noaa6_first": {
   "before": "3 h 13 min",
-  "unseen": 0.7673216132368149
+  "unseen": 0.7591623036649214
  },
  "noaa6_second": {
   "before": "1 h 33 min",
-  "unseen": 0.5
+  "unseen": 0.5142857142857142
  },
- "noaa6_greatest_contrast": 14.09918212890625,
+ "noaa6_greatest_contrast": 13.252593994140625,
  "evening": {
   "time": "12:37",
-  "hours_after": 6.061966666666667,
-  "km_from_ground_zero": 495.4515596567965
+  "hours_after": 6.061566666666667,
+  "km_from_ground_zero": 508.345426085316
  }
 }

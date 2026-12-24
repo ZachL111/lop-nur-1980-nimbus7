@@ -42,6 +42,7 @@ def main(ext=EXT, der=DER, first=12, last=20):
             continue
         when = o.when(rows[r])
         out.append((o.orbit, f"{when:%d %B, %H:%M}".lstrip("0"), np.round(t * 10).astype(np.uint16)))
+    out.sort(key=lambda q: q[0])
     np.savez_compressed(der / "site_views.npz", lat=LAT, lon=LON, orbit=[q[0] for q in out], label=[q[1] for q in out], t=np.stack([q[2] for q in out]))
     print(len(out), "passes:", [q[1] for q in out])
 

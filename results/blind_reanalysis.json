@@ -1,0 +1,14 @@
+{
+ "about": "Values quoted in the paper from the report of the independent re-analysis (review/blind_reanalysis.md). They were made by a separate Claude session with its own programs, not by the code in this repository.",
+ "coldest_k": 229.453125,
+ "centre_lat_10_km_top": 40.23321779462684,
+ "centre_lon_10_km_top": 91.29,
+ "top_km": 10.549999999999972,
+ "top_low_km": 9.949999999999974,
+ "top_high_km": 11.19999999999997,
+ "top_low_all_atmospheres_km": 8.54999999999998,
+ "top_high_all_atmospheres_km": 11.84999999999997,
+ "patches_found": 12,
+ "clear_land_million_km2": 23.33082146616198,
+ "nearest_other_cloud_km": 247.57023531425435
+}

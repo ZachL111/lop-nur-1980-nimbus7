@@ -8,5 +8,6 @@ source,key,written,kind,time_utc,lat,lon,place_error_km,low_km,high_km,what_it_s
 "Dickerson and others 1983 (Livermore)",dickerson,1983,report,,,,,,,"debris in the upper troposphere and lower stratosphere, no numbers",not stated,https://www.osti.gov/servlets/purl/6409007
 "Kownacka, Jaworowski and Zajac 1999",kownacka,1999,measured,,,,,12,15,radiocaesium in the stratosphere over Poland on the ninth day; samples from 12 to 15 km,aircraft filters,https://www.osti.gov/etdeweb/servlets/purl/20047715
 "Roberts and Lezberg 1981 (NASA)",lezberg,1981,measured,,,,,11.28,13.11,"fresh fission products over Michigan on 23 December 1980, stronger with height",aircraft filters,https://www.osti.gov/servlets/purl/6451623
-"Mason 1982 (Los Alamos)",mason,1982,measured,,,,,12.192,19.507,"tritium from this test in the lower stratosphere, 40,000 to 64,000 feet, spring 1981",aircraft samples,https://www.osti.gov/servlets/purl/5180737
+"Mason 1982 (Los Alamos)",mason,1982,measured,,,,,12.192,19.507,"tritium from this test, worked out for the layer from 40,000 to 64,000 feet in April 1981",aircraft samples,https://www.osti.gov/servlets/purl/5180737
+"Leifer, Toonkel and Larsen 1982 (EML)",leifer,1982,measured,,,,,12.2,19.2,"fresh zirconium-95 (half-life 64 days) over North America in April 1981, up to the highest level flown",aircraft filters,https://www.osti.gov/servlets/purl/5180737
 "Wang Daoquan, memoir, 2020",wang,2020,memoir,04:00:00,,,,,,"12:00 sharp Beijing time; burst about 2 km above the ground",memory after 40 years,https://m.163.com/dy/article/FIQ709JA053720YN.html

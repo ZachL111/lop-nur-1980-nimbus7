@@ -34,6 +34,10 @@
   "Mason 1982 (Los Alamos)": [
    12.192,
    19.507
+  ],
+  "Leifer, Toonkel and Larsen 1982 (EML)": [
+   12.2,
+   19.2
   ]
  },
  "sources_with_debris_between_8_and_12_km": [
@@ -41,5 +45,12 @@
   "Kownacka, Jaworowski and Zajac 1999",
   "Roberts and Lezberg 1981 (NASA)"
  ],
- "records": 11
+ "records": 12,
+ "searches": 220,
+ "other_air_bursts": {
+  "source": "Gupta 1995, Table 2",
+  "count": 6,
+  "farthest_from_the_place_used_km": 24.62427080893372,
+  "nearest_to_the_isc_place_km": 55.95874647700644
+ }
 }

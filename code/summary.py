@@ -51,10 +51,27 @@ def main():
         out[f"wind_{k:g}"] = dict(km=h[k]["km"], bearing=h[k]["bearing"], sigma=h[k]["sigma"], miss_km=h[k]["miss_km"])
     out["within_2_sigma_from"], out["within_2_sigma_to"] = min(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14), max(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14)
     out["worst_12_16"] = max(h[k]["sigma"] for k in h if 12 <= k <= 16)
+    out["wind_10.5"] = dict(sigma=h[10.5]["sigma"], miss_km=h[10.5]["miss_km"])
     low = w["strip"]["low_wind"][0]
     out["lowest_air_km"] = math.hypot(low["east_km"], low["north_km"])
     out["lowest_air_bearing"] = math.degrees(math.atan2(low["east_km"], low["north_km"])) % 360
     out["strip_kelvin"] = -next(q["kelvin"] for q in o["streak"]["bins"] if q["upwind_from_km"] == 20)
+    # the first version of the position, and the independent re-analysis
+    first, blind = load("first/observation")["corrected"], load("blind_reanalysis")
+    c = o["corrected"]
+    out["first_version_off_km"] = float(thir.distance_bearing(first["centre_lat"], first["centre_lon"], c["centre_lat"], c["centre_lon"])[0])
+    ten = o["true_position"]["10"]
+    out["blind_centre_off_km"] = float(thir.distance_bearing(ten["lat"], ten["lon"], blind["centre_lat_10_km_top"], blind["centre_lon_10_km_top"])[0])
+    fw = load("first/test1_wind")
+    out["first_version_best_sigma"] = fw["best"]["sigma"]
+    # the pass before: when it would have crossed the latitude of the cloud. The time of one orbit is taken at 65 N, which both files hold.
+    north = []
+    for name in ("Nimbus7-THIRCLDT_1980m1016t034632_o09991_DR6306.TAP", "Nimbus7-THIRCLDT_1980m1016t053044_o09992_DR6306.TAP"):
+        q = thir.read(ROOT / "data" / "raw" / name)
+        lat = q.lat[:, q.lat.shape[1] // 2]
+        north.append([q.when(i) for i in range(1, len(lat)) if lat[i - 1] < 65.0 <= lat[i]][0])
+    out["orbit_minutes"] = (north[1] - north[0]).total_seconds() / 60
+    out["pass_before_minutes_after_test"] = (image - SHOT).total_seconds() / 60 - out["orbit_minutes"]
     # NOAA-6
     for p, name in zip(t2["passes"], ("first", "second")):
         out[f"noaa6_{name}"] = dict(before=words(p["minutes_before_test"]), unseen=1 - p["seen"])

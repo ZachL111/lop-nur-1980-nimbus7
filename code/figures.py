@@ -152,8 +152,8 @@ def fig_days():
     v = np.load(DER / "site_views.npz")
     n = len(v["orbit"])
     obs = load("observation.json")["corrected"]
-    cols = 4
-    fig, axs = plt.subplots(int(np.ceil(n / cols)), cols, figsize=(7.1, 1.62 * np.ceil(n / cols)), layout="constrained", sharex=True, sharey=True)
+    cols = 3 if n <= 6 else 4
+    fig, axs = plt.subplots(int(np.ceil(n / cols)), cols, figsize=(7.1, (1.95 if cols == 3 else 1.62) * np.ceil(n / cols)), layout="constrained", sharex=True, sharey=True)
     for ax in axs.flat[n:]:
         ax.set_visible(False)
     for ax, k in zip(axs.flat, range(n)):
@@ -217,16 +217,17 @@ def fig_placebo():
 
 def fig_before():
     """NOAA-6 on the morning of the test: what each pass showed of the place where a natural cloud would have been."""
-    import patches
     import test2_before as t2
-    r = load("test2_before.json")
-    s = t2.read("19801016", "des")
+    import test2_version7 as v7
+    r = dict(passes=[p["areas"]["corrected"] for p in load("test2_version7.json")["passes"]])
+    s5, s = t2.read("19801016", "des"), v7.read("19801016")
     obs = load("observation.json")["corrected"]
     fig, axs = plt.subplots(1, 2, figsize=(7.1, 3.0), layout="constrained", sharey=True)
     for ax, q, name in zip(axs, r["passes"], "ab"):
         h = int(q["pass_time"][:2]) + int(q["pass_time"][3:]) / 60
-        own = np.abs(s["hour"] - h) < t2.SAME_PASS
-        im = ax.pcolormesh(s["lon"], s["lat"], np.ma.masked_invalid(np.where(own, s["t"], np.nan)), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
+        mine = lambda q: np.where(np.abs(q["hour"] - h) < t2.SAME_PASS, q["t"], np.nan)
+        t = np.where(np.isfinite(mine(s)), mine(s), mine(s5))                      # version 7 where it shows this pass, else version 5.3
+        im = ax.pcolormesh(s["lon"], s["lat"], np.ma.masked_invalid(t), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
         geo_axes(ax, 84.5, 94.5, 38.6, 44.0, step=(2, 1))
         ax.set_facecolor("#ececec")
         m = np.zeros(patches.GLAT.shape)
@@ -236,7 +237,7 @@ def fig_before():
         ax.plot(obs["centre_lon"], obs["centre_lat"], "o", ms=5, mfc="none", mec=INK, mew=1.1)
         gap = round(q["minutes_before_test"])
         ax.set_title(f"{name}  {q['pass_time']} UTC, {gap // 60} h {gap % 60:02d} min before the test")
-        ax.text(0.016, 0.03, f"AVHRR shows {100 * q['seen']:.0f} % of the outlined area", transform=ax.transAxes, fontsize=7, zorder=8,
+        ax.text(0.016, 0.03, f"{100 * q['seen']:.0f} % of the outlined area seen", transform=ax.transAxes, fontsize=7, zorder=8,
                 bbox=dict(boxstyle="round,pad=0.25", facecolor=PAPER, edgecolor="none", alpha=0.92))
     # the second instrument: every HIRS view of the same pass is a circle
     z = np.load(DER / "noaa6_hirs_19801016.npz")

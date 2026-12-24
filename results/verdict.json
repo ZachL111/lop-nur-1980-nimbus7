@@ -1,9 +1,10 @@
 {
  "tests": {
   "1": {
-   "result": "WAITING",
-   "key": "air from 11 km ends 26 km (1.19 sigma) from the cloud; moisture needs the Test 3 images",
-   "file": "results/test1_wind.json"
+   "result": "UNCLEAR",
+   "key": "air from 11 km ends 26 km (1.19 sigma) from the cloud; the moisture half has no data yet",
+   "file": "results/test1_wind.json",
+   "waiting": true
   },
   "2": {
    "result": "UNCLEAR",
@@ -11,9 +12,10 @@
    "file": "results/test2_version7.json, results/test2_hirs.json"
   },
   "3": {
-   "result": "WAITING",
-   "key": "needs 153 image files behind the NASA login",
-   "file": ""
+   "result": "NO DATA",
+   "key": "153 image files behind a free NASA login have not been fetched yet",
+   "file": "",
+   "waiting": true
   },
   "4": {
    "result": "NEUTRAL",
@@ -31,7 +33,7 @@
   "least": 0.1
  },
  "inside": 0.9,
- "verdict": "WAITING",
+ "verdict": "UNDETERMINED",
  "waiting_for_tests": [
   1,
   3
