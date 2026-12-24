@@ -20,6 +20,7 @@ import numpy as np
 import patches
 import placebo
 import scene
+import scorecard
 import test1_moisture as moisture
 import test1_wind as t1
 import test2_before as t2
@@ -159,6 +160,7 @@ def main():
             q[f"{key}_after_the_gap_of_test_2"] = 1 - (1 - q[key]) ** (noaa / between)          # clouds come and go at a steady rate
         ratio = 0.95 / q["share_after_the_gap_of_test_2"]
         q.update(ratio=ratio, central=chance(v["central_odds"] / used * ratio), least=chance(v["least_odds"] / verdict.careful(used) * verdict.careful(ratio)))
+        q["central_if_seen_less"] = scorecard.with_seen_less(q["central"])
     json.dump(out, open(RES / "earlier_pass.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

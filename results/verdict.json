@@ -80,37 +80,46 @@
  "reported_only": {
   "loose_isolation": {
    "central": 0.9675210581996697,
-   "least": 0.724520866464816
+   "least": 0.724520866464816,
+   "central_if_seen_less": 0.8853621294180019
   },
   "depth_counted": {
    "natural_patches": 109,
    "as_deep_as_60K": 6,
    "ratio": 6.2857142857142865,
-   "central": 0.9985583986291187
+   "central": 0.9985583986291187,
+   "least": 0.9481556049205868,
+   "central_if_seen_less": 0.9944623463952522
   },
   "four_tests_looked_at": {
    "central": 0.9649731116650948,
-   "least": 0.6458479343321505
+   "least": 0.6458479343321505,
+   "central_if_seen_less": 0.8771870207386886
   },
   "place_at_the_height_of_its_temperature": {
    "ratio": 2.4155213030944727,
    "central": 0.996257282984716,
-   "least": 0.9189443506614039
+   "least": 0.9189443506614039,
+   "central_if_seen_less": 0.9857165455920467
   },
   "strip_left_out": {
-   "central": 0.9945847389678071
+   "central": 0.9945847389678071,
+   "central_if_seen_less": 0.9794308146132243
   },
   "moisture_left_out": {
    "central": 0.9778178816393853,
-   "least": 0.8218616001559265
+   "least": 0.8218616001559265,
+   "central_if_seen_less": 0.919539767469928
   },
   "air_moist_after_all": {
    "central": 0.9648451299035358,
-   "least": 0.7417681156937067
+   "least": 0.7417681156937067,
+   "central_if_seen_less": 0.8767792430656781
   },
   "image_before_left_out": {
    "central": 0.9830505424943413,
-   "least": 0.8410692081779101
+   "least": 0.8410692081779101,
+   "central_if_seen_less": 0.9376432716696784
   }
  },
  "range": {
@@ -124,9 +133,9 @@
   "least": {
    "low": 0.6458479343321505,
    "low_is": "four_tests_looked_at",
-   "high": 0.9189443506614039,
-   "high_is": "place_at_the_height_of_its_temperature",
-   "choices": 7
+   "high": 0.9481556049205868,
+   "high_is": "depth_counted",
+   "choices": 8
   }
  },
  "two_at_once": {
@@ -137,15 +146,28 @@
    "high_is": "depth_counted and place_at_the_height_of_its_temperature",
    "choices": 35
   },
+  "pairs_below_90_percent": {
+   "count": 6,
+   "of": 35,
+   "names": [
+    "four_tests_looked_at and air_moist_after_all",
+    "air_moist_after_all and chance to be seen 0.1",
+    "four_tests_looked_at and chance to be seen 0.1",
+    "loose_isolation and air_moist_after_all",
+    "loose_isolation and four_tests_looked_at",
+    "loose_isolation and chance to be seen 0.1"
+   ]
+  },
   "least": {
    "low": 0.39668529905520034,
    "low_is": "loose_isolation and four_tests_looked_at",
-   "high": 0.8915974061966302,
-   "high_is": "place_at_the_height_of_its_temperature and image_before_left_out",
-   "choices": 14
+   "high": 0.9660139904568762,
+   "high_is": "depth_counted and place_at_the_height_of_its_temperature",
+   "choices": 20
   }
  },
  "central_if_seen_less": 0.9661817666955687,
+ "times_as_many_look_alikes_for_90_percent": 12.244220337735017,
  "before_the_orbit_file": {
   "test_2": {
    "result": "UNCLEAR",

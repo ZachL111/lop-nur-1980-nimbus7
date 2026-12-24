@@ -55,7 +55,7 @@ STAGES = [
     one("odds and verdict", "code/scorecard.py")
     + one("details of the original file", "code/orbit_details.py", needs=next(DER.glob("noaa6_orbit_*.npz"), DER / "noaa6_orbit_0257.npz")),
     one("numbers for the text", "code/summary.py") + one("order of rules and data", "tools/timeline.py", needs="git"),
-    one("figures", "code/figures.py"),
+    one("figures", "code/figures.py") + one("how often nature passes Test 2", "code/earlier_pass.py", needs=DER / "earlier_pass.csv"),
     one("paper", "code/paper.py"),
     one("number check", "tools/check_numbers.py"),
 ]

@@ -5,6 +5,7 @@
     review/blind/results.json      the raw file analysed again         -> results/blind_reanalysis.json
     review/humidity/results.json   the humidity worked out again       -> results/humidity_check.json
     review/recount/results.json    the count of Test 3 done again      -> results/recount.json
+    review/orbit/results.json      the NOAA-6 orbit file read again    -> results/orbit_check.json
 
 Separate Claude sessions made them with their own programs (review/). Here they are only copied, under names that say what they are.
 """
@@ -66,12 +67,36 @@ def recount():
                 names_of_those_without_a_deep_hit=[k for k, w in ways.items() if w["main"]["hits60"] == 0])
 
 
+def orbit():
+    r = theirs("orbit")
+    own, hidden, cold = r["q4_content"]["statistics_K"]["file position"], r["q5_hidden"], r["q6_nearest_cold_groups"]
+
+    def always(solid, top):
+        """Smallest artificial cloud with at least this top that was found at every place, also in every larger size that was tried."""
+        q = {}
+        for a in hidden["artificial_clouds"]:
+            if a["emissivity"] == solid and a["top_K"] <= top:
+                q.setdefault(a["size_km2"], []).append(a["found_share"])
+        good = [size for size in q if all(min(q[other]) == 1.0 for other in q if other >= size)]
+        return min(good)
+    thin = hidden["thin_wide_clouds"]["1000"]["emiss_certain_likely"]
+    away, small = cold["local_surroundings_20_100km"][0], cold["nearest_25K_500km2"]
+    return dict(samples=own["n"], coldest_k=own["coldest"], one_percent_k=own["p1"], median_k=own["median"], greatest_contrast_k=-r["q4_content"]["deepest_K"],
+                samples_10_k_colder=r["q4_content"]["samples_colder_by"]["10"], ground_really_seen=r["q2_coverage"]["ground_really_seen_share"],
+                positions_too_far=dict(west_km=r["q3_position"]["best_shift_km"]["east"], south_km=r["q3_position"]["best_shift_km"]["north"], error_km=r["q3_position"]["error_km"]["east"]),
+                coldest_for_all_moves_k=r["q3_position"]["tested_shifts_km"]["coldest_in_outline_K"], nearest_cloud_km=r["q4_content"]["nearest_cloud"]["distance_km"],
+                always_found=dict(solid_from_km2=always(1.0, 260), solid_top_k=260, half_transparent_from_km2=always(0.5, 240), half_transparent_top_k=240),
+                needed_share_of_a_solid_cloud={f"top_{k}": v[0] for k, v in thin.items()},
+                nearest_30_k_colder=dict(km=away["distance_km"], area_km2=away["size_km2"]), nearest_25_k_colder=dict(km=small["distance_km"], area_km2=small["size_km2"]))
+
+
 def main():
     blind = theirs("blind")
     value = lambda x: float(x.split("°")[0]) if isinstance(x, str) else x
     save("blind_reanalysis.json", {k: value(blind[v]["value"]) for k, v in NAMES.items()})
     save("humidity_check.json", humidity())
     save("recount.json", recount())
+    save("orbit_check.json", orbit())
 
 
 if __name__ == "__main__":

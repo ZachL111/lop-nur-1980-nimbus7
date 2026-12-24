@@ -5,6 +5,8 @@
 The rule itself is in test2_orbits.py. That program was on GitHub before the file was opened and has not been changed since. This one was
 written afterward, to look for weak points: every single sample instead of the grid, lower limits, the nearest cold clouds outside the
 search area and where the wind would have carried them, other heights, and the fit of the positions to version 7 of the public record.
+An independent session found that the positions in the file lie some km too far west (review/orbit/). So the search is also done with moved
+positions, over the whole range of its error.
 """
 import datetime as dt
 import json
@@ -96,8 +98,36 @@ def shifts(g, daily, hour, reach=3):
     return dict(not_moved=out[(0, 0)], best_shift_north_km=best[0][0], best_shift_east_km=best[0][1], best=out[best[0]], second_best=out[best[1]])
 
 
+def moved(s, area, usual, terrain):
+    """The same search with the positions put right, as the independent session found them. The worst value over its range of error."""
+    q = json.load(open(scene.RESULTS / "orbit_check.json"))["positions_too_far"]
+    contrast, count, clear = [], [], []
+    for east in (q["west_km"] - q["error_km"], q["west_km"], q["west_km"] + q["error_km"]):
+        for north in (q["south_km"] - q["error_km"], q["south_km"], q["south_km"] + q["error_km"]):
+            la, lo = thir.destination(s["lat"], s["lon"], np.degrees(np.arctan2(east, north)), np.hypot(east, north))
+            g = orbits.to_grid({**s, "lat": la, "lon": lo}, usual, terrain)
+            own = np.isfinite(g["t"])
+            found, con = t2.groups(g, area, own)
+            hidden = own & ((con >= t2.HIDDEN) | (g["clear"] - g["t"] >= t2.HIDDEN))
+            contrast, count, clear = contrast + [float(np.nanmax(con[area]))], count + [len(found)], clear + [float((own & ~hidden)[area].mean())]
+    return dict(tried=len(count), cold_patches=max(count), greatest_contrast_k=max(contrast), least_seen_clear=min(clear))
+
+
+def first_pass_where_hirs_counts_as_cold(first, daily, reach=35.0):
+    """The rule for HIRS as first written also fails in the pass of 01:17 UTC, of which we have no original. What does the public record show at those places?"""
+    p = next(p for p in json.load(open(scene.RESULTS / "test2_hirs.json"))["passes"] if p["pass_time"] == "01:17")
+    out = []
+    for v in p["rules"]["as_written"]["cold_views"]:
+        near = thir.distance_bearing(v["lat"], v["lon"], patches.GLAT, patches.GLON)[0] < reach
+        t = [g["t"][near & np.isfinite(g["t"]) & (np.abs(g["sec"] / 3600 - 1.28) < t2.SAME_PASS)] for g in (first, daily)]
+        t = np.concatenate(t)
+        out.append(dict(lat=v["lat"], lon=v["lon"], similar_by_the_rule=v["similar"], contrast_k=v["contrast_k"], hirs_k=v["t"], cells=int(t.size), coldest_k=float(t.min()), median_k=float(np.median(t))))
+    similar = [q for q in out if q["similar_by_the_rule"]]
+    return dict(places=out, similar=len(similar), coldest_at_the_similar_ones_k=min(q["coldest_k"] for q in similar))
+
+
 def main():
-    res = json.load(open(scene.RESULTS / "test2_orbits.json"))
+    res, public = json.load(open(scene.RESULTS / "test2_orbits.json")), json.load(open(scene.RESULTS / "test2_version7.json"))
     obs = json.load(open(scene.RESULTS / "observation.json"))
     height = round(2 * json.load(open(scene.RESULTS / "test1_wind.json"))["height_from_temperature"]["km"]) / 2
     place = obs["true_position"][f"{height:g}"]
@@ -112,10 +142,11 @@ def main():
         g = orbits.to_grid(s, usual, terrain)
         hour = t2.pass_times(g)[0]
         area = cells_of(p["areas"]["corrected"])
+        earlier = cells_of(next(q for q in public["passes"] if q["pass_time"] == p["pass_time"])["areas"]["corrected"])      # the area as it was used with the public record
         con, own = patches.surroundings(g["tz"]) - g["tz"], np.abs(daily["sec"] / 3600 - hour) < t2.SAME_PASS
         near = thir.distance_bearing(place["lat"], place["lon"], s["lat"], s["lon"])[0] <= NEAR
         out[name] = dict(
-            pass_time=p["pass_time"], area_km2=float(area.sum() * patches.CELL ** 2),
+            pass_time=p["pass_time"], area_km2=float(area.sum() * patches.CELL ** 2), area_cells=int(area.sum()), area_cells_also_used_with_version_7=int((area & earlier).sum()),
             in_the_area=raw(s, area), with_50_km_around=raw(s, binary_dilation(area, iterations=5)), with_100_km_around=raw(s, binary_dilation(area, iterations=10)),
             greatest_contrast_k=float(np.nanmax(con[area])), greatest_contrast_with_100_km_around_k=float(np.nanmax(con[binary_dilation(area, iterations=10)])),
             most_below_the_usual_clear_sky_k=float(np.nanmax((usual - g["t"])[area])), usual_clear_sky_from_this_pass=float(own[area].mean()),
@@ -124,7 +155,8 @@ def main():
             cold_clouds_outside=cold_clouds_outside(g, area, air, obs, DAY + dt.timedelta(hours=hour)),
             paths_seen_clear={"7_to_12_km": paths_seen(g, obs, air, hour, 7.0, 12.0), "5_to_18_km": paths_seen(g, obs, air, hour, 5.0, 18.0)},
             place_of_the_cloud=dict(samples=int(np.isfinite(s["t"][near]).sum()), coldest_k=float(np.nanmin(s["t"][near])), warmest_k=float(np.nanmax(s["t"][near]))) if np.isfinite(s["t"][near]).any() else None,
-            against_version_7=shifts(g, daily, hour))
+            against_version_7=shifts(g, daily, hour), with_moved_positions=moved(s, area, usual, terrain))
+    out["0117_where_hirs_counts_as_cold"] = first_pass_where_hirs_counts_as_cold(first, daily)
     json.dump(out, open(scene.RESULTS / "orbit_details.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

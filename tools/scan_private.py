@@ -9,7 +9,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULES = {
-    "email address": r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9-]+\.[A-Za-z]{2,}",
+    "email address": r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|np\.(?:linalg|array)\b)[A-Za-z0-9-]+\.[A-Za-z]{2,}",
     "local path": r"/Users/[A-Za-z]|/private/tmp|/home/[a-z]+/|[A-Z]:\\\\Users|scratch-workspaces|Application Support",
     "token or key": r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9-]{20,}|AKIA[0-9A-Z]{16}|eyJ[A-Za-z0-9_-]{20,}\.|-----BEGIN",
     "session id": r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|local_[0-9a-f-]{20,}|claude\.ai/(code|chat)",

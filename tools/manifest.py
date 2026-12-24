@@ -50,6 +50,9 @@ def origin(p):
         return NCEI + f"avhrr-reflectance-cloud-properties-patmos-extended/access/{year}/{p.stem}.nc", "cut to the region by code/extra_avhrr.py" if folder == "patmosx_parts" else ""
     if folder == "noaa6_orbits":
         return "https://data.eumetsat.int/product/EO:EUM:DAT:0862", "free EUMETSAT account. Downloaded by the author"
+    if folder == "positions":
+        return ("https://dap.ceda.ac.uk/neodc/eocis/data/global_and_regional/sea_surface_temperature/CDR_v3/AVHRR/L2P/v3.0/AVHRR06_G/1980/10/16/" + name,
+                "only its positions and times are used, to try code/test2_orbits.py on invented images")
     if folder == "hirs":
         return "https://dap.ceda.ac.uk/neodc/fiduceo/data/fcdr/hirs/v2.00/noaa06/noaa06_hirs_1980/Oct/16/" + name, ""
     if folder == "toms":

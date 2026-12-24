@@ -2,6 +2,8 @@
  "0257": {
   "pass_time": "02:57",
   "area_km2": 57500.0,
+  "area_cells": 575,
+  "area_cells_also_used_with_version_7": 574,
   "in_the_area": {
    "samples": 1628,
    "missing": 0,
@@ -102,6 +104,48 @@
    "best_shift_east_km": 0,
    "best": 0.9000683252092267,
    "second_best": 0.8584713483667613
+  },
+  "with_moved_positions": {
+   "tried": 9,
+   "cold_patches": 0,
+   "greatest_contrast_k": 9.037841796875,
+   "least_seen_clear": 1.0
   }
+ },
+ "0117_where_hirs_counts_as_cold": {
+  "places": [
+   {
+    "lat": 41.328125,
+    "lon": 90.8515625,
+    "similar_by_the_rule": true,
+    "contrast_k": 1.2369840167999087,
+    "hirs_k": 276.5369873046875,
+    "cells": 75,
+    "coldest_k": 272.81,
+    "median_k": 275.4
+   },
+   {
+    "lat": 40.9921875,
+    "lon": 89.828125,
+    "similar_by_the_rule": false,
+    "contrast_k": 0.42419179649357375,
+    "hirs_k": 275.9530334472656,
+    "cells": 37,
+    "coldest_k": 271.81,
+    "median_k": 276.01
+   },
+   {
+    "lat": 40.2421875,
+    "lon": 89.71875,
+    "similar_by_the_rule": true,
+    "contrast_k": 5.415627917861968,
+    "hirs_k": 276.17242431640625,
+    "cells": 39,
+    "coldest_k": 274.42,
+    "median_k": 275.64
+   }
+  ],
+  "similar": 2,
+  "coldest_at_the_similar_ones_k": 272.81
  }
 }

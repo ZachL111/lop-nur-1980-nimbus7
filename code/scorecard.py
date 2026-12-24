@@ -119,6 +119,13 @@ def seen_less(f, hit):
     return verdict.step(VISIBLE["least"], INSIDE, hit["central"], list(f.items()))[0]
 
 
+def with_seen_less(p):
+    """The same for a probability that is worked out already: the start odds of 0.3 are exchanged for those of 0.1."""
+    start = lambda x: x / (1 - x)
+    o = p / (1 - p) * start(VISIBLE["least"]) / start(VISIBLE["central"])
+    return o / (1 + o)
+
+
 def one_at_a_time(f, hit):
     """Which input moves the central figure most when it alone takes its least favourable value?"""
     co = verdict.step(VISIBLE["central"], INSIDE, hit["central"], list(f.items()))[1]
@@ -164,7 +171,7 @@ def side_views(f, hit, loose, depths, wind, density=None, blurred=None):
     out = dict(loose_isolation=dict(central=both(f, rate(loose), loose["upper95"])[0][0], least=both(f, rate(loose), loose["upper95"])[1][0]))
     k = sum(x >= 60 for x in depths)
     ratio = DEEP_IF_TEST / ((k + 1) / (len(depths) + 1))
-    out["depth_counted"] = dict(natural_patches=len(depths), as_deep_as_60K=k, ratio=ratio, central=co * ratio / (1 + co * ratio))
+    out["depth_counted"] = dict(natural_patches=len(depths), as_deep_as_60K=k, ratio=ratio, central=co * ratio / (1 + co * ratio), least=(lambda o: o / (1 + o))(wo * verdict.careful(ratio)))
     out["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4), least=wo / 4 / (1 + wo / 4))
     area = next(a["area_km2"] for a in json.load(open(RES / "real_case.json"))["areas"] if a["share"] == INSIDE)
     seen = json.load(open(RES / "observation.json"))
@@ -216,6 +223,9 @@ def two_choices_at_once(p):
                 o = odds(q[k]) * odds(r[k]) / odds(p[k])
                 v[f"{a} and {b}"] = o / (1 + o)
         out[k] = lowest_and_highest(v)
+        if k == "central":
+            low = sorted((n for n, x in v.items() if x < 0.9), key=v.get)
+            out["pairs_below_90_percent"] = dict(count=len(low), of=len(v), names=low)
     return out
 
 
@@ -301,8 +311,12 @@ def work_out(res, d):
         for name, g in views.items():
             (c4, _), (w4, _) = both(g, hit["central"], hit["least"])
             out["reported_only"][name] = dict(central=c4, least=w4)
+        for q in out["reported_only"].values():     # the promise of Addendum 7: next to every central value the one with a chance of 0.1
+            q["central_if_seen_less"] = with_seen_less(q["central"])
         out["range"], out["two_at_once"] = (g({**out, "rows": []}) for g in (range_of, two_choices_at_once))      # reported wherever the central value is given (Addendum 7)
         out["central_if_seen_less"] = seen_less(f, hit)
+        assert abs(out["central_if_seen_less"] - with_seen_less(c)) < 1e-9
+        out["times_as_many_look_alikes_for_90_percent"] = co / 9          # how much more often nature would have to make such a cloud on that day
     return out
 
 

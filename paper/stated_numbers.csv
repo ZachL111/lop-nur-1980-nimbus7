@@ -114,7 +114,7 @@ paper,rules,30, % of the area and for no patch {} K or more colder than its ,"de
 paper,code,5," clear, also with heights from {} to ","lowest height of the wider range, km","code/orbit_details.py: ""5_to_18_km"": paths_seen"
 paper,code,18, to {} km instead of ,"highest height of the wider range, km","code/orbit_details.py: ""5_to_18_km"": paths_seen"
 paper,rules,7, km instead of {} to ,"lowest height of a natural cloud in Test 2, km",PREDICTIONS.md: for heights spread evenly from 7 to 12 km
-paper,rules,12, to {}. The place where the cloud stood ,"highest height of a natural cloud in Test 2, km",PREDICTIONS.md: for heights spread evenly from 7 to 12 km
+paper,rules,12," to {}, and so was the place where the ","highest height of a natural cloud in Test 2, km",PREDICTIONS.md: for heights spread evenly from 7 to 12 km
 paper,rules,20," a test, at ground zero and at {} other places in the deserts of ",other places where a test is imagined,PREDICTIONS.md: 20 other points over desert or dry steppe
 paper,rules,80," scenes count, where at least {} % of the area outside cold ","share of the scene that must be clear, %","PREDICTIONS.md: at least 80 % of what was observed, outside any isolated patch, was clear"
 paper,log,12, cold patches is less than {} K colder than clear ground ,"how much colder than usual counts as cloudy, K",DECISIONS.md: a cell is clear if it is less than 12 K colder than usual for the place and the month
@@ -145,8 +145,10 @@ paper,unscear,0.5, of the {} megatons of fission into the ,"fission yield, megat
 paper,rules,90, value would have to reach {} %. Before the original recording ,"least favourable probability for confirmed, %","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
 paper,rules,0.1, seen after two hours. If it is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-paper,rules,0.1, to be seen after two hours {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-paper,rules,0.3," instead of {}, nothing else changed , ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,90," the first number falls below {} %, and the verdict would be ","central probability for supported, %","PREDICTIONS.md: at least 90 % central, and no test failed"
+paper,rules,0.1," test , Central , Central, with {} , Least favourable , ","the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1, the central one with a chance of {} instead of ,"the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.3, instead of {} that such a cloud can still be ,the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,60, isolated natural patches are {} K or more colder than their ,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings
 paper,rules,16, was there. In the image of the {}th itself the sky was clear only ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 paper,rules,10, such patches in such places in {} % or more of the imagined tests. ,"hit rate that would prove us wrong, percent",PREDICTIONS.md: Nature putting such patches in such places in 10 % or more of the trials

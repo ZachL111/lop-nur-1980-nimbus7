@@ -53,7 +53,7 @@
   },
   {
    "test": "2d",
-   "name": "2. NOAA-6, original files",
+   "name": "2. NOAA-6, original recording",
    "rules": "10:20:18",
    "on_github": "10:20:20",
    "opened": "17:39:37",
