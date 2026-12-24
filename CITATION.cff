@@ -5,7 +5,7 @@ title: "A candidate nuclear test cloud in a Nimbus 7 weather satellite image of 
 abstract: "Data, programs, rules fixed in advance and paper. Preprint, not peer reviewed."
 authors:
   - family-names: Lewis
-    given-names: Zachary
+    given-names: Zachary J.
 repository-code: "https://github.com/ZachL111/lop-nur-1980-nimbus7"
 license:
   - MIT

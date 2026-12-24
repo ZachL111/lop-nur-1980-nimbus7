@@ -52,6 +52,7 @@ CASES = [
     ("result that does not exist", (P, '"summary/cloud_km")', '"summary/cloud_kilometres")')),
     ("sentence deleted, row left behind", (P, "We fixed five tests, with their rules and odds, before", "We fixed them before")),
     ("year in the title", ("paper/meta.json", "16 October 1980", "16 October 1981")),
+    ("author in the citation file", ("CITATION.cff", "given-names: Zachary J.", "given-names: Zachary")),
     ("year of a reference", (L, "The Space Review, 27 June 2022", "The Space Review, 27 June 2012")),
     ("link of a reference", (L, "thespacereview.com/article/4412/2", "thespacereview.com/article/4411/2")),
     ("name of another satellite", (P, "Studies with Nimbus 4", "Studies with Nimbus 5")),
@@ -103,7 +104,7 @@ def main():
             if f.is_file() and name.parts[0][0] != "." and name.parts[:2] != ("data", "external") and not (copy / name).exists():
                 (copy / name).parent.mkdir(parents=True, exist_ok=True)
                 (copy / name).touch()
-        for name in ("README.md", "REVIEW.md", "PREDICTIONS.md", "DECISIONS.md", "CITATION.cff", "requirements.txt", "data/README.md", "review/blind/report.md"):
+        for name in ("README.md", "REVIEW.md", "PREDICTIONS.md", "DECISIONS.md", "CITATION.cff", "LICENSE", "LICENSE-text.txt", "requirements.txt", "data/README.md", "review/blind/report.md"):
             shutil.copy(ROOT / name, copy / name)
         code, found = run(copy)
         print(f"unchanged copy: exit code {code}, {len(found)} problems")

@@ -22,7 +22,7 @@ Four tables hold what the running text says. A row that the text does not use is
                                   Results and sentences of our own files are looked up.
     paper/stated_names.csv        names that hold a digit, such as NOAA-6, and how often each stands in the text.
 Any other digit or number word in the running text is reported as unmarked. Beyond the running text:
-    the title in the paper must be the one in CITATION.cff,
+    the title and the author in the paper must be those in CITATION.cff, and the author the one in both licences,
     every reference must be, letter by letter, the one that tools/check_refs.py has checked and found good,
     the results in the README's table of tests must be those of results/scorecard.csv,
     every file named in the documents must exist, and the finished PDF must contain every marked number.
@@ -204,9 +204,12 @@ def check_names(where, text, rows, used):
 def check_the_rest(readme):
     """What lies outside the running text: the title, the reference list, the README's table of tests, and the names of files."""
     wrong = []
-    title = json.load(open(ROOT / "paper" / "meta.json"))["title"]
-    if f'title: "{title}"' not in (ROOT / "CITATION.cff").read_text():
-        wrong.append(f"the title of the paper is not the one in CITATION.cff: {title}")
+    meta, citation = json.load(open(ROOT / "paper" / "meta.json")), (ROOT / "CITATION.cff").read_text()
+    if f'title: "{meta["title"]}"' not in citation:
+        wrong.append(f"the title of the paper is not the one in CITATION.cff: {meta['title']}")
+    given, _, family = meta["author"].rpartition(" ")
+    if f"family-names: {family}\n    given-names: {given}\n" not in citation or any(f"(c) 2026 {meta['author']}" not in (ROOT / f).read_text().split("Permission")[0] for f in ("LICENSE", "LICENSE-text.txt")):
+        wrong.append(f"the author of the paper is not the one in CITATION.cff and the licences: {meta['author']}")
     seen = {r["key"]: r for r in read("references_checked")}
     for key, text, url in re.findall(r'\(key: "([^"]+)", text: \[(.*?)\], url: "([^"]+)"\)', (ROOT / "paper" / "refs.typ").read_text()):
         r = seen.get(key)

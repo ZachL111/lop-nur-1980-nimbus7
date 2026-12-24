@@ -1,5 +1,5 @@
 The text, tables and figures of this project (the paper, the figures, PREDICTIONS.md, DECISIONS.md, REVIEW.md, the README files and the reports in review/)
-are Copyright (c) 2026 Zachary Lewis and licensed under the Creative Commons Attribution 4.0 International licence.
+are Copyright (c) 2026 Zachary J. Lewis and licensed under the Creative Commons Attribution 4.0 International licence.
 The programs are under the MIT licence, see LICENSE. The data belong to their archives, see data/README.md.
 
 Attribution 4.0 International
