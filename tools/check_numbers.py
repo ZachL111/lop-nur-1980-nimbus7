@@ -6,7 +6,9 @@ In the paper (Typst) a computed number is written    #v("16", "test1_wind/best/m
                                                      #v("5,800", "observation/patch/area_km2", digits: -2)
                                                      #v("50", "test2_before/passes/1/seen", scale: 100)
 and a number taken from a source                     #f("200", "upi1980b")                         the key must be in the reference list
-or set by us in the rules                            #f("30", "rules")
+or set by us before the data were opened             #f("30", "rules")       must stand in PREDICTIONS.md
+or written down in the log                           #f("20", "log")         must stand in DECISIONS.md
+or fixed in a program                                #f("0.04", "code")      must stand in one of the programs
 In the README a computed number is followed by       <!--v test1_wind/best/miss_km digits=0 scale=1-->
 Any other digit in the text is reported as unmarked. The finished PDF must contain every marked number.
 """
@@ -22,8 +24,8 @@ F = re.compile(r'#f\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)')
 R = re.compile(r'([+\-\u2212]?\d[\d,.:]*\d|\d)(?:\s?(?:%|K|km|km²))?<!--v (\S+?)((?: [a-z]+=[-\d.]+)*)-->')
 # names that contain digits but are not numbers
 NAMES = [r"Nimbus[ ~]\d", r"NOAA-\d+", r"ERA5", r"Tests \d to \d", r"\b(?:19|20)\d\ds\b", r"Tests? \d(?:(?:, \d)* and \d)?", r"Test \d[a-c]?", r"AVHRR/\d", r"HIRS/\d", r"v\d+(?:\.\d+)+", r"UCRL-[\d-]+", r"CC BY \d\.\d", r"km²",
-         r"Apollo \d", r"October \d{4}", r"GMS-\d", r"CO2", r"Opus \d(?:\.\d)?", r"[A-Z]{2,}[-\w]*\d[\w.-]*\.(?:TAP|nc|GC|WI)", r"Python \d\.\d+"]
-SPECIAL = {"rules": "PREDICTIONS.md"}
+         r"Apollo \d", r"(?:October|December) \d{4}", r"information, \d{4}", r"GMS-\d", r"CO2", r"Opus \d(?:\.\d)?", r"[A-Z]{2,}[-\w]*\d[\w.-]*\.(?:TAP|nc|GC|WI)", r"Python \d\.\d+"]
+SPECIAL = {"rules": ["PREDICTIONS.md"], "log": ["DECISIONS.md"], "code": ["code/*.py"]}
 cache = {}
 
 
@@ -64,6 +66,12 @@ def compare(text, path, digits=None, scale=1.0):
     return None if ok else f"{path}: text says {text}, result is {v * scale:.6g}"
 
 
+def stands_in(text, key):
+    """Is this number written, as a number of its own, in the file that is said to hold it?"""
+    own = r"(?<![\d.])" + re.escape(text.replace(",", "")) + r"(?!\.?\d)"
+    return any(re.search(own, re.sub(r"(?<=\d),(?=\d{3})", "", p.read_text())) for g in SPECIAL[key] for p in ROOT.glob(g))
+
+
 def options(s, sep):
     return {k: (int(float(v)) if k == "digits" else float(v)) for k, v in re.findall(rf"([a-z]+){sep}\s*([-\d.]+)", s)}
 
@@ -89,7 +97,10 @@ def main():
         wrong.append("the text still waits for data (#todo)")
     for text, key in F.findall(body):
         cited.append((text, key))
-        if key not in refs and key not in SPECIAL:
+        if key in SPECIAL:
+            if not stands_in(text, key):
+                wrong.append(f"paper: {text} is not in {SPECIAL[key][0]}")
+        elif key not in refs:
             wrong.append(f"paper: {text} cites an unknown source {key}")
     rest = F.sub(" ", V.sub(" ", body))
     rest = re.sub(r"(?m)^\s*\.\.(?:csv|json)\(.*$", " ", rest)              # tables filled in from the results

@@ -89,6 +89,12 @@
    "central": 0.011799410029498525,
    "least": 0.026796801580548948
   },
+  "factors": {
+   "strip upwind of ground zero (Test 1)": 0.6,
+   "image before the test (Test 2)": 1.0
+  },
+  "central": 0.9514882705568454,
+  "least": 0.6912697116416088,
   "rows": [
    {
     "air": "dry",
@@ -112,6 +118,43 @@
     "least_odds": 2.2390731901210303
    }
   ],
+  "one_at_a_time": {
+   "chance that such a cloud still shows after two hours": {
+    "probability": 0.8356614626129828,
+    "odds_divided_by": 3.8571428571428568
+   },
+   "how often nature makes such a patch (Test 3)": {
+    "probability": 0.8962270776559107,
+    "odds_divided_by": 2.2710289339515235
+   },
+   "strip upwind of ground zero (Test 1)": {
+    "probability": 0.9514882705568454,
+    "odds_divided_by": 1.0
+   },
+   "image before the test (Test 2)": {
+    "probability": 0.9514882705568454,
+    "odds_divided_by": 1.0
+   }
+  },
+  "moves_it_most": "chance that such a cloud still shows after two hours",
+  "reported_only": {
+   "loose_isolation": {
+    "central": 0.8531879194630873,
+    "least": 0.4916132760218076
+   },
+   "depth_counted": {
+    "natural_patches": 52,
+    "as_deep_as_60K": 4,
+    "ratio": 4.24,
+    "central": 0.98811808854672
+   },
+   "four_tests_looked_at": {
+    "central": 0.830605886445446
+   },
+   "strip_left_out": {
+    "central": 0.9703169723311778
+   }
+  },
   "hirs_rule_as_written": {
    "central": 0.2817492484018921,
    "least": 0.042862038956396786

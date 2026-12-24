@@ -4,6 +4,9 @@ import json
 import math
 import pathlib
 
+import numpy as np
+
+import test1_wind as t1
 import thir
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -50,8 +53,11 @@ def main():
     for k in (9.5, 11.0):
         out[f"wind_{k:g}"] = dict(km=h[k]["km"], bearing=h[k]["bearing"], sigma=h[k]["sigma"], miss_km=h[k]["miss_km"])
     out["within_2_sigma_from"], out["within_2_sigma_to"] = min(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14), max(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14)
+    # debris from different heights ends up along a line; its length and direction between 8 and 12 km
+    d, b = thir.distance_bearing(h[8.0]["lat"], h[8.0]["lon"], h[12.0]["lat"], h[12.0]["lon"])
+    out["debris_line_8_to_12_km"] = dict(length_km=float(d), bearing=float(b) % 360)
     out["worst_12_16"] = max(h[k]["sigma"] for k in h if 12 <= k <= 16)
-    out["wind_10.5"] = dict(sigma=h[10.5]["sigma"], miss_km=h[10.5]["miss_km"])
+    out["wind_10"] = dict(sigma=h[10.0]["sigma"], miss_km=h[10.0]["miss_km"])
     out["wind_minus_temperature_km"] = w["best"]["release_km"] - w["height_from_temperature"]["km"]
     out["largest_other_fit_km"] = max(math.hypot(q["east_km"], q["north_shift_km"]) for q in o["registration_variants"].values())
     low = w["strip"]["low_wind"][0]
@@ -62,6 +68,11 @@ def main():
     first, blind = load("first/observation")["corrected"], load("blind_reanalysis")
     c = o["corrected"]
     out["first_version_off_km"] = float(thir.distance_bearing(first["centre_lat"], first["centre_lon"], c["centre_lat"], c["centre_lon"])[0])
+    # its cloud temperature, read in the real air of that day instead of a standard atmosphere
+    air = t1.SmallAir("19801016")
+    height, temp = air.temperature(float(top["lat"]), float(top["lon"]), 6.57 * 3600)
+    cold = int(np.argmin(np.where(height < 16000, temp, 999)))
+    out["blind_top_in_air_of_the_day_km"] = float(np.interp(-blind["top_temperature_k"], -temp[:cold + 1], height[:cold + 1]) / 1000)
     ten = o["true_position"]["10"]
     out["blind_centre_off_km"] = float(thir.distance_bearing(ten["lat"], ten["lon"], blind["centre_lat_10_km_top"], blind["centre_lon_10_km_top"])[0])
     fw = load("first/test1_wind")

@@ -104,6 +104,29 @@ def both(f, central_rate, upper_rate):
     return c, w
 
 
+def one_at_a_time(f, hit):
+    """Which input moves the central figure most when it alone takes its least favourable value?"""
+    co = verdict.step(VISIBLE["central"], INSIDE, hit["central"], list(f.items()))[1]
+    moves = {"chance that such a cloud still shows after two hours": verdict.step(VISIBLE["least"], INSIDE, hit["central"], list(f.items())),
+             "how often nature makes such a patch (Test 3)": verdict.step(VISIBLE["central"], INSIDE, hit["least"], list(f.items()))}
+    for k, r in f.items():
+        moves[k] = verdict.step(VISIBLE["central"], INSIDE, hit["central"], [(q, verdict.careful(x) if q == k else x) for q, x in f.items()])
+    return dict(one_at_a_time={k: dict(probability=a, odds_divided_by=co / b) for k, (a, b) in moves.items()}, moves_it_most=max(moves, key=lambda k: co / moves[k][1]))
+
+
+def side_views(f, hit, loose, depths):
+    """Reported next to the verdict, but not able to change it (PREDICTIONS.md). depths: K below the surroundings, isolated natural patches."""
+    co = verdict.step(VISIBLE["central"], INSIDE, hit["central"], list(f.items()))[1]
+    out = dict(loose_isolation=dict(central=both(f, rate(loose), loose["upper95"])[0][0], least=both(f, rate(loose), loose["upper95"])[1][0]))
+    k = sum(x >= 60 for x in depths)
+    ratio = DEEP_IF_TEST / ((k + 1) / (len(depths) + 1))
+    out["depth_counted"] = dict(natural_patches=len(depths), as_deep_as_60K=k, ratio=ratio, central=co * ratio / (1 + co * ratio))
+    out["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4))
+    no_strip = {a: b for a, b in f.items() if "strip" not in a}
+    out["strip_left_out"] = dict(central=both(no_strip, hit["central"], hit["least"])[0][0])
+    return out
+
+
 def main():
     res, d = tests()
     out = dict(tests={str(k): v for k, v in res.items()}, visible=VISIBLE, inside=INSIDE)
@@ -130,7 +153,10 @@ def main():
             for name, moist in (("dry", 0.70 / 0.15), ("moist", 0.30 / 0.85), ("not counted", 1.0)):
                 (c, co), (w, wo) = both(ratios(res, d, moist), rate(q), q["upper95"])
                 rows.append(dict(air=name, central=c, least=w, central_odds=co, least_odds=wo))
-            out["provisional"] = dict(hit_rate=dict(central=rate(q), least=q["upper95"]), rows=rows)
+            hit, f = dict(central=rate(q), least=q["upper95"]), ratios(res, d)
+            depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "avhrr_patches.csv")) if x["isolated"] == "True" and x["blurred"] == "0" and x["set"] in ("TIROS-N_asc", "NOAA-07_asc")]
+            out["provisional"] = dict(hit_rate=hit, factors=f, central=rows[2]["central"], least=rows[2]["least"], rows=rows, **one_at_a_time(f, hit),
+                                      reported_only=side_views(f, hit, d["other"]["sharp"]["afternoon_loose"], depths))
             if d["hirs"] and d["hirs"]["result_as_written"] == "FAIL":
                 alt = {**res, 2: {**res[2], "result": "FAIL"}}
                 (c, _), (w, _) = both(ratios(alt, d), rate(q), q["upper95"])
@@ -155,24 +181,9 @@ def main():
             g = ratios(alt, d)
             (c2, _), (w2, _) = both(g, hit["central"], hit["least"])
             out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, verdict=verdict.scale(c2, w2, {k: v["result"] for k, v in alt.items()}))
-        # which input moves the central figure most when it alone takes its least favourable value
-        moves = {"chance that such a cloud still shows after two hours": verdict.step(VISIBLE["least"], INSIDE, hit["central"], list(f.items())),
-                 "how often nature makes such a patch (Test 3)": verdict.step(VISIBLE["central"], INSIDE, hit["least"], list(f.items()))}
-        for k, r in f.items():
-            moves[k] = verdict.step(VISIBLE["central"], INSIDE, hit["central"], [(q, verdict.careful(x) if q == k else x) for q, x in f.items()])
-        out["one_at_a_time"] = {k: dict(probability=a, odds_divided_by=co / b) for k, (a, b) in moves.items()}
-        out["moves_it_most"] = max(moves, key=lambda k: co / moves[k][1])
-        # reported, but not able to change the verdict
-        L = d["placebo"]["loose"]
-        side = dict(loose_isolation=dict(central=both(f, rate(L), L["upper95"])[0][0], least=both(f, rate(L), L["upper95"])[1][0]))
-        q = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
-        k = sum(x >= 60 for x in q)
-        depth = DEEP_IF_TEST / ((k + 1) / (len(q) + 1))
-        side["depth_counted"] = dict(natural_patches=len(q), as_deep_as_60K=k, ratio=depth, central=co * depth / (1 + co * depth))
-        side["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4))
-        no_strip = {a: b for a, b in f.items() if "strip" not in a}
-        side["strip_left_out"] = dict(central=both(no_strip, hit["central"], hit["least"])[0][0])
-        out["reported_only"] = side
+        out.update(one_at_a_time(f, hit))
+        depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
+        out["reported_only"] = side_views(f, hit, d["placebo"]["loose"], depths)
     json.dump(out, open(RES / "verdict.json", "w"), indent=1)
     names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}
     with open(RES / "scorecard.csv", "w", newline="") as fh:

@@ -67,9 +67,9 @@
    "rules": "08:58:38",
    "on_github": "08:58:40",
    "opened": "09:00:17",
-   "result": "waiting",
+   "result": "09:47:46",
    "rule_commit": "26a5072",
-   "result_commit": null
+   "result_commit": "f992647"
   },
   {
    "test": "4",

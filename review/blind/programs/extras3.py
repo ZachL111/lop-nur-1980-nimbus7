@@ -1,0 +1,38 @@
+"""Last comparison numbers for the report: Earth start around patch 1, 6.7 um backgrounds at equal viewing angle, height effect of the ground, extent of the patches in file coordinates, larger clouds near patches 2 and 3, match quality of the timing model.  Out: extras3.json"""
+import os, sys, json
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from common import load, scene, DTH
+from geo import Geo
+from dem import Dem
+import orbit as O
+J = lambda f: json.load(open(os.path.join(HERE, f + '.json')))
+d, o, G = load(), scene(), Geo(); w, t = o['T67'].astype(float), o['T11'].astype(float); z = np.load(os.path.join(HERE, 'limb.npz')); a = np.load(os.path.join(HERE, 'angles.npz')); out = {}
+# 1. Earth start, scans 3047-3054: as stored (1-based 11.5 um sample number of the half-height point) and after the timing rule
+s = np.arange(3046, 3054); C = a['limbL'][s] + 1; out['earth_start_patch1'] = dict(scan=(s + 1).tolist(), stored=(z['L'][s] + 1).tolist(), corrected=C.tolist(), stored_range=float(np.ptp(z['L'][s])), corrected_range=float(np.ptp(C))); print('Earth start', dict(zip((s + 1).tolist(), np.round(z['L'][s] + 1, 2)))); print('  corrected', np.round(C, 2), 'range %.2f -> %.2f' % (np.ptp(z['L'][s]), np.ptp(C)))
+# 2. 6.7 um at patch 1, scan by scan, against the median of the same sample number over 141 scans
+an = w - np.nanmedian(w[3048 - 70:3048 + 71], 0)[None]; dip = an[s, 11:16].min(1); out['dip67_patch1'] = dict(scan=(s + 1).tolist(), dip=dip.tolist()); print('6.7 um dips', np.round(dip, 1))
+quiet = np.r_[an[2979:3040, 11:16].ravel(), an[3060:3118, 11:16].ravel()]; out['dip67_patch1']['quiet_scatter'] = float(1.4826 * np.nanmedian(np.abs(quiet - np.nanmedian(quiet)))); print('  scatter of single values elsewhere %.2f' % out['dip67_patch1']['quiet_scatter'])
+# 3. table rows
+T = J('table15'); D2 = {(c['scan'], c['sample']): c for c in J('detect_v2')['candidates']}; rows = []
+for x in T:
+    i, k, j = x['scan'] - 1, x['sample'] - 1, x['t67_sample'] - 1; bg = float(np.nanmedian(np.r_[w[max(i - 25, 0):i - 7, j], w[i + 8:i + 26, j]])); la, lo = x['lat'], (x['lon'] + 180) % 360 - 180
+    D = Dem(7, lo - 2.6, lo + 2.6, la - 1.9, la + 1.9); gy, gx = np.meshgrid(np.linspace(la - 1.4, la + 1.4, 57), np.linspace(lo - 1.9, lo + 1.9, 57), indexing='ij'); e, n = O.enu_km(gy, gx, la, lo); r = np.hypot(e, n); zz = D(gy.ravel(), gx.ravel()).reshape(gy.shape); zr = float(np.nanmedian(zz[(r > 25) & (r < 150)])); eff = min(-6.5e-3 * (x['z_here'] - zr), -6.5e-3 * (float(D(np.array([la]), np.array([lo]))[0]) - zr))   # ground within 12 km, or at the very point: the worse of the two
+    m = np.array(D2[(i, k)]['members']); la_, lo_ = o['lat'][m[:, 0], m[:, 1]], (o['lon'][m[:, 0], m[:, 1]] + 180) % 360 - 180; rows.append(dict(rank=x['rank'], t67_background_same_sample=bg, height_effect_K=eff, file_lat=[float(la_.min()), float(la_.max())], file_lon=[float(lo_.min()), float(lo_.max())], scans=[int(m[:, 0].min()) + 1, int(m[:, 0].max()) + 1], samples=[int(m[:, 1].min()) + 1, int(m[:, 1].max()) + 1], centre_file=[float(np.average(la_, weights=x['tenv'] - t[m[:, 0], m[:, 1]])), float(np.average(lo_, weights=x['tenv'] - t[m[:, 0], m[:, 1]]))]))
+    print('%2d  6.7 here %.1f bg %.1f | height effect %+.1f K | scans %d-%d samples %d-%d lat %.2f-%.2f lon %.2f-%.2f weighted centre %.2f %.2f' % (x['rank'], x['t67'], bg, eff, *rows[-1]['scans'], *rows[-1]['samples'], *rows[-1]['file_lat'], *rows[-1]['file_lon'], *rows[-1]['centre_file']))
+out['rows'] = rows; out['height_effect_worst'] = float(min(r['height_effect_K'] for r in rows))
+out['block_patch1'] = dict(scans=list(range(3046, 3056)), samples115=list(range(21, 29)), t115=[[float(v) for v in t[i - 1, 20:28]] for i in range(3046, 3056)], samples67=list(range(11, 18)), t67=[[float(v) for v in w[i - 1, 10:17]] for i in range(3046, 3056)])
+# 4. larger clouds near patches 2 and 3
+S = J('surroundings'); big = sorted(S['2']['others'], key=lambda x: -x['n'])[:2]; out['near2'] = [dict(n=b['n'], tmin=b['tmin'], edge=b['dist'], cold=b['dist_cold'], dir=b['dir'], scan=b['scan'], sample=b['sample']) for b in big]; print('patch 2', out['near2'])
+g3 = np.load(os.path.join(HERE, 'tmp/expect_3.npz')); m = (g3['r'] < 500) & (g3['n'] < -250) & (g3['dif'] < -13); out['near3_south'] = dict(n=int(m.sum()), nearest=float(g3['r'][m].min()), coldest=float(g3['T'][m].min()), north=[float(g3['n'][m].min()), float(g3['n'][m].max())]); print('patch 3 south', out['near3_south'])
+i, k = 2972, 244; W = G.A67(); j = int(np.argmin(np.abs(W[i] - G.A_true[i, k]))); bg = float(np.nanmedian(np.r_[w[i - 3:i + 4, j - 12:j - 7].ravel(), w[i - 3:i + 4, j + 8:j + 13].ravel()])); ii, kk = i - int(g3['i0']), k - int(g3['k0']); out['near3_2973'] = dict(t11=float(t[i, k]), t67=float(w[i, j]), t67_background=bg, km=float(g3['r'][ii, kk]), km_north=float(g3['n'][ii, kk])); print('scan 2973/245', out['near3_2973'])
+# 5. does the timing model match the ground better than the file positions?
+terr = J('terrain_windows'); good = [r for r in terr if np.isfinite(r['true']['dk']) and r['true']['r2'] > .35 and r['true']['sk'] < .35 and r['true']['si'] < .45]; fr = [(r['true']['r2'], r['file'].get('r2') if r['file'].get('r2') is not None else np.nan) for r in good]; both = [(a_, b_) for a_, b_ in fr if np.isfinite(b_)]; out['match'] = dict(terrain=len(good), coast=J('pointing')['n'] - len(good), compared=len(both), better=sum(a_ > b_ for a_, b_ in both), r2_true=float(np.median([a_ for a_, b_ in both])), r2_file=float(np.median([b_ for a_, b_ in both]))); print('match', out['match'])
+# 5b. where along the orbit do the matched windows lie, and what do the limbs say where there are none?
+cw = [r for r in J('coast_windows') if np.isfinite(r['true'][0]) and abs(r['true'][2]) > .55 and r['true'][3] < .35 and r['true'][4] < .45 and (r['i0'] + 24, r['k0'] + 20) not in {(g_['i0'] + g_['ns'] / 2, g_['k0'] + g_['nk'] / 2) for g_ in good}]
+mid = np.array([g_['i0'] + g_['ns'] / 2 + 1 for g_ in good] + [r['i0'] + 25 for r in cw]); late = mid[mid > 2430]; out['match'].update(all=len(mid), first_half=int((mid <= 2430).sum()), first_scan_second_half=int(late.min()), last_scan=int(late.max()), near_1_and_3=int(((mid > 2850) & (mid <= 3250)).sum())); print('windows along the orbit', out['match'])
+lz = np.load(os.path.join(HERE, 'limb_roll.npz')); S_, ro = lz['S'] + 1, lz['roll'] + J('limb_roll')['calibration']['both'][0]; mr = lambda a_, b_: [float(x) for x in np.nanpercentile(ro[(S_ > a_) & (S_ <= b_)], (50, 16, 84))]; out['limb_roll_along'] = {'271-1620': mr(270, 1620), '1891-2160': mr(1890, 2160), '2161-2430': mr(2160, 2430), '2971-3510': mr(2970, 3510), '4591-4860': mr(4590, 4860)}; print('roll error from the limbs', {k_: np.round(v, 2).tolist() for k_, v in out['limb_roll_along'].items()})
+md = np.nanmedian((G.A_true - G.A_file)[:, 20:350], 1) * DTH; m4 = np.convolve(md, np.ones(4) / 4, 'same'); tot = m4[S_ - 1] + ro; mt_ = lambda a_, b_: [float(x) for x in np.nanpercentile(tot[(S_ > a_) & (S_ <= b_)], (50, 16, 84))]; out['file_error_along_scan_from_limbs_deg'] = {'1-2430': mt_(0, 2430), '2431-4860': mt_(2430, 4860)}; print('error of the file along the scan from the limbs (timing + roll)', {k_: np.round(v, 2).tolist() for k_, v in out['file_error_along_scan_from_limbs_deg'].items()})
+# 6. flags
+f = d['flags'].astype(int); b10 = np.where((f >> 10) & 1)[0] + 1; out['frozen_attitude_scans'] = [int(b10.min()), int(b10.max())]; print('attitude flag scans', out['frozen_attitude_scans']); c = o['c115'] if 'c115' in o else d['c115']; out['limb_width_deg'] = J('geometry_limb')['width'] * DTH
+json.dump(out, open(os.path.join(HERE, 'extras3.json'), 'w'), indent=1)

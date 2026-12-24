@@ -1,8 +1,36 @@
 # Data
 
-| Folder | What | Source |
-|---|---|---|
-| `raw/` | The two Nimbus 7 THIR orbit files of the morning of 16 October 1980, unchanged | NASA GES DISC, product THIRN7L1CLDT version 001, downloaded 23 December 2026 with an Earthdata login |
-| `manifest/` | Lists of files, sites and downloads | this project |
-| `derived/` | Small files made from the larger data, enough to rebuild every number and figure | this project |
-| `external/` | Not in the repository. Filled by the download scripts in `code/` | original archives |
+Everything that the one-command build needs is in this folder. The larger originals are not, but every one of them is listed with its address, size and checksum, and the scripts that fetched them are in `code/`.
+
+| Place | What it is |
+|---|---|
+| `raw/` | The two Nimbus 7 THIR orbit files of the morning of 16 October 1980, unchanged and set to read-only |
+| `derived/` | Small files cut from the originals by the scripts named below |
+| `records/` | Facts taken from documents, with the source of each: records of the test, places of other air bursts, the list of literature searches |
+| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit |
+| `external/` | Not in the repository. The download scripts put the originals here |
+| `SHA256SUMS` | Checksums of every file in this folder. `python tools/manifest.py --check` compares them |
+
+## Where the data come from
+
+| Data | Archive | Account needed | Fetched by | Small files made from it |
+|---|---|---|---|---|
+| Nimbus 7 THIR, product THIRN7L1CLDT version 001 | NASA GES DISC | Yes, free NASA Earthdata login | `code/fetch_thir.py` | `raw/` (the two orbits themselves), `site_views.npz` |
+| ERA5 on pressure levels | NSF NCAR copy on AWS, Google Cloud copy as a spare | No | `code/era5.py`, called by the `fetch`, `air` and `winds` steps | `air_19801016.npz`, `air_downwind.npz`, `avhrr_endpoints.csv` |
+| NOAA-6, TIROS-N and NOAA-7 AVHRR, PATMOS-x version 5.3 | NOAA NCEI | No | `code/test2_before.py fetch`, `code/extra_avhrr.py fetch` | `noaa6_19801016_asc.npz`, `noaa6_19801016_des.npz`, `avhrr_passes/`, `avhrr_patches.csv` |
+| NOAA-6 AVHRR, PATMOS-x version 7 | NOAA open bucket on AWS | No | `code/test2_version7.py fetch` | `noaa6_v7_19801016.npz` |
+| NOAA-6 HIRS/2 level 1b | CEDA | No | `code/test2_hirs.py fetch` | `noaa6_hirs_19801016.npz` |
+| Nimbus 7 TOMS ozone and reflectivity, version 8 | NASA Goddard | No | `code/test4_ozone.py fetch` | `toms_october_1980.npz` |
+| Balloon soundings, IGRA version 2 | NOAA NCEI | No | `code/check_balloons.py fetch` | `balloons.csv` |
+| Ground height (Terrain Tiles) and lakes (Natural Earth) | AWS, GitHub | No | `code/make_terrain.py` | `terrain.npz` |
+
+The two files in `raw/` were downloaded by the author in December 2026 with a free Earthdata login.
+
+The pictures of the other days (figure 2) were cut from five more THIR files that the author had downloaded for an earlier search. Only the 500 scan lines around Lop Nur were kept of them. `manifest/thir_other_days.csv` gives the names, sizes and checksums of the whole files. `code/views.py` makes the same grids from the whole files once they are in `external/thir/`.
+
+## Terms and credits
+
+- **ERA5.** The files `air_19801016.npz`, `air_downwind.npz`, `avhrr_endpoints.csv` and `balloons.csv` contain modified Copernicus Climate Change Service information, 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+- **NASA data** (THIR, TOMS) and **NOAA data** (PATMOS-x, IGRA, HIRS) are free to use and to pass on. The archives ask to be cited; the paper does so. The HIRS files are served by CEDA under NOAA's open access terms.
+- **Terrain Tiles** ask for credit to their sources. For this region these are SRTM, GMTED2010 and ETOPO1: global ETOPO1 terrain data by the U.S. National Oceanic and Atmospheric Administration, SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.
+- **Natural Earth** is in the public domain.

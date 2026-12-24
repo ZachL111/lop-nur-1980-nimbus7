@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "A candidate nuclear test cloud in a Nimbus 7 weather satellite image of 16 October 1980"
+abstract: "Data, programs, rules fixed in advance and paper. Preprint, not peer reviewed."
+authors:
+  - family-names: Lewis
+    given-names: Zachary
+version: 1.0.0
+date-released: 2026-12-24
+repository-code: "https://github.com/ZachL111/lop-nur-1980-nimbus7"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - Nimbus 7
+  - THIR
+  - Lop Nur
+  - atmospheric nuclear test
+  - satellite meteorology

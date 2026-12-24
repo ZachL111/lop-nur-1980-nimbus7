@@ -29,10 +29,14 @@
  },
  "within_2_sigma_from": 10.5,
  "within_2_sigma_to": 12.0,
+ "debris_line_8_to_12_km": {
+  "length_km": 109.01838163227073,
+  "bearing": 100.18505778380364
+ },
  "worst_12_16": 2.9154161682022646,
- "wind_10.5": {
-  "sigma": 1.6956714418016483,
-  "miss_km": 37.8258868756574
+ "wind_10": {
+  "sigma": 2.10100640661975,
+  "miss_km": 47.21900335560296
  },
  "wind_minus_temperature_km": 1.5349586895228082,
  "largest_other_fit_km": 7.255454162670248,
@@ -40,6 +44,7 @@
  "lowest_air_bearing": 288.57385821614355,
  "strip_kelvin": 2.06744384765625,
  "first_version_off_km": 22.762145942684896,
+ "blind_top_in_air_of_the_day_km": 9.408985016699669,
  "blind_centre_off_km": 5.841713083522357,
  "first_version_best_sigma": 0.7378370945746868,
  "orbit_minutes": 104.20903333333334,
