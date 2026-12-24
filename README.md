@@ -34,6 +34,13 @@ cd lop-nur-1980-nimbus7
 
 It needs Python 3.12 or newer and, the first time, the internet for five Python packages. It computes every number and figure from the files in `data/`, builds the paper, compares each result with the one in this repository and each number in the text with the results. The exit code is 0 only if all of them agree. No account is needed, and nothing is downloaded except the packages.
 
+## What is still open
+
+Two sets of files would settle most of what is open. Both are free but need an account.
+
+1. The images of the same satellite from three Octobers (NASA). They are needed for Test 3 and for the moisture in Test 1. `python code/fetch_thir.py` downloads them, `python code/finish_tests.py` does the rest in the right order.
+2. The original NOAA-6 orbit file of 02:57 UTC (EUMETSAT). It shows the whole search area of Test 2. `python code/test2_orbits.py cut FILE` takes in the file, `./rebuild.sh` works out the result. The name of the file and our rules for it are in Addendum 6 of [PREDICTIONS.md](PREDICTIONS.md).
+
 ## What is where
 
 | Place | What it holds |

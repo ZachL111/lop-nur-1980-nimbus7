@@ -226,3 +226,14 @@ What was known: everything above. Test 2 is unclear because the daily file of PA
 - The original orbit files would replace this result, if they arrive.
 - Before the result is written down, the scan times and the image are drawn and looked at, because a seam was overlooked once.
 
+## Addendum 6, 24 December 2026: how an original NOAA-6 orbit file will be read, fixed before either is opened
+
+What was known: everything above, and the result with version 7: 78 % of the search area seen at 02:57 UTC, no cold patch, UNCLEAR. The two orbit files have not been obtained. EUMETSAT gives them out to registered users (`W_XX-EUMETSAT-Darmstadt,GAC+RADIOMETER,NOAA06+PYGAC+AVHR_C_EUMP_19801016T022519Z_19801016T041110Z_eps_r_l1c_0100` for the pass of 02:57 and `..._19801016T003535Z_19801016T022632Z_eps_r_l1c_0100` for the pass of 01:17). The program (`code/test2_orbits.py`) was tried only on three invented images (`tools/try_orbits.py`). They were drawn on the true pixel positions of the 02:57 pass, taken from an open sea-temperature file of which only positions and times were read. These positions cover the whole search area.
+
+- The rules and limits of Test 2 and of Addenda 1, 2 and 5 stay as they are. This addendum only says how the file is read.
+- The file of the 02:57 pass decides. If only that one arrives, the 01:17 pass stays as version 7 shows it.
+- The temperature is that of channel 4 (10.8 um). Scan lines that the file marks as faulty, or as lacking calibration or position, are left out. A cell takes the nearest sample within 26 km, at view angles up to 75 degrees, as for Nimbus 7.
+- The file gives no clear-sky temperature. For "hidden by other cloud" the one of PATMOS-x is used, cell by cell.
+- The file is used only if it agrees with version 7 where both show the same pass, with the limits of Addendum 5 (correlation at least 0.9, median difference at most 3 K).
+- For a close match, 1 sigma of the path is made of the wind error (2.5 m/s over the time of the path), the cloud's own size (25 km) and its position (8 and 5 km).
+- Before the result is written down, the image and its scan times are drawn and looked at.

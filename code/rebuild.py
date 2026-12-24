@@ -45,7 +45,8 @@ STAGES = [
     + one("look-alikes, second estimate", "code/extra_avhrr.py", "trials") + one("records of the time", "code/test5_records.py")
     + one("Test 3, trials", "code/placebo.py", "trials", needs=DER / "patches.csv")
     + one("moisture limit", "code/test1_moisture.py", "threshold", needs=DER / "moisture_samples.csv"),
-    one("moisture at the cloud", "code/test1_moisture.py", "run", needs=DER / "moisture_cloud.json"),
+    one("moisture at the cloud", "code/test1_moisture.py", "run", needs=DER / "moisture_cloud.json")
+    + one("Test 2, original files", "code/test2_orbits.py", "run", needs=next(DER.glob("noaa6_orbit_*.npz"), DER / "noaa6_orbit_0257.npz")),
     one("odds and verdict", "code/scorecard.py"),
     one("numbers for the text", "code/summary.py") + one("order of rules and data", "tools/timeline.py", needs="git"),
     one("figures", "code/figures.py"),
