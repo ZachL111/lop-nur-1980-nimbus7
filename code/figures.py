@@ -213,7 +213,40 @@ def fig_placebo():
     style.save(fig, OUT / "fig5_placebo.png")
 
 
-ALL = {"map": fig_map, "days": fig_days, "wind": fig_wind, "placebo": fig_placebo}
+def fig_before():
+    """NOAA-6 on the morning of the test: what each pass showed of the place where a natural cloud would have been."""
+    import patches
+    import test2_before as t2
+    r = load("test2_before.json")
+    s = t2.read("19801016", "des")
+    obs = load("observation.json")["corrected"]
+    fig, axs = plt.subplots(1, 2, figsize=(7.1, 3.0), layout="constrained", sharey=True)
+    for ax, q, name in zip(axs, r["passes"], "ab"):
+        h = int(q["pass_time"][:2]) + int(q["pass_time"][3:]) / 60
+        own = np.abs(s["hour"] - h) < t2.SAME_PASS
+        im = ax.pcolormesh(s["lon"], s["lat"], np.ma.masked_invalid(np.where(own, s["t"], np.nan)), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
+        geo_axes(ax, 84.5, 94.5, 38.6, 44.0, step=(2, 1))
+        ax.set_facecolor("#ececec")
+        m = np.zeros(patches.GLAT.shape)
+        m[tuple(np.array(q["cells"]).T)] = 1
+        ax.contour(patches.GLON, patches.GLAT, m, [0.5], colors=ORANGE, linewidths=1.3)
+        mark_zero(ax, label=False)
+        ax.plot(obs["centre_lon"], obs["centre_lat"], "o", ms=5, mfc="none", mec=INK, mew=1.1)
+        gap = (q["minutes_before_test"])
+        ax.set_title(f"{name}  {q['pass_time']} UTC, {int(gap // 60)} h {int(gap % 60):02d} min before the test")
+        ax.text(0.02, 0.03, f"{100 * q['seen']:.0f} % of the outlined area seen", transform=ax.transAxes, fontsize=7.5, path_effects=style.halo())
+    axs[0].annotate("search area", (86.3, 42.75), xytext=(-2, 14), textcoords="offset points", fontsize=7.5, ha="center", path_effects=style.halo())
+    axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(12, -24), textcoords="offset points", fontsize=7, path_effects=style.halo(),
+                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.7))
+    axs[1].annotate("not in the\nfile for\nthis pass", (92.6, 42.6), fontsize=7, color=SOFT, ha="center", va="center")
+    axs[0].annotate("not in the\nfile for\nthis pass", (86.0, 39.6), fontsize=7, color=SOFT, ha="center", va="center")
+    bar = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.012, aspect=28)
+    bar.set_label("temperature at 11 µm (K)")
+    bar.outline.set_visible(False)
+    style.save(fig, OUT / "fig4_before.png")
+
+
+ALL = {"map": fig_map, "days": fig_days, "wind": fig_wind, "before": fig_before, "placebo": fig_placebo}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

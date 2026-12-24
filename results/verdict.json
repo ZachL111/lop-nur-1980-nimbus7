@@ -1,0 +1,86 @@
+{
+ "tests": {
+  "1": {
+   "result": "WAITING",
+   "key": "air from 11 km ends 16 km (0.74 sigma) from the cloud; moisture needs the Test 3 images",
+   "file": "results/test1_wind.json"
+  },
+  "2": {
+   "result": "UNCLEAR",
+   "key": "50 % of the search area seen clear at 02:57 UTC, 0 cold patches",
+   "file": "results/test2_before.json"
+  },
+  "3": {
+   "result": "WAITING",
+   "key": "needs 153 image files behind the NASA login",
+   "file": ""
+  },
+  "4": {
+   "result": "NEUTRAL",
+   "key": "+8.8 DU against a noise of 6.3 DU (1.4 sigma)",
+   "file": "results/test4_ozone.json"
+  },
+  "5": {
+   "result": "WAITING",
+   "key": "",
+   "file": ""
+  }
+ },
+ "visible": {
+  "central": 0.3,
+  "least": 0.1
+ },
+ "inside": 0.9,
+ "verdict": "WAITING",
+ "waiting_for_tests": [
+  1,
+  3,
+  5
+ ],
+ "what_if": [
+  {
+   "air": "dry",
+   "image_before": "PASS",
+   "hit_rate_0.001": 0.9995129079396006,
+   "hit_rate_0.003": 0.9985401459854014,
+   "hit_rate_0.01": 0.9951503394762367,
+   "hit_rate_0.03": 0.9855907780979827,
+   "hit_rate_0.1": 0.9535315985130112,
+   "hit_rate_for_90": 0.22800000000000006,
+   "hit_rate_for_99": 0.020727272727272733
+  },
+  {
+   "air": "dry",
+   "image_before": "UNCLEAR",
+   "hit_rate_0.001": 0.9990749306197965,
+   "hit_rate_0.003": 0.997229916897507,
+   "hit_rate_0.01": 0.9908256880733946,
+   "hit_rate_0.03": 0.972972972972973,
+   "hit_rate_0.1": 0.9152542372881356,
+   "hit_rate_for_90": 0.12000000000000004,
+   "hit_rate_for_99": 0.010909090909090912
+  },
+  {
+   "air": "moist",
+   "image_before": "PASS",
+   "hit_rate_0.001": 0.9935976757949104,
+   "hit_rate_0.003": 0.9810358565737052,
+   "hit_rate_0.01": 0.9394648489164716,
+   "hit_rate_0.03": 0.8380070786822761,
+   "hit_rate_0.1": 0.6081401475237092,
+   "hit_rate_for_90": 0.017243697478991602,
+   "hit_rate_for_99": 0.0015676088617265092
+  },
+  {
+   "air": "moist",
+   "image_before": "UNCLEAR",
+   "hit_rate_0.001": 0.9879052749263136,
+   "hit_rate_0.003": 0.9645727895206907,
+   "hit_rate_0.01": 0.8909257561869844,
+   "hit_rate_0.03": 0.7313769751693002,
+   "hit_rate_0.1": 0.4495837187789084,
+   "hit_rate_for_90": 0.009075630252100843,
+   "hit_rate_for_99": 0.0008250572956455312
+  }
+ ]
+}

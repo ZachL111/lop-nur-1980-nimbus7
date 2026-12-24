@@ -1,0 +1,6 @@
+test,name,result,key number,file
+1,Air: wind and moisture,WAITING,air from 11 km ends 16 km (0.74 sigma) from the cloud; moisture needs the Test 3 images,results/test1_wind.json
+2,Image before the test (NOAA-6),UNCLEAR,"50 % of the search area seen clear at 02:57 UTC, 0 cold patches",results/test2_before.json
+3,How often nature fools us,WAITING,needs 153 image files behind the NASA login,
+4,Ozone downwind,NEUTRAL,+8.8 DU against a noise of 6.3 DU (1.4 sigma),results/test4_ozone.json
+5,Records of the time,WAITING,,

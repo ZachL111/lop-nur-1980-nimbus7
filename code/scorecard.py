@@ -1,0 +1,154 @@
+"""Scorecard of the five tests, the odds and the verdict, from the files in results/ and nothing else.
+
+    python code/scorecard.py        -> results/verdict.json, results/scorecard.csv
+
+The rules are those of PREDICTIONS.md. A test whose data have not arrived is marked WAITING, and then there is no verdict.
+"""
+import csv
+import json
+import math
+import pathlib
+
+import verdict
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RES, DER = ROOT / "results", ROOT / "data" / "derived"
+VISIBLE = dict(central=0.3, least=0.1)
+INSIDE = 0.9
+T2 = {"PASS": 0.95 / 0.50, "FAIL": 0.01 / 0.50, "UNCLEAR": 1.0, "NO DATA": 1.0}
+CLOSE = 0.003 / 0.50
+DEEP_IF_TEST = 0.4
+
+
+def load(name):
+    p = RES / name
+    return json.load(open(p)) if p.exists() else None
+
+
+def rate(q):
+    """Hit rate for the central case: the measured one, or half a hit if there was none."""
+    return q["hits"] / q["trials"] if q["hits"] else 0.5 / (q["trials"] + 1)
+
+
+def close_match(passes):
+    return any(g.get("close_match") for p in passes for g in p["groups"])
+
+
+def tests():
+    """Result of every test: dict number -> dict(result, key, file, ratio parts)."""
+    wind, moist, daily, orbit = load("test1_wind.json"), load("test1_moisture.json"), load("test2_before.json"), load("test2_orbits.json")
+    placebo, ozone, records = load("test3_placebo.json"), load("test4_ozone.json"), load("test5_records.json")
+    out = {}
+    b = wind["best"]
+    key = f"air from {b['release_km']:g} km ends {b['miss_km']:.0f} km ({b['sigma']:.2f} sigma) from the cloud"
+    if not wind["wind_fits"]:
+        out[1] = dict(result="FAIL", key=key, file="results/test1_wind.json")
+    elif moist is None:
+        out[1] = dict(result="WAITING", key=key + "; moisture needs the Test 3 images", file="results/test1_wind.json")
+    else:
+        out[1] = dict(result="PASS" if moist["result"] == "dry" else "UNCLEAR", key=f"{key}; at most {max([moist['rh_max_at_cloud']] + moist['along_path']):.0f} % humidity over ice, limit {moist['threshold']:.0f} %",
+                      file="results/test1_wind.json, results/test1_moisture.json")
+    t = orbit or daily
+    if t is None:
+        out[2] = dict(result="WAITING", key="", file="")
+    else:
+        last = max(t["passes"], key=lambda p: p["pass_time"]) if t["passes"] else None
+        out[2] = dict(result=t["result"], key="no image" if last is None else f"{100 * last['visible']:.0f} % of the search area seen clear at {last['pass_time']} UTC, {sum(len(p['groups']) for p in t['passes'])} cold patches",
+                      file="results/test2_orbits.json" if orbit else "results/test2_before.json")
+    if placebo is None:
+        out[3] = dict(result="WAITING", key="needs 153 image files behind the NASA login", file="")
+    else:
+        p = placebo["primary"]
+        out[3] = dict(result=placebo["result"], key=f"{p['hits']} hits in {p['trials']} trials, {100 * p['rate']:.1f} % (95 % limit {100 * p['upper95']:.1f} %)", file="results/test3_placebo.json")
+    z = ozone["cloud_8_12_km"]
+    out[4] = dict(result=ozone["result"], key=f"{z['difference_17']:+.1f} DU against a noise of {z['noise']:.1f} DU ({z['sigma_17']:.1f} sigma)", file="results/test4_ozone.json")
+    out[5] = dict(result="WAITING", key="", file="") if records is None else dict(result=records["result"], key=records["key"], file="results/test5_records.json")
+    return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone)
+
+
+def ratios(res, d, moist=None):
+    """The factors after the starting odds, by name."""
+    f = {}
+    if res[2]["result"] != "FAIL":
+        m = d["moist"]["ratio"] if d["moist"] else moist
+        if m is not None:
+            f["moisture of the air (Test 1)"] = m
+    f["strip upwind of ground zero (Test 1)"] = d["wind"]["strip"]["ratio"]
+    r2 = T2.get(res[2]["result"], 1.0)
+    f["image before the test (Test 2)"] = CLOSE if res[2]["result"] == "FAIL" and close_match(d["before"]["passes"]) else r2
+    if res[4]["result"] != "NEUTRAL":
+        f["ozone (Test 4)"] = d["ozone"]["ratio"]
+    return f
+
+
+def both(f, central_rate, upper_rate):
+    c = verdict.step(VISIBLE["central"], INSIDE, central_rate, list(f.items()))
+    w = verdict.step(VISIBLE["least"], INSIDE, upper_rate, [(k, verdict.careful(v)) for k, v in f.items()])
+    return c, w
+
+
+def main():
+    res, d = tests()
+    out = dict(tests={str(k): v for k, v in res.items()}, visible=VISIBLE, inside=INSIDE)
+    waiting = [k for k, v in res.items() if v["result"] == "WAITING"]
+    if waiting:
+        out["verdict"] = "WAITING"
+        out["waiting_for_tests"] = waiting
+        # what the missing data could still do: the central probability for a range of hit rates
+        table = []
+        for dry in (True, False):
+            for t2 in ("PASS", "UNCLEAR"):
+                f = ratios({**res, 2: {**res[2], "result": t2}}, d, moist=0.70 / 0.15 if dry else 0.30 / 0.85)
+                row = dict(air="dry" if dry else "moist", image_before=t2)
+                for h in (0.001, 0.003, 0.01, 0.03, 0.10):
+                    row[f"hit_rate_{h}"] = both(f, h, h)[0][0]
+                # highest hit rate that still gives 90 % and 99 %
+                base = both(f, 1.0, 1.0)[0][1]
+                row["hit_rate_for_90"], row["hit_rate_for_99"] = base / 9, base / 99
+                table.append(row)
+        out["what_if"] = table
+    else:
+        p = d["placebo"]["primary"]
+        f = ratios(res, d)
+        real = d["placebo"]["real"][0]
+        if not real["strict"] > 0:
+            raise SystemExit("the cloud is outside its own 90 % area: PREDICTIONS.md asks for the 99 % area here")
+        hit = dict(central=rate(p), least=p["upper95"])
+        (c, co), (w, wo) = both(f, hit["central"], hit["least"])
+        out.update(hit_rate=hit, factors=f, factors_least={k: verdict.careful(v) for k, v in f.items()}, central=c, central_odds=co, least=w, least_odds=wo)
+        marks = {k: v["result"] for k, v in res.items()}
+        v = verdict.scale(c, w, marks)
+        if v == "CONFIRMED" and res[2]["result"] == "NO DATA":
+            v = "SUPPORTED"
+        out["verdict"] = v
+        # which input moves the central figure most when it alone takes its least favourable value
+        moves = {"chance that such a cloud still shows after two hours": verdict.step(VISIBLE["least"], INSIDE, hit["central"], list(f.items())),
+                 "how often nature makes such a patch (Test 3)": verdict.step(VISIBLE["central"], INSIDE, hit["least"], list(f.items()))}
+        for k, r in f.items():
+            moves[k] = verdict.step(VISIBLE["central"], INSIDE, hit["central"], [(q, verdict.careful(x) if q == k else x) for q, x in f.items()])
+        out["one_at_a_time"] = {k: dict(probability=a, odds_divided_by=co / b) for k, (a, b) in moves.items()}
+        out["moves_it_most"] = max(moves, key=lambda k: co / moves[k][1])
+        # reported, but not able to change the verdict
+        L = d["placebo"]["loose"]
+        side = dict(loose_isolation=dict(central=both(f, rate(L), L["upper95"])[0][0], least=both(f, rate(L), L["upper95"])[1][0]))
+        q = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
+        k = sum(x >= 60 for x in q)
+        depth = DEEP_IF_TEST / ((k + 1) / (len(q) + 1))
+        side["depth_counted"] = dict(natural_patches=len(q), as_deep_as_60K=k, ratio=depth, central=co * depth / (1 + co * depth))
+        side["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4))
+        no_strip = {a: b for a, b in f.items() if "strip" not in a}
+        side["strip_left_out"] = dict(central=both(no_strip, hit["central"], hit["least"])[0][0])
+        out["reported_only"] = side
+    json.dump(out, open(RES / "verdict.json", "w"), indent=1)
+    names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}
+    with open(RES / "scorecard.csv", "w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["test", "name", "result", "key number", "file"])
+        for k in range(1, 6):
+            w.writerow([k, names[k], res[k]["result"], res[k]["key"], res[k]["file"]])
+    print(open(RES / "scorecard.csv").read())
+    print(json.dumps({k: v for k, v in out.items() if k != "tests"}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
