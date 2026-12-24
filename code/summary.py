@@ -1,0 +1,66 @@
+"""Numbers that the text needs in another form than the tests write them -> results/summary.json. Nothing new is decided here."""
+import datetime as dt
+import json
+import math
+import pathlib
+
+import thir
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RES = ROOT / "results"
+SHOT = dt.datetime(1980, 10, 16, 4, 30, 29, 670000)
+R, H = 6371.0, 955.0                      # km, Earth and orbit
+IFOV = 0.007                              # radian, 11.5 um channel (THIR guide, page 28)
+
+
+def load(name):
+    p = RES / f"{name}.json"
+    return json.load(open(p)) if p.exists() else None
+
+
+def words(minutes):
+    m = int(round(minutes))
+    return f"{m // 60} h {m % 60:02d} min" if m >= 60 else f"{m} min"
+
+
+def main():
+    o, w, t2, z, b = load("observation"), load("test1_wind"), load("test2_before"), load("test4_ozone"), load("check_balloons")
+    out = {}
+    image = dt.datetime.fromisoformat(o["as_filed"]["time"])
+    out["image_after_test"] = words((image - SHOT).total_seconds() / 60)
+    # footprint of one sample at the cloud
+    zen = math.radians(o["corrected"]["view_zenith"])
+    nadir = math.asin(R / (R + H) * math.sin(zen))
+    reach = R * math.sin(zen - nadir) / math.sin(nadir)
+    out["sample_km_along_track"], out["sample_km_along_scan"] = IFOV * reach, IFOV * reach / math.cos(zen)
+    out["surroundings_minus_coldest"] = o["as_filed"]["background"] - o["as_filed"]["t_min"]
+    top = o["true_position"]["9.5"]
+    out["cloud_km"], out["cloud_bearing"], out["cloud_lat"], out["cloud_lon"] = top["km"], top["bearing"], top["lat"], top["lon"]
+    out["cloud_speed_m_s"] = top["km"] * 1000 / (image - SHOT).total_seconds()
+    out["patch_across_km"] = 2 * math.sqrt(o["patch"]["area_km2"] / math.pi)
+    g = o["orbit_9991_gap"]
+    out["gap_start"], out["gap_end"] = g["start"][11:16], g["end"][11:16]
+    out["gap_covers_minutes_after"] = (dt.datetime.fromisoformat(g["end"]) - SHOT).total_seconds() / 60
+    # wind
+    h = {q["release_km"]: q for q in w["heights"]}
+    for k in (9.5, 11.0):
+        out[f"wind_{k:g}"] = dict(km=h[k]["km"], bearing=h[k]["bearing"], sigma=h[k]["sigma"], miss_km=h[k]["miss_km"])
+    out["within_2_sigma_from"], out["within_2_sigma_to"] = min(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14), max(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14)
+    out["worst_12_16"] = max(h[k]["sigma"] for k in h if 12 <= k <= 16)
+    low = w["strip"]["low_wind"][0]
+    out["lowest_air_km"] = math.hypot(low["east_km"], low["north_km"])
+    out["lowest_air_bearing"] = math.degrees(math.atan2(low["east_km"], low["north_km"])) % 360
+    out["strip_kelvin"] = -next(q["kelvin"] for q in o["streak"]["bins"] if q["upwind_from_km"] == 20)
+    # NOAA-6
+    for p, name in zip(t2["passes"], ("first", "second")):
+        out[f"noaa6_{name}"] = dict(before=words(p["minutes_before_test"]), unseen=1 - p["seen"])
+    out["noaa6_greatest_contrast"] = max(p["greatest_contrast"] for p in t2["passes"])
+    e = load("extra_evening")
+    q = [p for p in e["passes"] if p["seen"] > 0.8][0]
+    out["evening"] = dict(time=q["pass_time"], hours_after=q["hours_after_image"], km_from_ground_zero=float(thir.distance_bearing(40.719, 89.651, q["centre_lat"], q["centre_lon"])[0]))
+    json.dump(out, open(RES / "summary.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

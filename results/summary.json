@@ -1,0 +1,47 @@
+{
+ "image_after_test": "2 h 04 min",
+ "sample_km_along_track": 14.267657072872165,
+ "sample_km_along_scan": 41.512319907061745,
+ "surroundings_minus_coldest": 68.609375,
+ "cloud_km": 128.56245743595966,
+ "cloud_bearing": 117.96672519282552,
+ "cloud_lat": 40.16905429802311,
+ "cloud_lon": 90.98738787526784,
+ "cloud_speed_m_s": 17.314016251910303,
+ "patch_across_km": 85.93479713983122,
+ "gap_start": "04:08",
+ "gap_end": "04:54",
+ "gap_covers_minutes_after": 23.921666666666667,
+ "wind_9.5": {
+  "km": 104.39789023478875,
+  "bearing": 130.70681391981188,
+  "sigma": 1.5666586590287663,
+  "miss_km": 35.34316975337836
+ },
+ "wind_11": {
+  "km": 137.66239186348662,
+  "bearing": 123.19761869945349,
+  "sigma": 0.7378370945746868,
+  "miss_km": 16.082722493952257
+ },
+ "within_2_sigma_from": 9.5,
+ "within_2_sigma_to": 11.5,
+ "worst_12_16": 3.672962643896138,
+ "lowest_air_km": 29.60645538642083,
+ "lowest_air_bearing": 288.57385821614355,
+ "strip_kelvin": 4.34454345703125,
+ "noaa6_first": {
+  "before": "3 h 13 min",
+  "unseen": 0.7673216132368149
+ },
+ "noaa6_second": {
+  "before": "1 h 33 min",
+  "unseen": 0.5
+ },
+ "noaa6_greatest_contrast": 14.09918212890625,
+ "evening": {
+  "time": "12:37",
+  "hours_after": 6.061966666666667,
+  "km_from_ground_zero": 495.4515596567965
+ }
+}

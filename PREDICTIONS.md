@@ -162,3 +162,17 @@ An orbit file holds the full width of its pass, so it can show the rest of the a
 - FAIL: a similar patch in either pass.
 - UNCLEAR: anything else.
 - The result from the orbit files then replaces the one from PATMOS-x. Both are reported.
+
+## Addendum 3, 24 December 2026: the second instrument of NOAA-6, fixed before its files of 16 October are opened
+
+What was known: everything in Addendum 2. NOAA-6 also carried HIRS/2, an infrared sounder with a window channel at 11.1 um. The British archive CEDA offers its orbit files without an account, among them the two orbits of the morning of 16 October 1980. An orbit file holds the full width of the pass, so the 02:57 pass can show the part of the search area that the PATMOS-x file leaves out. The reader (`code/hirs.py`) and the test (`code/test2_hirs.py`) were tried on the file of 10 November 1980, 02:03 UTC, only. There HIRS follows AVHRR with a correlation of 0.97 and a median difference of 0.6 K. No temperature of 16 October 1980 has been looked at.
+
+HIRS sees in ellipses of about 30 by 55 km here, with gaps between them. A small cloud looks weaker to it than to AVHRR. So the limits of the AVHRR rule (30 and 45 K, for a cloud of 73 K) are carried over as shares of what the candidate itself would show:
+
+- The candidate, as THIR saw it, is laid on 3,000 possible places in the search area, over clear ground, and averaged over the HIRS views. The median of its largest contrast is called U. With the November pass, at the same view angles, U is 27 to 29 K.
+- A view is a cold patch if it is at least 0.41 U (30/73) colder than the 80th percentile of the views within 150 km, after the correction for elevation. It is similar to the candidate if it reaches 0.62 U (45/73). The size cannot be measured and is not asked for, which makes a FAIL easier.
+- A place counts as seen if the candidate would have shown at least 1.5 times the patch limit there. Views that are 15 K or more colder than the clear-sky temperature in the PATMOS-x file are hidden and cannot make a place count as seen.
+- HIRS is used only if it agrees with AVHRR where both show the same pass: correlation at least 0.9, median difference at most 3 K.
+- PASS: at least 80 % of the places in the area of the 02:57 pass are seen, and neither pass has a cold patch in its area. FAIL: a similar view in either pass. UNCLEAR: anything else.
+- As fixed at the start, a result from another instrument may be used with the ratios of Test 2, but the best verdict then stays SUPPORTED. If HIRS and AVHRR disagree, the worse result for the claim counts.
+- The AVHRR orbit files, if they arrive, replace this result, and lift the limit.

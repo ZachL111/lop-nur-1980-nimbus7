@@ -27,7 +27,7 @@ SIMILAR_K, SIMILAR_T, WEAK_K = 45.0, 245.0, 30.0
 SIZE = (0.5, 2.0)                      # times the area of the candidate
 LEAST = 500.0                          # km2 inside the area
 SAME_PASS = 0.2                        # hours; the daily file joins several passes, a cell counts only for the pass that took it
-LAST = 4.5                             # hours UTC, the time of the test
+LAST = 4.5 + 29.67 / 3600              # hours UTC, the time of the test
 
 
 def small(day, node):
