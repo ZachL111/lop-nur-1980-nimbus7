@@ -1,0 +1,140 @@
+# Predictions and rules, fixed before the data were opened
+
+Question: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980, 06:34 UTC, the cloud of the Chinese nuclear test fired that morning at 04:30:29.67 UTC at 40.719 N, 89.651 E?
+
+This file was committed before the data of any of the five tests were opened. The Git history and the time stamps on GitHub show the order. After a test's data have been opened its rules do not change. If a rule turns out to be bad, the paper says so and gives the result under the old rule and the new one.
+
+Two steps are filled in later, each in its own commit, because they need the result of an earlier test: the NOAA-6 search areas (after Test 1 winds, before any NOAA-6 image) and the size and place of the ozone signal (after Test 1 winds, before any TOMS file). The formulas for both are fixed here.
+
+## What was already known when this was written
+
+None of this counts as a prediction.
+
+- The observation itself, re-derived from the raw file by `code/observe.py` (values in `results/observation.json`): coldest sample 229.45 K, cloud centre after corrections at 40.17 N 91.29 E as seen from the satellite, 23 samples below 285 K, temperature 225 K (223 to 227 K) from both channels, 72.9 K colder than its surroundings, area 5,800 km2 on our grid.
+- Six other passes from 14, 15 and 17 October 1980 had been examined in earlier work. Trying the patch finder on them showed how strongly the look-alike count depends on the definition: 13 in the earlier work, 12 with our strict definition of isolation, 79 with our loose one.
+- Balloon winds from three stations had been used in earlier work and carry air at 9.3 km from ground zero to about 146 km on bearing 121 degrees. ERA5 contains the same balloons, so a good fit in Test 1a is expected and earns nothing.
+- A UPI story of 18 October 1980 was reported to put the main debris at 30,000 to 40,000 feet. It had not been opened.
+- How the cloud was found: Claude looked at images from four Chinese tests (1968, 1973, 1974 and this one) and studied two more on paper. The other images were empty, unclear or too close to the edge of the view. So this is one hit in about four looks, not one in one.
+- Public explosion-effects literature suggests that a burst of 200 kt to 1 Mt should lift its cloud top to roughly 13 to 20 km. This cloud is near 9 to 10 km. That is a point against the claim, and part of the reason for the low value of 0.1 used in the least favourable case.
+- A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km on the far, upwind side. It is not there on 14 and 17 October.
+- The programs were tried on ERA5 fields of 10 November 1980 and on a synthetic cloud. One ERA5 field of 10 October 1980 was opened to learn its layout; no value was looked at.
+- The earlier work had opened TOMS grids for one purpose, to see whether they cover the pass that is missing in the THIR data (they do not). It noted nothing about ozone downwind on 17 October.
+- The earlier work ended with a probability of 75 to 99 percent. That estimate is not used here.
+- For the present analysis, file names, sizes and access rules of the archives were looked up. No NOAA-6 image, no wind or humidity of October 1980, no TOMS file, no further THIR pass and no report from the time was opened.
+
+## The patch finder
+
+One program (`code/patches.py`) is used for every pass, including the one with the candidate. Each pass is registered to terrain, put on a 10 km equal-area grid, corrected for elevation (6.5 K per km) and compared with the 80th percentile within 150 km. A patch is a connected group of cells at least 15 K colder than that, with
+
+- a coldest cell at least 30 K colder than its surroundings, and at least 30 K colder than the usual clear temperature of the same place that month,
+- an area of 500 to 30,000 km2, on at least 3 scan lines,
+- strict isolation: at least 95 % of the ring 20 to 60 km outside it is clear (less than 10 K below the surroundings). The loose version asks for 80 %.
+
+The strict version is the main one because clear isolation is what makes the candidate stand out (its ring is 100 % clear), and a lone explosion cloud in a clear sky is isolated by nature. The loose version is always reported next to it.
+
+## Test 1. Was the air right for natural cirrus, and does the wind fit?
+
+Data: ERA5 hourly fields, 16 October 1980, 00 to 07 UTC.
+
+**1a. Wind.** Air is released at ground zero at every half kilometre from 3 to 18 km and followed to 06:34:15 UTC, with vertical motion. The end point is compared with the cloud's true position for a top at that height (centre moved toward the satellite by the parallax). One sigma is 22.6 km east-west and 21.7 km north-south: 10 km for the start, 2.5 m/s for the wind, 8 and 5 km for the image. The distance in sigma is the root of (east miss / 22.6)^2 + (north miss / 21.7)^2. Drift starts 5 minutes after the detonation.
+
+- Fits: some height from 8 to 11 km is within 2 sigma. Does not fit: no height from 5 to 18 km is within 3 sigma.
+- If this is the test cloud: it fits. If it is natural: it fits only by luck, and that luck is what Test 3 measures. So 1a does not enter the odds again.
+
+**1b. Moisture.** The measure M is the highest relative humidity over ice in ERA5 between 8 and 11 km within 75 km of a point, at the whole hour nearest the image.
+
+- Calibration comes first. M is read at every natural patch (loose isolation) found in the Test 3 passes between 36 and 47 N, 76 and 112 E, over ground below 3,000 m, moved for the parallax of a 9.5 km top. It is also read at the point that air at 9.5 km reaches in every Test 3 trial that counts and has no patch, strict or loose, in its area (the ordinary clear days).
+- "Too dry for cirrus" means M below the 20th percentile of the natural patches. "Moist enough" means anything else. The threshold is committed before M is read at the cloud.
+- Ratio for the odds = share of ordinary clear days in that class divided by the share of natural patches in that class, each as (k + 0.5) / (n + 1). If there are fewer than 40 natural patches, the starting values apply instead: 0.70 / 0.15 for dry and 0.30 / 0.85 for moist.
+- M is also read along the path of air at 9.5 km through the cloud at 04, 05, 06 and 07 UTC. If any of them is in the moist class, the result is "moist enough".
+- ERA5's own cloud fraction and cloud ice near the cloud are reported, but do not decide.
+- If this is the test cloud, M looks like an ordinary clear day. If it is natural, M looks like the other natural patches.
+
+**1c. The strip upwind of ground zero.** Added by us, because it could count against the claim. 20,000 parcels are released at ground zero at heights from the ground to 5 km above sea level with the errors of 1a. Count the share that appears in the image at least 20 km from ground zero on the upwind side (bearing 294 degrees) and within 25 km of the line.
+
+- 10 % or more: debris could explain the strip. No credit is given. Ratio 1.
+- Below 2.5 %: debris cannot explain it. The odds are multiplied by 0.25. Reason: a natural band of cirrus lying along the wind would reach upwind perhaps 1 time in 5, while an unrelated cool streak lining up with a test cloud by chance would do so perhaps 1 time in 20.
+- In between: ratio 0.6.
+
+**Result.** PASS: 1a fits and the air was too dry for cirrus. FAIL: 1a does not fit. UNCLEAR: anything else.
+
+## Test 2. Was a cloud already there before the test?
+
+Data: NOAA-6 AVHRR, 10.8 um, passes between 00:00 and 04:30 UTC on 16 October 1980 (later passes only help with the track).
+
+- Search area: the cloud's true position is followed backwards with ERA5 to the time of the pass, for heights spread evenly from 7 to 12 km, with 25 km for the cloud's own size, 8 and 5 km for its position, and 2.5 m/s for the wind. The area holds 95 % of the parcels, plus parallax for the NOAA-6 view. It is committed before any NOAA-6 image is opened.
+- The same patch finder is run on the image, on the same 10 km grid. Isolation is not asked for here, because a natural cloud may have been part of something larger two hours earlier. The comparison with the usual temperature of the month is left out, because there is no month of images.
+- PASS: at least 80 % of the area is seen and not hidden by other cloud, and it holds no patch 30 K or more colder than its surroundings. Ratio 0.95 / 0.50.
+- FAIL: it holds a similar patch, at least 45 K colder than its surroundings and between 2,900 and 11,600 km2. Ratio 0.01 / 0.50. If the patch is also within 10 K of the candidate's 73 K, within a factor 1.5 of its area and within 1 sigma of the path at one height from 9 to 11 km: 0.003 / 0.50.
+- UNCLEAR: only a weaker patch, or less than 80 % visible. Ratio 1.
+- NO DATA: no archive holds the pass. Ratio 1, and the best verdict possible is SUPPORTED. An infrared image from another instrument or satellite taken between 00:00 and 04:30 UTC may be used with the same rules, but the limit to SUPPORTED then stays.
+- If Test 2 finds a patch, the moisture ratio of Test 1 is left out.
+
+## Test 3. How often would nature fool us?
+
+Data: every Nimbus 7 THIR orbit file that starts between 03:00 and 06:00 UTC in October 1979, 1980 and 1981 (155 files, list in `data/manifest/thir_files.tsv`), and ERA5 winds for those days. All three Octobers are used from the start, so that there is no choice about when to stop. China fired nothing in the atmosphere in October 1979 or October 1981. 16 October 1980 is left out.
+
+- Sites: ground zero on the other days, and 20 other points over desert or dry steppe (`data/manifest/sites.csv`), chosen from the map before any of these passes was opened.
+- For every pass that saw a site at up to 72 degrees from vertical, a test is imagined there exactly 7,425 s before the image, as in the real case. This replaces the fixed 04:30 UTC, so that every trial has the real drift time.
+- Predicted area: winds from the two whole hours around the middle of the drift; cloud heights spread evenly from 5 to 18 km; errors as in 1a; start of drift 0 to 10 minutes after the shot; parallax for that view. The area is the smallest one that holds 90 % of the parcels. The real case is run with the same program.
+- A trial counts if at least 90 % of its area was observed and at least 80 % of what was observed, outside any isolated patch, was clear. The real scene was clear, so cloudy days must not water down the rate.
+- A hit is a strictly isolated patch with its centre inside the area.
+- Rate: hits divided by trials. If there is no hit at all, 0.5 / (trials + 1) is used in the odds.
+- Upper limit, 95 %, one-sided: the larger of the 95th percentile when whole days are resampled 10,000 times and the exact binomial limit with half the number of trials.
+- PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more. UNCLEAR: in between.
+- Also reported: loose isolation, any sky, each year by itself.
+- Our expectation: 1 to 6 %. The earlier figure of 1.6 % is probably too low.
+
+## Test 4. Is there a chemical fingerprint downwind?
+
+Data: TOMS on Nimbus 7, daily grids of ozone, reflectivity and aerosol index, October 1980.
+
+- First, with ERA5: where air from the cloud (8 to 12 km) is when TOMS passes on 17 October, and the area it covers, spread by the wind errors. Then the expected signal: nitrogen oxide made by the heat of the fireball (about 10^32 molecules per megaton in the literature, to be checked against the source; 0.2 to 1 Mt), the share present as nitrogen dioxide in sunlight at that height, spread over that area, turned into the change in ozone that the TOMS wavelengths would report. Both are committed before any TOMS file is opened.
+- Noise: standard deviation, over the other days of October 1980, of the ozone in the predicted area minus the ozone around it.
+- Reflectivity and aerosol index are used only to recognise cloud and desert dust. They do not decide.
+- Found: the area differs from its surroundings by more than 3 times the noise, and the feature is not there on 15 or 16 October at the same place.
+- PASS: found, and run backwards it comes within 150 km of the cloud at 06:34 UTC on the 16th. Ratio: the chance of a signal above the threshold (from the expected size) divided by the chance of a false alarm (share of other days above the threshold, at least 1 in 30), never more than 10. NEUTRAL: nothing found. Ratio 1. UNCLEAR: found, but it traces back elsewhere. Ratio 1.
+- Our expectation: neutral.
+
+## Test 5. What did people record at the time?
+
+Data: Livermore report UCRL-52802-83; UPI, 17 and 18 October 1980; reports of the US EPA and Department of Energy; fallout papers; Chinese and Japanese accounts. For each: detonation time, place, burst height, cloud base and top, and how the source knew.
+
+- PASS: a record made at the time, or a measurement, puts debris somewhere between 8 and 12 km, the recorded time is within 5 minutes and the place within 50 km of the values used here, and nothing rules the match out.
+- FAIL: the records rule it out: direct sampling or radar with the lowest debris above 12 km, or a detonation time or place that breaks the match.
+- UNCLEAR: no heights found, or sources that contradict each other on them.
+- Test 5 does not enter the odds. A FAIL blocks SUPPORTED and CONFIRMED.
+- If anyone has already identified this cloud in satellite data, the paper says so and credits them.
+
+## The odds
+
+1. Start: odds = (visible x 0.9) / ((1 - visible) x hit rate). Visible is the chance that such a cloud still shows as a cold patch after two hours: 0.3 central, 0.1 least favourable. The hit rate is that of Test 3 (strict): the measured value for the central case, the upper limit for the least favourable one.
+   If the real cloud does not fall inside its own 90 % area: 0.09 instead of 0.9 and the hit rate of the 99 % area. If it is outside the 99 % area as well: 0.01 and the hit rate of the 99 % area.
+2. Multiply by the moisture ratio of 1b and the strip ratio of 1c.
+3. Multiply by the ratio of Test 2.
+4. Multiply by the ratio of Test 4 if it is not neutral.
+
+In the least favourable case every ratio above 1 is replaced by its square root, and every ratio below 1 stays as it is.
+
+| Verdict | Rule |
+|---|---|
+| CONFIRMED | at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed |
+| SUPPORTED | at least 90 % central, and no test failed |
+| UNDETERMINED | anything else |
+| REFUTED | 10 % or less, central |
+
+Reported next to the verdict, but not able to change it:
+
+- the same odds with the loose definition of isolation;
+- the same odds with the depth of the cloud counted: multiply by 0.4 (our guess for the share of visible test clouds at least 60 K colder than their surroundings) and divide by the share of natural patches that deep, as (k + 1) / (n + 1);
+- the central odds divided by four, for the four tests whose images were looked at before this one was picked;
+- the change in the probability when each input moves from its central to its least favourable value, to show which assumption matters most.
+
+The formula is in `code/verdict.py`.
+
+## What would prove the claim wrong
+
+- A similar cloud upwind before 04:30 UTC (Test 2).
+- Winds that cannot carry anything from ground zero to the cloud at any height (Test 1a).
+- Nature putting such patches in such places in 10 % or more of the trials (Test 3). That would not show the cloud is natural, but the image would then prove very little.
+- Records that put all the debris well above the cloud (Test 5).

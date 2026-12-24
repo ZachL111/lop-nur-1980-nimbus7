@@ -1,0 +1,19 @@
+# Decisions
+
+Choices made without asking, with the reason. Times are UTC.
+
+| When | Decision | Reason |
+|---|---|---|
+| 24 Dec 2026 | Work in a new repository; the earlier audit package stays outside it | Its run logs and agent reports are working notes. Only what the paper needs is taken over |
+| 24 Dec 2026 | New decoder, geometry, patch finder and wind code, written from NASA's README for the product | The brief asks for an independent derivation |
+| 24 Dec 2026 | Sample positions between the file's anchors are spaced by scan angle along the great circle, not linearly in latitude and longitude | Near the edge of the scan the ground spacing changes quickly. This moves the coldest sample by about 4 km |
+| 24 Dec 2026 | Position error modelled as a constant offset along the scan (in samples) and along the track | A pointing or timing error acts that way. The offset in km then grows toward the edge of the scan, as observed |
+| 24 Dec 2026 | Elevation from the public Terrain Tiles on AWS, lakes from Natural Earth | Small, quick, no account. NOAA's ERDDAP copy of ETOPO was too slow |
+| 24 Dec 2026 | ERA5 from the NSF NCAR copy on AWS, with Google's ARCO-ERA5 as fallback | Both are public. The files are half the size. The two copies agree to 0.001 m/s on a test field |
+| 24 Dec 2026 | All three Octobers (1979, 1980, 1981) used for Test 3 from the start | Avoids deciding when to stop after seeing the result |
+| 24 Dec 2026 | Placebo shots are fired 7,425 s before each image instead of at 04:30 UTC | Every trial then has the drift time of the real case |
+| 24 Dec 2026 | Strict isolation is the main definition, loose isolation is reported beside it | The seven known passes hold 12 strict and 79 loose natural patches. The candidate is strictly isolated. Showing both stops us from choosing the kinder one quietly |
+| 24 Dec 2026 | A scored rule for the strip upwind of ground zero (Test 1c) | It is the one feature of the image that speaks against the claim. It can lower the odds and never raise them |
+| 24 Dec 2026 | The moisture ratio is measured on the placebo passes instead of assumed | Better than a guess, and fixed before the data were opened |
+| 24 Dec 2026 | The depth of the cloud (73 K) does not enter the verdict | How cold a test cloud should look after two hours is not known. The odds with it are reported separately |
+| 24 Dec 2026 | Commits carry no credit line for the AI tools; the paper has a section on how AI was used | The author's standing preference for commits, and the brief for the paper |
