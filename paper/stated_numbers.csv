@@ -142,7 +142,7 @@ paper,unscear,0.5, of the {} megatons of fission into the ,"fission yield, megat
 paper,rules,0.1, seen after two hours. If it is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,80," the image. If it shows at least {} % of the area, HIRS no longer ","share of the area that must be seen, %",PREDICTIONS.md: at least 80 % of the area is seen and not hidden by other cloud
-paper,rules,0.1, % if the chance to be seen is {}). With only a weak cold patch ,"the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1," %. If the chance to be seen is {}, the central values are ","the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1, to be seen after two hours {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, nothing else changed , ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,60, isolated natural patches are {} K or more colder than their ,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings

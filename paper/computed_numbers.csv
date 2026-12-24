@@ -250,14 +250,17 @@ paper,verdict/two_at_once/central/low,scale 100, %. The two worst together give 
 paper,verdict/two_at_once/least/low,scale 100, and {} %. One file can decide between 
 paper,test2_version7/passes/1/pass_time,," pass at {}, with the full width of the "
 paper,verdict/if_the_noaa6_file_shows/no_cold_cloud/central,scale 100," claim is then supported, with {} % and "
-paper,verdict/if_the_noaa6_file_shows/no_cold_cloud/least,scale 100, % and {} % (
-paper,verdict/if_the_noaa6_file_shows/no_cold_cloud/central_if_seen_less,scale 100, % ({} % if the chance to be seen is 
+paper,verdict/if_the_noaa6_file_shows/no_cold_cloud/least,scale 100, % and {} %. With only a weak cold patch 
 paper,verdict/if_the_noaa6_file_shows/a_weaker_cloud/central,scale 100," claim is still supported, with {} % and "
 paper,verdict/if_the_noaa6_file_shows/a_weaker_cloud/least,scale 100, % and {} %. A similar cloud would leave 
 paper,verdict/if_the_noaa6_file_shows/a_similar_cloud/central,scale 100, %. A similar cloud would leave {} % and 
 paper,verdict/if_the_noaa6_file_shows/a_similar_cloud/least,scale 100," % and {} %, and one that closely matches "
 paper,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central,scale 100, one that closely matches ours {} % and 
-paper,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/least,scale 100," % and {} %. Confirmed is out of reach, "
+paper,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/least,scale 100, % and {} %. If the chance to be seen is 
+paper,verdict/if_the_noaa6_file_shows/no_cold_cloud/central_if_seen_less,scale 100,", the central values are {}, "
+paper,verdict/if_the_noaa6_file_shows/a_weaker_cloud/central_if_seen_less,scale 100,", {}, "
+paper,verdict/if_the_noaa6_file_shows/a_similar_cloud/central_if_seen_less,scale 100,", {} and "
+paper,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central_if_seen_less,scale 100," and {} %. Confirmed is out of reach, "
 paper,verdict/hirs_rule_as_written/central,scale 100," fails by the rule for HIRS) , {} % , "
 paper,verdict/hirs_rule_as_written/least,scale 100," % , {} % , Limit for HIRS corrected "
 paper,verdict/central,scale 100," after we had seen its data , {} % , "
@@ -323,6 +326,8 @@ README,verdict/if_the_noaa6_file_shows/a_similar_cloud/central,scale 100, A clou
 README,verdict/if_the_noaa6_file_shows/a_similar_cloud/least,scale 100, % {} % Undetermined A cloud that 
 README,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central,scale 100, cloud that closely matches ours {} % 
 README,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/least,scale 100, % {} % Undetermined If such a cloud 
-README,verdict/visible/least,scale 100," two hours with a chance of only {} %, the "
-README,verdict/if_the_noaa6_file_shows/no_cold_cloud/central,scale 100," %, the {} % becomes "
-README,verdict/if_the_noaa6_file_shows/no_cold_cloud/central_if_seen_less,scale 100, % becomes {} %. Our rules for both are fixed. 
+README,verdict/visible/least,scale 100," two hours with a chance of only {} %, the central values are "
+README,verdict/if_the_noaa6_file_shows/no_cold_cloud/central_if_seen_less,scale 100," %, the central values are {}, "
+README,verdict/if_the_noaa6_file_shows/a_weaker_cloud/central_if_seen_less,scale 100,", {}, "
+README,verdict/if_the_noaa6_file_shows/a_similar_cloud/central_if_seen_less,scale 100,", {} and "
+README,verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central_if_seen_less,scale 100, and {} %. Our rules for both are fixed. 

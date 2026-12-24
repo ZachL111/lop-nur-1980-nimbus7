@@ -60,7 +60,7 @@ Two sources could change the answer. We have seen neither of them.
 | A cloud similar to ours | 32 %<!--v verdict/if_the_noaa6_file_shows/a_similar_cloud/central scale=100--> | 6 %<!--v verdict/if_the_noaa6_file_shows/a_similar_cloud/least scale=100--> | Undetermined |
 | A cloud that closely matches ours | 12 %<!--v verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central scale=100--> | 2 %<!--v verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/least scale=100--> | Undetermined |
 
-If such a cloud can still be seen after two hours with a chance of only 10 %<!--v verdict/visible/least scale=100-->, the 99 %<!--v verdict/if_the_noaa6_file_shows/no_cold_cloud/central scale=100--> becomes 97 %<!--v verdict/if_the_noaa6_file_shows/no_cold_cloud/central_if_seen_less scale=100-->.
+If such a cloud can still be seen after two hours with a chance of only 10 %<!--v verdict/visible/least scale=100-->, the central values are 97<!--v verdict/if_the_noaa6_file_shows/no_cold_cloud/central_if_seen_less scale=100-->, 86<!--v verdict/if_the_noaa6_file_shows/a_weaker_cloud/central_if_seen_less scale=100-->, 11<!--v verdict/if_the_noaa6_file_shows/a_similar_cloud/central_if_seen_less scale=100--> and 3<!--v verdict/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central_if_seen_less scale=100--> %.
 
 Our rules for both are fixed. They are in [PREDICTIONS.md](PREDICTIONS.md).
 
