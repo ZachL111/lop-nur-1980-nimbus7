@@ -10,13 +10,16 @@ show a changed number would give every error away, so these messages do not coun
 Most of the errors below are the ones that three reviewers planted (review/hostile/, review/answers/ and review/new_text/). Many went
 unnoticed at that time.
 """
+import concurrent.futures as cf
 import pathlib
+import queue
 import shutil
 import subprocess
 import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+WORKERS = 6
 P, M, N, W, L = "paper/paper.typ", "README.md", "paper/stated_numbers.csv", "paper/stated_words.csv", "paper/refs.typ"
 CASES = [
     # name of the error, then file, what stands there, what is planted
@@ -93,42 +96,61 @@ def run(folder):
     return r.returncode, [x for x in lines[:-1] if not x.startswith("PDF: ") and "the PDF does not show" not in x]
 
 
+def make_copy(copy):
+    copy.mkdir()
+    for name in ("paper", "results", "code", "tools"):
+        shutil.copytree(ROOT / name, copy / name, ignore=shutil.ignore_patterns("__pycache__"))
+    for f in ROOT.rglob("*"):                               # every other file only by its name, because the checker asks whether it is there
+        name = f.relative_to(ROOT)
+        if f.is_file() and name.parts[0][0] != "." and name.parts[:2] != ("data", "external") and not (copy / name).exists():
+            (copy / name).parent.mkdir(parents=True, exist_ok=True)
+            (copy / name).touch()
+    for name in ("README.md", "REVIEW.md", "PREDICTIONS.md", "DECISIONS.md", "CITATION.cff", "LICENSE", "LICENSE-text.txt", "requirements.txt", "data/README.md", "review/blind/report.md"):
+        shutil.copy(ROOT / name, copy / name)
+
+
+def plant(copy, edits):
+    """Put one error into the copy, let the checker look, and take the error out again."""
+    before = {f: (copy / f).read_text() for f, _, _ in edits}
+    for f, old, new in edits:
+        (copy / f).write_text((copy / f).read_text().replace(old, new, 1))
+    result = run(copy)
+    for f, text in before.items():
+        (copy / f).write_text(text)
+    return result
+
+
 def main():
     gone = [f"{name}: no longer in {f}: {old}" for name, *edits in CASES + UNSEEN for f, old, _ in edits if old not in (ROOT / f).read_text()]
     if gone:
         raise SystemExit("The text has changed. Bring these planted errors up to date:\n" + "\n".join(gone))
     missed = seen = 0
-    with tempfile.TemporaryDirectory() as t:
-        copy = pathlib.Path(t) / "copy"
-        copy.mkdir()
-        for name in ("paper", "results", "code", "tools"):
-            shutil.copytree(ROOT / name, copy / name, ignore=shutil.ignore_patterns("__pycache__"))
-        for f in ROOT.rglob("*"):                           # every other file only by its name, because the checker asks whether it is there
-            name = f.relative_to(ROOT)
-            if f.is_file() and name.parts[0][0] != "." and name.parts[:2] != ("data", "external") and not (copy / name).exists():
-                (copy / name).parent.mkdir(parents=True, exist_ok=True)
-                (copy / name).touch()
-        for name in ("README.md", "REVIEW.md", "PREDICTIONS.md", "DECISIONS.md", "CITATION.cff", "LICENSE", "LICENSE-text.txt", "requirements.txt", "data/README.md", "review/blind/report.md"):
-            shutil.copy(ROOT / name, copy / name)
-        code, found = run(copy)
-        print(f"unchanged copy: exit code {code}, {len(found)} problems")
-        missed += code != 0 or bool(found)
-        for name, *edits in CASES + UNSEEN:
+    with tempfile.TemporaryDirectory() as t, cf.ThreadPoolExecutor(WORKERS) as ex:
+        copies = [pathlib.Path(t) / str(k) for k in range(WORKERS)]         # each worker has its own copy, with one error in it at a time
+        list(ex.map(make_copy, copies))
+        for code, found in ex.map(run, copies):
+            missed += code != 0 or bool(found)
+        print(f"unchanged copies: {'clean' if not missed else 'NOT clean'}")
+        free = queue.Queue()
+        for copy in copies:
+            free.put(copy)
+
+        def one(case):
+            copy = free.get()
+            try:
+                return plant(copy, case[1:])
+            finally:
+                free.put(copy)
+
+        for (name, *edits), (code, found) in zip(CASES + UNSEEN, ex.map(one, CASES + UNSEEN)):
             expected = (name, *edits) in CASES
-            before = {f: (copy / f).read_text() for f, _, _ in edits}
-            for f, old, new in edits:
-                text = (copy / f).read_text()
-                (copy / f).write_text(text.replace(old, new, 1))
-            code, found = run(copy)
             ok = code == 1 and bool(found)
             missed += expected and not ok
             seen += ok and not expected
             print(f"{'noticed' if ok else 'MISSED ' if expected else 'passes '}  {name}" + (f": {found[0][:150]}" if found else ""))
-            for f, text in before.items():
-                (copy / f).write_text(text)
-        code, found = run(copy)
-        print(f"copy put back: exit code {code}, {len(found)} problems")
-        missed += code != 0 or bool(found)
+        dirty = sum(code != 0 or bool(found) for code, found in ex.map(run, copies))
+        print(f"copies put back: {'clean' if not dirty else 'NOT clean'}")
+        missed += dirty
     print(f"{len(CASES)} errors planted, {len(CASES) - missed} noticed; {len(UNSEEN)} errors that it cannot see planted, {len(UNSEEN) - seen} passed" if missed <= len(CASES) else "the unchanged copy is not clean")
     return 1 if missed else 0
 

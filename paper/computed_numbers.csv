@@ -70,7 +70,8 @@ paper,other_days/day_before/most_isolated/true_km,," km², but it lay {} km nort
 paper,summary/first_version_off_km,, three positions differ by up to {} km. Each time we ran every test 
 paper,summary/blind_centre_off_km,, place for the cloud now lies {} km from ours. Its cloud 
 paper,blind_reanalysis/top_temperature_k,," ours. Its cloud temperature, {} K, is within our wide range. In "
-paper,summary/blind_top_in_air_of_the_day_km,, of that day it means a height of {} km. Among 
+paper,blind_reanalysis/top_km,," it used this means a height of {} km, and in the air of that day "
+paper,summary/blind_top_in_air_of_the_day_km,," km, and in the air of that day {} km. Among "
 paper,blind_reanalysis/patches_found,, km. Among {} isolated cold patches over clear 
 paper,observation/patch/area_km2,," By this measure our cloud covers {} km², its core is "
 paper,observation/patch/depth_k,," km², its core is {} K colder than its surroundings, "
@@ -155,7 +156,8 @@ paper,recount/primary/hits_60K,, %. With {} hits from
 paper,summary/recount/found_there_too,," K on, its result is unclear too. {} of our "
 paper,test3_placebo/primary/hits,," of our {} hits are in its list, among them "
 paper,recount/other_ways,," list, among them the deepest. In {} other ways to count, the rate "
-paper,recount/other_ways_highest_rate,scale 100," count, the rate never went above {} %, but in "
+paper,recount/other_ways_lowest_rate,scale 100," to count, the rate lay between {} and "
+paper,recount/other_ways_highest_rate,scale 100," and {} %, but in "
 paper,recount/other_ways_without_a_deep_hit,," %, but in {} of them no hit reached "
 paper,file_check/damaged/0/orbit,," One image file, orbit {}, is damaged and reads "
 paper,file_check/damaged/0/too_cold_by_k,,", is damaged and reads {} K too cold. And our program "
