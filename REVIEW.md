@@ -2,13 +2,13 @@
 
 Two sessions of Claude that had not seen the work checked it. Both ran the same model as the work itself (Claude Opus 5.6), so they may share its blind spots. No outside expert has reviewed anything here. Every point they raised is listed below with our answer.
 
-## 1. Blind re-analysis of the raw file
+## 1. Independent re-analysis of the raw file
 
-One session received the raw file of orbit 9992, NASA's description of the format and a neutral task: decode the file, look for isolated cold patches over land, check the geometry, and find the height and the true place of the strongest ones. It did not receive our numbers, code, pictures or conclusions. The task is in [review/blind/task.md](review/blind/task.md), its report in [review/blind/report.md](review/blind/report.md), its programs next to it.
+One session received the raw file of orbit 9992, NASA's description of the format and a neutral task: decode the file, look for isolated cold patches over land, check the geometry, and find the height and the true place of the strongest ones. It did not receive our numbers, code, pictures or conclusions. We meant it to be blind. It was blind to our results but not to the question (see B7), so we call it independent. The task is in [review/blind/task.md](review/blind/task.md), its report in [review/blind/report.md](review/blind/report.md), its programs next to it.
 
 ### What it confirms
 
-| Item | Blind session | This work |
+| Item | Independent session | This work |
 |---|---|---|
 | Time of the coldest sample | 06:34:15 UTC, scan 3049, sample 23 (counted from 1) | the same (scan 3048, sample 22, counted from 0) |
 | Coldest reading | 229.5 K | 229.5 K |
@@ -23,7 +23,7 @@ One session received the raw file of orbit 9992, NASA's description of the forma
 | # | Point | Answer |
 |---|---|---|
 | B1 | The positions in the file must be moved by 27 km east and 10 km north at this cloud | **We were wrong.** Our first version moved the cloud by only 9 km east and 3 km north. The comparison showed three effects that we had missed: the clock that restarts inside every scan line, the slanted view of high ground, and the warmth of sunlit slopes. With them we find 31 km east and 9 km north. All tests were run again. None changed its category, but the wind fits less well than before (1.19 sigma instead of 0.74). The first version can still be run, and its results are in `results/first/` |
-| B2 | Every 34th place in a scan line holds a copy of its neighbour, and the samples run ahead inside each frame of the telemetry | Now part of `code/scene.py`. Checked on the edge of the Earth's disc, which is not used to set the rule: the scatter falls from 0.73 to 0.05 samples. The blind session finds 0.78 and 0.09 with its own method |
+| B2 | Every 34th place in a scan line holds a copy of its neighbour, and the samples run ahead inside each frame of the telemetry | Now part of `code/scene.py`. Checked on the edge of the Earth's disc, which is not used to set the rule: the scatter falls from 0.73 to 0.05 samples. The independent session finds 0.78 and 0.09 with its own method |
 | B3 | The top of the cloud is at 10.5 km, and between 8.5 and 11.8 km for other standard atmospheres | It used standard atmospheres on purpose. Its cloud temperature is almost ours. In the air of that day the same temperature lies at 9.4 km. So this does not close the gap between the wind, which fits best at 11 km, and the temperature, which points to 9.5 km. The paper says that this counts against the claim |
 | B4 | If the particles in the cloud are very small, the true top is higher than both of us say | Agreed, and stated in the paper. We cannot show that they were |
 | B5 | The cloud passes only the second version of its search rule. The first version cut off the edge of the view, and the change was made after the region had been recognised | Stated in the paper. We do not use its ranking in the odds. Our own patch finder was fixed before the tests and finds the cloud without changes |

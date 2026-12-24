@@ -2204,14 +2204,19 @@
 "quoted": "2.7",
 "unit": ""
 },
-"fixed.rerun_quick_min": {
-"value": 2,
-"quoted": "2",
+"fixed.rerun_busy_min": {
+"value": 45,
+"quoted": "45",
 "unit": "min"
 },
 "fixed.rerun_long_min": {
 "value": 15,
 "quoted": "15",
+"unit": "min"
+},
+"fixed.rerun_quick_min": {
+"value": 2,
+"quoted": "2",
 "unit": "min"
 },
 "fixed.ntrs": {

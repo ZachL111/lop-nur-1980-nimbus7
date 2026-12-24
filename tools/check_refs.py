@@ -23,7 +23,7 @@ AGENT = {"User-Agent": "Mozilla/5.0"}
 # words that must stand in the page or document behind a link that is not a DOI
 WORDS = {"upi17": ["atmospheric nuclear", "peking"], "aecjp": ["第26回中国核実験", "ロプノール"], "unscear": ["Annex C", "man-made sources"], "upi18": ["radioactivity", "chinese nuclear"], "kownacka": ["CLOR", "stratosphere"],
          "miller": ["Nuclear weapons tests and short-term effects on atmospheric ozone"], "apollo": ["Apollo 8", "H-bomb"], "hirsdata": ["HIRS", "FIDUCEO"],
-         "tiles": ["Terrain Tiles", "Mapzen"], "tomsguide": ["Nimbus-7 Total Ozone Mapping Spectrometer", "User's Guide"]}
+         "tiles": ["Terrain Tiles", "Mapzen"], "tomsguide": ["Total Ozone Mapping Spectrometer (TOMS)", "User's Guide"]}
 # pages that refuse programs: opened by hand in a browser
 BY_HAND = {"upi17": "refuses programs; opened in a browser on 24 December 2026, the story is there and says what we cite",
            "upi18": "refuses programs; opened in a browser on 24 December 2026, the story is there and says what we cite"}
