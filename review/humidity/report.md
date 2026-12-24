@@ -1,6 +1,6 @@
 # Humidity at cirrus height: independent calculation
 
-**What I had been told.** My start-up text held a memory line that was not in the task: "Lop Nur 1980 / Nimbus 7: private repo, verdict undetermined, waits for NASA and EUMETSAT files and the author's yes to publish". I did not look further; the method follows the task.
+**What I had been told.** My start-up text held a line that was not in the task. [Quotation from the author's notes left out before publication. It says that this project exists, that its verdict was undetermined and that it waited for files.] I did not look further; the method follows the task.
 
 ## Part 1
 - Limit: **73.8 %** (484 clouds; ±4.5 from resampling passes).

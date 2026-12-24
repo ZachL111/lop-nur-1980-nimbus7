@@ -14,17 +14,18 @@ paper,verdict/least,scale 100," %, or {} % with the least favourable "
 paper,verdict/central,scale 100, but not confirmed. The {} % looks more certain than it is. 
 paper,verdict/central,scale 100, the {} % becomes 
 paper,verdict/central_if_seen_less,scale 100, % becomes {} %. Other choices that can be 
-paper,verdict/central,scale 100," made one at a time, move the {} % ("
-paper,verdict/least,scale 100, % ({} %) to between 
-paper,verdict/range/central/low,scale 100, %) to between {} and 
-paper,verdict/range/central/high,digits 1 scale 100, and {} % (
-paper,verdict/range/least/low,scale 100, % ({} and 
-paper,verdict/range/least/high,scale 100," and {} %), and the two worst together "
-paper,verdict/two_at_once/central/low,scale 100, and the two worst together to {} % (
-paper,verdict/two_at_once/least/low,scale 100, % ({} %). The recording of NOAA-
-paper,verdict/before_the_orbit_file/hirs_rule_as_written/central,scale 100," the probability by our rules was {} %, and our verdict was "
-paper,verdict/before_the_orbit_file/central,scale 100, rule corrected it was already {} % (
-paper,verdict/before_the_orbit_file/least,scale 100, % ({} %). So the recording changed the 
+paper,verdict/central,scale 100," made one at a time, move the {} % to between "
+paper,verdict/range/central/low,scale 100, % to between {} and 
+paper,verdict/range/central/high,digits 1 scale 100," and {} %, and the "
+paper,verdict/least,scale 100," %, and the {} % to between "
+paper,verdict/range/least/low,scale 100, % to between {} and 
+paper,verdict/range/least/high,scale 100, and {} %. The two worst together give 
+paper,verdict/two_at_once/central/low,scale 100, %. The two worst together give {} and 
+paper,verdict/two_at_once/least/low,scale 100, and {} %. The recording of NOAA-
+paper,verdict/before_the_orbit_file/hirs_rule_as_written/central,scale 100," By our rules the probability was {} %, or "
+paper,verdict/before_the_orbit_file/hirs_rule_as_written/central_if_seen_less,scale 100," %, or {} % with the chance of "
+paper,verdict/before_the_orbit_file/central,scale 100," rule corrected it was already {} %, or "
+paper,verdict/before_the_orbit_file/central_if_seen_less,scale 100," %, or {} %. So the recording changed the "
 paper,"test5_records/km_from_the_place_used/ISC Bulletin, event 637150",," readings, lies {} km to the north-east of it, and "
 paper,test5_records/other_air_bursts/count,," of it, and none of the {} other air bursts in Gupta's list "
 paper,test5_records/other_air_bursts/nearest_to_the_isc_place_km,, in Gupta's list is closer than {} km to that point. The Los Alamos 
@@ -37,7 +38,7 @@ paper,summary/gap_start,, but the file has a gap from {} to
 paper,summary/gap_end,, to {} UTC. The second pass came at 
 paper,test5_records/searches,digits -2," this cloud before. In about {} searches, most of them in "
 paper,summary/balloon_stations,," , Weather balloons , {} stations around Lop Nur , Check "
-paper,test2_orbits/passes/1/pass_time,," EUMETSAT's record of the pass at {} UTC, every sample of its full "
+paper,test2_orbits/passes/1/pass_time,," AVHRR, original , The pass at {} UTC, every sample of its full "
 paper,observation/corrected/view_zenith,," lies near the edge of the view, {} degrees away from the vertical. "
 paper,summary/sample_km_along_track,," There, one sample covers about {} by "
 paper,summary/sample_km_along_scan,, by {} km. We wrote a new decoder from 
@@ -103,7 +104,7 @@ paper,summary/average_cloud/0.6_mt/miss_km,," km, its middle would lie {} km fro
 paper,summary/average_cloud/0.6_mt/air_k,," km from our cloud, in air of {} K on average. We worked this out "
 paper,blind_reanalysis/bearing_deg,," finds a streak drawn out toward {} degrees, or east-southeast, and "
 paper,summary/debris_line_8_to_12_km/bearing,, km would point toward {} degrees. But the same winds draw 
-paper,check_balloons/layer_200_400/winds,, that day. Its winds differ from {} balloon winds at these heights (
+paper,check_balloons/layer_200_400/winds,, that day. Its winds differ from {} balloon winds at these heights 
 paper,check_balloons/layer_200_400/rms_u,, hPa) by {} m/s per component. We had 
 paper,summary/height_km,, dot is the cloud for a top at {} km. For a higher top it lies 
 paper,observation/corrected/parallax_km_per_km,, km. For a higher top it lies {} km farther west per km. b: 
@@ -127,31 +128,44 @@ paper,humidity_check/satellite/chance_moist,scale 100, to {} %. With only the na
 paper,humidity_check/clouds_that_are_surely_high/chance_moist_whole_column,scale 100, that are surely high it is {} to 
 paper,humidity_check/clouds_that_are_surely_high/chance_moist,scale 100, to {} %. So the satellite cannot 
 paper,verdict/reported_only/air_moist_after_all/central,scale 100," as moist, the probability is {} % ("
-paper,verdict/reported_only/air_moist_after_all/least,scale 100, % ({} %). One detail of the image 
+paper,verdict/reported_only/air_moist_after_all/central_if_seen_less,scale 100, % ({} and 
+paper,verdict/reported_only/air_moist_after_all/least,scale 100, and {} %). One detail of the image 
 paper,summary/strip_kelvin,, the height of the cloud. It is {} K cooler than its sides (
 paper,summary/lowest_air_km,," the lowest air does move {} km toward the west-northwest, "
 paper,test1_wind/strip/share_upwind,scale 100, is. But in our calculation only {} % of the low debris would appear 
 paper,test1_wind/strip/ratio,, odds are therefore multiplied by {}. == Test 
-paper,earlier_pass/all/clouds,," was fixed before the count, on {} natural clouds from the images "
-paper,earlier_pass/hours_between,, for which an image from {} hours earlier shows where they 
-paper,earlier_pass/all/share,scale 100, where they would have been. In {} % of the cases that place was 
-paper,earlier_pass/all/share_after_the_gap_of_test_2,scale 100," go at a steady rate, this makes {} % for the "
-paper,earlier_pass/hours_in_test_2,, % for the {} hours between the NOAA-
-paper,earlier_pass/strict/share_after_the_gap_of_test_2,scale 100," image and ours, and {} % for the "
-paper,earlier_pass/strict/clouds,, % for the {} clouds that are strictly 
 paper,test2_version7/passes/0/pass_time,, passed at {} and 
 paper,test2_version7/passes/1/pass_time,, and {} UTC. We followed the cloud 
 paper,test2_version7/passes/1/areas/corrected/area_km2,digits -2, the second pass the area covers {} km². 
-paper,orbit_details/0257/area_cells_also_used_with_version_7,, km². {} of its 
-paper,orbit_details/0257/area_cells,, of its {} grid cells are the same as in 
 paper,orbit_details/0257/in_the_area/samples,, The coldest of the {} samples in it reads 
 paper,orbit_details/0257/in_the_area/coldest_k,, samples in it reads {} K. The greatest contrast on our 
 paper,test2_orbits/passes/1/greatest_contrast,," greatest contrast on our grid is {} K, against "
 paper,observation/patch/depth_k,," K, against {} K for our cloud. Our rule asks "
+paper,earlier_pass/all/clouds,," was fixed before the count, on {} natural clouds from the images "
+paper,earlier_pass/hours_between,, for which an image from {} hours earlier shows where they 
+paper,earlier_pass/all/share,scale 100, been. That place was clear in {} % of the cases (
+paper,earlier_pass/all/low,scale 100, % of the cases ({} to 
+paper,earlier_pass/all/high,scale 100, to {} % at 
+paper,earlier_pass/strict/passed,," % confidence), and in {} of the "
+paper,earlier_pass/strict/clouds,, of the {} cases with a strictly isolated 
+paper,earlier_pass/all/share_after_the_gap_of_test_2,scale 100," go at a steady rate, this makes {} % ("
+paper,earlier_pass/all/low_after_the_gap_of_test_2,scale 100, % ({} to 
+paper,earlier_pass/all/high_after_the_gap_of_test_2,scale 100, to {} %) for the 
+paper,earlier_pass/hours_in_test_2,, %) for the {} hours between the NOAA-
+paper,earlier_pass/strict/share_after_the_gap_of_test_2,scale 100," image and ours, or {} % ("
+paper,earlier_pass/strict/low_after_the_gap_of_test_2,scale 100, % ({} to 
+paper,earlier_pass/strict/high_after_the_gap_of_test_2,scale 100, to {} %) for the strictly isolated 
+paper,earlier_pass/counted_by_a_reviewer/low,scale 100, and got {} to 
+paper,earlier_pass/counted_by_a_reviewer/high,scale 100, to {} %. So one half is a fair guess. 
+paper,earlier_pass/counted_by_a_reviewer/high,scale 100, one half is a fair guess. With {} % the probability would be 
+paper,earlier_pass/counted_by_a_reviewer/central,digits 1 scale 100, % the probability would be {} % (
+paper,earlier_pass/counted_by_a_reviewer/central_if_seen_less,scale 100, % ({} and 
+paper,earlier_pass/counted_by_a_reviewer/least,digits 1 scale 100, and {} %). We looked for weak points 
 paper,orbit_check/always_found/solid_from_km2,, the image it found every one of {} km² or more that was opaque and 
 paper,orbit_check/always_found/solid_top_k,, that was opaque and had a top at {} K or colder. It could have 
 paper,orbit_check/needed_share_of_a_solid_cloud/top_220,scale 100, cloud that hides less than about {} to 
-paper,orbit_check/needed_share_of_a_solid_cloud/top_260,scale 100, to {} % of what is behind it. And it 
+paper,orbit_check/needed_share_of_a_solid_cloud/top_260,scale 100," to {} % of what is behind it, and low, "
+paper,orbit_check/ground_really_seen,scale 100," The instrument looked at only {} % of the ground, but the gaps "
 paper,orbit_check/positions_too_far/west_km,," positions in the file lie about {} km too far west. Put right, they "
 paper,orbit_details/0257/cold_clouds_outside/0/area_km2,," that morning. The nearest, {} km² large and up to "
 paper,orbit_details/0257/cold_clouds_outside/0/depth_k,," km² large and up to {} K colder than its surroundings, "
@@ -167,12 +181,13 @@ paper,test2_hirs/passes/1/coldest_k,," K, and warm desert, at {} to "
 paper,test2_hirs/passes/1/warmest_k,," to {} K, counted as cloud. So the rule "
 paper,test2_hirs/passes/1/rules/corrected/patch_from_k,," we had written down beforehand, {} K, it gave unclear. That the "
 paper,verdict/before_the_orbit_file/hirs_rule_as_written/central,scale 100," would be undetermined, with {} % ("
-paper,verdict/before_the_orbit_file/hirs_rule_as_written/least,scale 100, % ({} %). But it is the same fault. At 
+paper,verdict/before_the_orbit_file/hirs_rule_as_written/central_if_seen_less,scale 100, % ({} and 
+paper,verdict/before_the_orbit_file/hirs_rule_as_written/least,scale 100, and {} %). But it is the same fault. At 
 paper,orbit_details/0117_where_hirs_counts_as_cold/similar,, But it is the same fault. At the {} places in question the public 
 paper,orbit_details/0117_where_hirs_counts_as_cold/coldest_at_the_similar_ones_k,," record shows clear ground, at {} K or more. Where the recording "
-paper,test2_orbits/passes/1/against_patmosx/correlation,," pass, they agree (correlation {}, median difference "
-paper,test2_orbits/passes/1/against_patmosx/median_difference_k,,", median difference {} K). Of the first pass we have "
-paper,summary/evening/time,," of this test. In the evening, at {} UTC, NOAA-"
+paper,test2_orbits/passes/1/against_patmosx/correlation,," they agree. Their correlation is {}, close to perfect, and the "
+paper,test2_orbits/passes/1/against_patmosx/median_difference_k,, and the median difference is {} K. Of the first pass we have 
+paper,summary/evening/time,," shows none. In the evening, at {} UTC, NOAA-"
 paper,summary/evening/km_from_ground_zero,digits -1," have carried the cloud, about {} km from ground zero. No separate "
 paper,summary/thir_files/wanted,,. The test uses {} Nimbus 
 paper,summary/thir_files/whole,, we wrote the rules we knew {} of them as a whole and 
@@ -251,8 +266,8 @@ paper,summary/noaa6_by_itself/trials,," hits in {}. #figure(image(""../figures/f
 paper,test4_prediction/cloud_8_12_km/area_km2,digits -3," would be by then, an area of {} km² around "
 paper,test4_prediction/cloud_8_12_km/centre_lat,," km² around {} N, "
 paper,test4_prediction/cloud_8_12_km/centre_lon,," N, {} E, and how strong the signal "
-paper,test4_ozone/cloud_8_12_km/largest_expected,, megaton it is at most {} Dobson units averaged over the 
-paper,test4_ozone/higher_12_18_km/largest_expected,," units averaged over the area, or {} if the debris is higher up, "
+paper,test4_ozone/cloud_8_12_km/largest_expected,," megaton it is at most {} Dobson units, the usual measure "
+paper,test4_ozone/higher_12_18_km/largest_expected,," averaged over the area, or {} if the debris is higher up, "
 paper,test4_ozone/cloud_8_12_km/noise,," up, against a natural noise of {} units. So this test could hardly "
 paper,test4_ozone/cloud_8_12_km/difference_17,, not. The measured difference is {} units. The other days of the 
 paper,test4_ozone/cloud_8_12_km/usual_difference,," The other days of the month have {} on average, so it stands out by "
@@ -262,28 +277,23 @@ paper,test5_records/main_layer_km/1,," to {} km, the records agree on the "
 paper,verdict/central,scale 100, the cloud is from the test is {} % with the central values and 
 paper,verdict/least,scale 100, % with the central values and {} % with the least favourable 
 paper,verdict/before_the_orbit_file/hirs_rule_as_written/central,scale 100," a fail, and the probability was {} % ("
-paper,verdict/before_the_orbit_file/hirs_rule_as_written/least,scale 100, % ({} %). With the limit for HIRS 
+paper,verdict/before_the_orbit_file/hirs_rule_as_written/least,scale 100, and {} %). With the limit for HIRS 
 paper,verdict/before_the_orbit_file/central,scale 100," seen its data, it was already {} % ("
-paper,verdict/before_the_orbit_file/least,scale 100, % ({} %). We had promised to call the 
-paper,verdict/before_the_orbit_file/central,scale 100, moved the odds only from {} to 
-paper,verdict/central,scale 100, to {} %. It could have moved them far 
+paper,verdict/before_the_orbit_file/central_if_seen_less,scale 100, % ({} and 
+paper,verdict/before_the_orbit_file/least,scale 100, and {} %). We had promised to call the 
+paper,verdict/before_the_orbit_file/central,scale 100, moved the probability only from {} to 
+paper,verdict/central,scale 100, to {} %. It could have moved it far 
 paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/central,scale 100, the probability would now be {} % (
-paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/least,scale 100," % ({} %), and with one that closely "
+paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/central_if_seen_less,scale 100, % ({} and 
+paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/least,scale 100," and {} %), and with one that closely "
 paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central,scale 100, one that closely matches ours {} % (
-paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_cloud_that_closely_matches/least,scale 100, % ({} %). The 
+paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_cloud_that_closely_matches/central_if_seen_less,scale 100, % ({} and 
+paper,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_cloud_that_closely_matches/least,scale 100, and {} %). The 
 paper,verdict/central,scale 100, %). The {} % looks more certain than it is. 
 paper,verdict/central,scale 100,", the {} % becomes "
 paper,verdict/central_if_seen_less,scale 100, % becomes {} %. The table gives other choices 
 paper,verdict/central,scale 100," one at a time, they move the {} % to between "
-paper,verdict/range/central/low,scale 100, % to between {} and 
-paper,verdict/range/central/high,digits 1 scale 100," and {} %, and the "
-paper,verdict/least,scale 100," %, and the {} % to between "
-paper,verdict/range/least/low,scale 100, % to between {} and 
-paper,verdict/range/least/high,scale 100, and {} %. The two worst together give 
-paper,verdict/two_at_once/central/low,scale 100, %. The two worst together give {} and 
-paper,verdict/two_at_once/least/low,scale 100, and {} %. In 
-paper,verdict/two_at_once/pairs_below_90_percent/count,, %. In {} of the 
-paper,verdict/two_at_once/pairs_below_90_percent/of,, of the {} pairs the first number falls 
+paper,verdict/two_at_once/least/low,scale 100, and {} %. With any two of these four 
 paper,verdict/times_as_many_look_alikes_for_90_percent,, would have to make such clouds {} times as often on that day as in 
 paper,verdict/central,scale 100,"pt), Our rules as fixed , {} % , "
 paper,verdict/central_if_seen_less,scale 100," % , {} % , "
@@ -318,9 +328,11 @@ paper,verdict/before_the_orbit_file/hirs_rule_as_written/least,scale 100," % , {
 paper,verdict/before_the_orbit_file/central,scale 100," after we had seen its data , {} % , "
 paper,verdict/before_the_orbit_file/central_if_seen_less,scale 100," % , {} % , "
 paper,verdict/before_the_orbit_file/least,scale 100," % , {} % , table.hline(stroke: "
-paper,verdict/reported_only/depth_counted/as_deep_as_60K,, on the depth rests on this: only {} of the 
+paper,verdict/reported_only/depth_counted/as_deep_as_60K,, The other rests on this: only {} of the 
 paper,verdict/reported_only/depth_counted/natural_patches,, of the {} strictly isolated natural 
 paper,summary/noaa6_second/hours_before_our_image,," would have to have formed within {} hours, in air that ERA"
+paper,summary/moisture/natural_50k_deep_and_drier,, do stand in such air: around {} of the 
+paper,summary/moisture/natural_50k_deep,, of the {} deep ones in Test 
 paper,other_days/same_image/at_or_below_285/km,digits -1," cloud. The next colder spots lie {} km away, a large natural cloud "
 paper,other_days/same_image/at_or_below_270/km,digits -1," large natural cloud begins about {} km to the south, and "
 paper,other_days/same_image/as_cold_as_the_cloud/km,digits -1," km to the south, and {} km to the east-southeast it is "
@@ -352,9 +364,12 @@ README,verdict/before_the_orbit_file/hirs_rule_as_written/central,scale 100, the
 README,verdict/before_the_orbit_file/hirs_rule_as_written/central_if_seen_less,scale 100, % ({} % with the lower chance to be 
 README,verdict/before_the_orbit_file/central,scale 100," seen its data, it was already {} % ("
 README,verdict/before_the_orbit_file/central_if_seen_less,scale 100, % ({} %). So the recording changed the 
-README,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/central,scale 100," the probability would now be {} %. That was unlikely, because "
-README,test1_wind/best/release_km,," where our rule looks, air from {} km comes closest. It ends "
-README,test1_wind/best/miss_km,," km comes closest. It ends {} km from the cloud, which fits. "
+README,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/central,scale 100, the probability would now be {} % (
+README,verdict/before_the_orbit_file/if_the_noaa6_file_shows/a_similar_cloud/central_if_seen_less,scale 100," % ({} %). That was unlikely, because "
+README,verdict/before_the_orbit_file/hirs_rule_as_written/central,scale 100, the probability would be {} % (
+README,verdict/before_the_orbit_file/hirs_rule_as_written/central_if_seen_less,scale 100, % ({} %) and the verdict undetermined. 
+README,test1_wind/best/release_km,," our rule looks, only air from {} km fits. It ends "
+README,test1_wind/best/miss_km,, km fits. It ends {} km from the cloud. Air from 
 README,test1_moisture/rh_max_at_cloud,," air is to forming ice cloud, is {} %. Our limit, taken from "
 README,test1_moisture_rule/natural_patches,," %. Our limit, taken from {} natural clouds, is "
 README,test1_moisture_rule/threshold_rh_percent,," natural clouds, is {} %. The satellite itself points "

@@ -13,9 +13,9 @@
 
 I was asked to state this exactly. The text loaded before the task contained:
 
-- an index line from a memory file: "Lop Nur 1980 / Nimbus 7: private repo, all tests run, verdict undetermined, waits for the EUMETSAT file and the author's yes to publish";
+- a line from the author's notes [quotation left out before publication. It says that this project exists, that its verdict was undetermined and that it waited for this file.];
 - a working directory named "lop-nur-1980-nimbus7";
-- two earlier messages of the user to the coordinating session: a pasted list of NOAA-06 passes of 15 to 17 October 1980 with file sizes and the question "Which do you want?", and the word "downloaded".
+- two earlier messages of the author to the main session about the NOAA-6 files [quotations left out before publication].
 
 I opened none of the places named there and used only the task folder. From the place and the date I could guess the subject (I remember a Chinese nuclear test at Lop Nur on that day; this is from memory and not checked). I set no threshold with that in mind.
 

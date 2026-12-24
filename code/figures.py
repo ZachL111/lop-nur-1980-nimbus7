@@ -269,7 +269,7 @@ def fig_before():
     import test2_version7 as v7
     public = {p["pass_time"]: p["areas"]["corrected"] for p in load("test2_version7.json")["passes"]}
     s5, s7 = t2.read("19801016", "des"), v7.read("19801016")
-    obs = load("observation.json")["corrected"]
+    place = load("observation.json")["true_position"][f"{HEIGHT:g}"]                        # not where the slanted view shows it
     fig, axs = plt.subplots(1, 2, figsize=(7.1, 3.0), layout="constrained", sharey=True)
     for ax, q, name in zip(axs, load("test2_orbits.json")["passes"], "ab"):
         if "areas" in q:                                                           # the original file: every sample of the full width
@@ -291,13 +291,13 @@ def fig_before():
         m[tuple(np.array(q["cells"]).T)] = 1
         ax.contour(patches.GLON, patches.GLAT, m, [0.5], colors=ORANGE, linewidths=1.3)
         mark_zero(ax, label=False)
-        ax.plot(obs["centre_lon"], obs["centre_lat"], "o", ms=5, mfc="none", mec=INK, mew=1.1)
+        ax.plot(place["lon"], place["lat"], "o", ms=5, mfc="none", mec=INK, mew=1.1)
         gap = round(q["minutes_before_test"])
         ax.set_title(f"{name}  {q['pass_time']} UTC, {gap // 60} h {gap % 60:02d} min before the test")
         ax.text(0.016, 0.03, f"{100 * q['seen']:.0f} % of the outlined area seen", transform=ax.transAxes, fontsize=7, zorder=8,
                 bbox=dict(boxstyle="round,pad=0.25", facecolor=PAPER, edgecolor="none", alpha=0.92))
     axs[0].text(87.4, 42.25, "search area", fontsize=7.5, ha="center")
-    axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(92.45, 39.45), textcoords="data", fontsize=7, ha="center", va="center",
+    axs[1].annotate("place of the cloud\nat 06:34 UTC", (place["lon"], place["lat"]), xytext=(92.45, 39.45), textcoords="data", fontsize=7, ha="center", va="center",
                     path_effects=style.halo(), arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkB=3))
     bar = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.012, aspect=28)
     bar.set_label("temperature at 11 µm (K)")

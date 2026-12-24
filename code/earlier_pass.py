@@ -30,6 +30,7 @@ import winds
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DER, RES = ROOT / "data" / "derived", ROOT / "results"
+REVIEWER = (0.55, 0.65)                              # the same share after the gap of Test 2, counted by a separate session on images of NOAA-6 (review/verdict/report_science.md)
 NEED = 0.80                                          # share of the area that must be seen, and seen clear
 GAP = (90.0, 120.0)                                  # minutes between the two passes
 
@@ -161,6 +162,9 @@ def main():
         ratio = 0.95 / q["share_after_the_gap_of_test_2"]
         q.update(ratio=ratio, central=chance(v["central_odds"] / used * ratio), least=chance(v["least_odds"] / verdict.careful(used) * verdict.careful(ratio)))
         q["central_if_seen_less"] = scorecard.with_seen_less(q["central"])
+    ratio = 0.95 / REVIEWER[1]
+    q = out["counted_by_a_reviewer"] = dict(low=REVIEWER[0], high=REVIEWER[1], central=chance(v["central_odds"] / used * ratio), least=chance(v["least_odds"] / verdict.careful(used) * verdict.careful(ratio)))
+    q["central_if_seen_less"] = scorecard.with_seen_less(q["central"])
     json.dump(out, open(RES / "earlier_pass.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

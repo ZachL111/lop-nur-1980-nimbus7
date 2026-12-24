@@ -34,5 +34,12 @@
   "central": 0.990241507516296,
   "least": 0.8749986957821686,
   "central_if_seen_less": 0.9633810872342448
+ },
+ "counted_by_a_reviewer": {
+  "low": 0.55,
+  "high": 0.65,
+  "central": 0.9883405962640767,
+  "least": 0.8648241799486934,
+  "central_if_seen_less": 0.9564778493773394
  }
 }

@@ -9,6 +9,7 @@ Some servers refuse programs, and some of them refuse Claude's browser as well. 
 the page behind the link was opened, and how. Where it could not be opened, read_instead names the copy or the record that we read, and
 this program opens that one and looks for the title in it.
 """
+import concurrent.futures as cf
 import csv
 import datetime as dt
 import html
@@ -185,15 +186,16 @@ def check(key, text, url):
 def main():
     want = sys.argv[1:]
     old = {r["key"]: r for r in csv.DictReader(open(OUT))} if OUT.exists() else {}
+    fresh = lambda key, text, url: not want or key in want or key not in old or (old[key]["our_text"], old[key]["link"]) != (text, url)
     rows = []
-    for key, text, url in references():
-        row = check(key, text, url) if not want or key in want or key not in old or (old[key]["our_text"], old[key]["link"]) != (text, url) else old[key]
-        rows.append(row)
-        print(f"{key:12} {str(row['page_status'])[:3]:>4}  {row['result']}", flush=True)
-        with open(OUT, "w", newline="") as f:
-            w = csv.DictWriter(f, list(row), lineterminator="\n")
-            w.writeheader()
-            w.writerows(rows)
+    with cf.ThreadPoolExecutor(5) as ex:                                              # five links at a time
+        for row in ex.map(lambda r: check(*r) if fresh(*r) else old[r[0]], references()):
+            rows.append(row)
+            print(f"{row['key']:12} {str(row['page_status'])[:3]:>4}  {row['result']}", flush=True)
+    with open(OUT, "w", newline="") as f:
+        w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
     bad = [r["key"] for r in rows if r["result"] != "good"]
     print(f"{len(rows)} references, {len(rows) - len(bad)} good" + (f", to look at: {', '.join(bad)}" if bad else ""))
     return 1 if bad else 0

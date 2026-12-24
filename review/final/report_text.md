@@ -61,4 +61,4 @@ Commit 7d2c6da. Nothing FATAL: "undetermined" follows from the rules and the res
 
 Both UPI stories (the site refused, 403), most other sources, GitHub's push times, other systems, Test 3 and the odds beyond these points.
 
-My start-up text held a memory line (private repository, tests run, verdict undetermined, waits for a EUMETSAT file and the author's yes) and a folder named after the project. Neither was used.
+My start-up text held a line from the author's notes [quotation left out before publication. It says that this project exists, that its verdict was undetermined and that it waited for a file.] and a folder named after the project. Neither was used.

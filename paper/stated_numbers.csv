@@ -2,6 +2,7 @@ text,source,number,phrase,meaning,place
 paper,rules,16, half past noon Beijing time on {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 paper,rules,0.3, seen after two hours. We assume {}. With ,"chance that such a cloud is still visible after two hours, central","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1,. With {} the ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1," % with the chance of {}, and our verdict was ","the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,upi17,04:30," = What happened that day At {} UTC, half past noon in Beijing, ",time of the explosion,"12:30 a.m. EDT in the story, which is 04:30 UTC"
 paper,upi17,200, day and put its strength between {} kilotons and ,lower end of the US estimate,paragraph on the US Energy Department
 paper,upi17,1, kilotons and {} megaton . China confirmed it a ,"upper end of the US estimate, megatons",paragraph on the US Energy Department
@@ -38,7 +39,8 @@ paper,wright,14, have been the Chinese test of {} December ,day of the test that
 paper,apollo,27, the flash of the Chinese test of {} December ,day of the test in the photographs,section on the test
 paper,thirguide,11.5," THIR , Infrared scans at {} and ","wavelength, micrometres","section 2.1, page 20"
 paper,thirguide,6.7," and {} µm, orbit by orbit , The cloud, ","wavelength, micrometres","section 2.1, page 20"
-paper,rules,10.8," sample of its full width at {} µm , Test ","wavelength, micrometres",PREDICTIONS.md: The temperature is that of channel 4 (10.8 um)
+paper,rules,10.8," sample of its full width at {} µm, in EUMETSAT's edition of ","wavelength, micrometres",PREDICTIONS.md: The temperature is that of channel 4 (10.8 um)
+paper,eumetsatdata,2023," µm, in EUMETSAT's edition of {} with new positions and ",year of the record,record of the DOI: published in 2023
 paper,patmosxdata,0.1," The same instrument on a grid of {} degree, passes joined, versions ","size of a cell, degrees",spatial_resolution in the file
 paper,patmosxdata,5.3," degree, passes joined, versions {} and ",version,title of the record
 paper,patmosx7,7," and {} of the PATMOS-x record , Test ",version,title of the record
@@ -82,8 +84,9 @@ paper,rules,80," clear, and loosely isolated from {} % on. By this measure our c
 paper,rules,0.3," two hours. We assume a chance of {}, and ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1,", and {} in the least favourable case. It ","the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,90," the wind takes it, which holds {} % of the predictions. Our cloud ","share of the parcels in the predicted area, percent",PREDICTIONS.md: The area is the smallest one that holds 90 % of the parcels
-paper,rules,99," from a scale. Confirmed needs {} % with the central values, ","mark for CONFIRMED, central, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
-paper,rules,90," % with the central values, {} % with the least favourable ","mark for CONFIRMED, least favourable, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+paper,rules,0.1, its value with the chance of {} and its least favourable value. ,"the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,99," from a scale. Confirmed needs {} % with the central values, which ","mark for CONFIRMED, central, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+paper,rules,90," which are our best estimates, {} % with the least favourable ","mark for CONFIRMED, least favourable, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
 paper,rules,90, passed. Supported needs {} % with the central values and no ,"mark for SUPPORTED, percent","PREDICTIONS.md: at least 90 % central, and no test failed"
 paper,rules,10, no failed test. Refuted means {} % or less. Everything else is ,"mark for REFUTED, percent","PREDICTIONS.md: 10 % or less, central"
 paper,rules,3, at every half kilometre from {} to ,"lowest height, km",PREDICTIONS.md: Air is released at ground zero at every half kilometre from 3 to 18 km
@@ -96,7 +99,7 @@ paper,rules,21.7," km east to west and {} km north to south. The highest, ","one
 paper,telegadas,0.6," height of an average cloud of {} megatons, ","yield at which the curve is read, megatons",UNSCEAR's yield
 paper,log,8," east-southeast, and debris from {} to ","heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
 paper,log,12, to {} km would point toward ,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
-paper,log,200, balloon winds at these heights ({} to ,"upper limit of the layer, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
+paper,log,200, at these heights (air pressure {} to ,"upper limit of the layer, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
 paper,log,400, to {} hPa) by ,"lower limit of the layer, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
 paper,rules,2.5, per component. We had assumed {} m/s. ,"error of the wind, m/s",PREDICTIONS.md: 2.5 m/s for the wind
 paper,rules,75, has within {} km of them and between ,"distance for the humidity, km",PREDICTIONS.md: between 8 and 11 km within 75 km of a point
@@ -111,6 +114,7 @@ paper,rules,4, K cooler than its sides ({} K with our first position). Low ,"coo
 paper,rules,10," appear there, just short of the {} % that the rule asks for. The ","share of debris that would explain the strip, percent",PREDICTIONS.md: 10 % or more: debris could explain the strip
 paper,rules,80, Our rule asks for at least {} % of the area and for no patch ,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
 paper,rules,30, % of the area and for no patch {} K or more colder than its ,"depth of a cold patch, K",PREDICTIONS.md: neither pass has a patch 30 K or more colder than its surroundings in its area
+paper,rules,95," % at {} % confidence), and in ","confidence of the range, %",PREDICTIONS.md: with a 95 % range from whole days drawn again
 paper,code,5," clear, also with heights from {} to ","lowest height of the wider range, km","code/orbit_details.py: ""5_to_18_km"": paths_seen"
 paper,code,18, to {} km instead of ,"highest height of the wider range, km","code/orbit_details.py: ""5_to_18_km"": paths_seen"
 paper,rules,7, km instead of {} to ,"lowest height of a natural cloud in Test 2, km",PREDICTIONS.md: for heights spread evenly from 7 to 12 km
@@ -122,7 +126,7 @@ paper,rules,95, % at {} % confidence. The rate alone ,"confidence of the upper l
 paper,rules,3," pass, because the rule allows {} %. But the rule also allows no ","largest rate for a pass, %","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,rules,60, rule also allows no hit that is {} K or more colder than its ,"depth that a hit may not reach, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,rules,60," hits from {} K on, its result is unclear too. ","depth from which no hit is allowed, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
-paper,rules,60," of them no hit reached {} K, a pass by our rule. The low ","depth from which no hit is allowed, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
+paper,rules,60," of them no hit reached {} K, a pass by our rule. All ","depth from which no hit is allowed, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,code,50, of them are less than {} K colder than their ,"depth, K","code/lookalikes.py: hits_below_50k=sum(h[""depth_k""] < 50 for h in hits)"
 paper,code,28, look-alike that we found. On {} October ,day of the natural cloud in October 1979,code/lookalikes.py: stood over the western Taklamakan on 28 October 1979
 paper,code,150," smaller cold patches within {} km, and ours had none. We saw ","distance from the cloud, km",code/lookalikes.py: other_cold_groups_within_150_km=sum(v < 150 for v in others)
@@ -146,11 +150,12 @@ paper,rules,90, value would have to reach {} %. Before the original recording ,"
 paper,rules,0.1, seen after two hours. If it is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,90," the first number falls below {} %, and the verdict would be ","central probability for supported, %","PREDICTIONS.md: at least 90 % central, and no test failed"
+paper,rules,0.1," be undetermined: the chance of {}, the division by four, the moist ","the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1," test , Central , Central, with {} , Least favourable , ","the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1, the central one with a chance of {} instead of ,"the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3, instead of {} that such a cloud can still be ,the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,60, isolated natural patches are {} K or more colder than their ,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings
-paper,rules,16, was there. In the image of the {}th itself the sky was clear only ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,rules,16, was moist. In the image of the {}th itself the sky was clear only ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 paper,rules,10, such patches in such places in {} % or more of the imagined tests. ,"hit rate that would prove us wrong, percent",PREDICTIONS.md: Nature putting such patches in such places in 10 % or more of the trials
 paper,log,10, the place may be off by about {} km. - The cloud is fainter than ,"error of the place, km",DECISIONS.md: The place of the cloud is called good to about 10 km
 paper,code,12, A thick cloud top above {} km would look as cold as the air ,"lowest height counted, km",code/summary.py: up = [k for k in h if 12 <= k <= 18]

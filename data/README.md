@@ -1,13 +1,13 @@
 # Data
 
-Everything that the one-command build needs is in this folder. The larger originals are not, but they are listed with their address, size and checksum, and the scripts that fetched them are in `code/`. One file is missing from the list: version 7 of the NOAA-6 record for 1 October 1980. We looked at its scan times and view angles once (Addendum 5 of `PREDICTIONS.md`) and did not keep it. No number comes from it.
+Everything that the one-command build needs is in this folder. The larger originals are not, but they are listed with their address, size and checksum, and the scripts that fetched them are in `code/`. Two files were fetched by hand, as the table below says. One file is missing from the list: version 7 of the NOAA-6 record for 1 October 1980. We looked at its scan times and view angles once (Addendum 5 of `PREDICTIONS.md`) and did not keep it. No number comes from it.
 
 | Place | What it is |
 |---|---|
 | `raw/` | The two Nimbus 7 THIR orbit files of 16 October 1980 around the time of the test, unchanged and set to read-only. `raw/other_days/` holds the 500 scan lines around Lop Nur from six more files, `raw/lookalike/` the 500 scan lines around a natural cloud of 28 October 1979 from two |
 | `derived/` | Small files cut from the originals by the scripts named below |
 | `records/` | Facts taken from documents, with the source of each: records of the test, places of other air bursts, the list of literature searches |
-| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit, `extracts_checked.csv` compares the small files with the originals. `thir_files.tsv` lists the 155 files of Test 3, `sites.csv` the places of its imagined tests |
+| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each push, up to the last one before the list was made, `extracts_checked.csv` compares the small files with the originals. `thir_files.tsv` lists the 155 files of Test 3, `sites.csv` the places of its imagined tests |
 | `external/` | Not in the repository. The download scripts put the originals here |
 | `SHA256SUMS` | Checksums of every file in this folder. `python tools/manifest.py --check` compares them |
 
@@ -34,7 +34,7 @@ The 155 files of Test 3 were downloaded by the author on 24 December 2026. They 
 
 The pictures of the other days (figure 2) come from six more THIR files that the author had downloaded for an earlier search. The 500 scan lines around Lop Nur were cut out of them unchanged. The two parts in `raw/lookalike/` (figure 5) were cut in the same way by `code/lookalikes.py cut`. `manifest/thir_other_days.csv` gives the names, sizes and checksums of the whole files and of the parts. `code/other_days.py` makes the grids and the results.
 
-`python tools/check_extracts.py` compares the small files from THIR, ERA5, NOAA-6 and TOMS with the originals, value by value. It shares no code with the programs that made them. All 46 comparisons are good, the result is in `manifest/extracts_checked.csv`. The ground heights and the tables of the balloons are not in this check.
+`python tools/check_extracts.py` compares the small files from THIR, ERA5, NOAA-6 and TOMS with the originals, value by value. It shares no code with the programs that made them. All 46 comparisons are good, the result is in `manifest/extracts_checked.csv`. It covers the parts in `raw/` and the eight files `air_*`, `noaa6_*` and `toms_*` in `derived/`. The other files in `derived/` are not in this check: the ground heights, the tables of the balloons, and all that our programs worked out from the originals, such as `patches.csv`, `moisture_samples.csv` and `earlier_pass.csv`.
 
 ## Terms and credits
 

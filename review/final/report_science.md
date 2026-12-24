@@ -58,4 +58,4 @@ For a patch that closely matches ours, PREDICTIONS.md 68 fixes the ratio 0.003/0
 
 Whole THIR files (login needed), ERA5 originals, position fit, cloud temperature, HIRS and TOMS programs in depth, the second estimate for Test 3, sources of Test 5, references.
 
-Start-up text that told me about the project, not used: the name of my working folder (lop-nur-1980-nimbus7) and a memory line ("all tests run, verdict undetermined, waits for the EUMETSAT file and the author's yes to publish").
+Start-up text that told me about the project, not used: the name of my working folder (lop-nur-1980-nimbus7) and a line from the author's notes [quotation left out before publication. It says that this project exists, that its verdict was undetermined and that it waited for a file.].
