@@ -30,15 +30,17 @@ WORDS = {"upi17": ["atmospheric nuclear", "peking"], "aecjp": ["第26回中国�
          "panda": ["Apollo 8", "Nuclear Test"], "eumetsat": ["PyGAC", "NOAA-6"], "msc53": ["GMS", "赤外画像"]}
 # pages that refuse programs: opened by hand in a browser on 24 December 2026, and what was seen there
 BY_HAND = {"upi17": "the story is there and says what we cite", "upi18": "the story is there and says what we cite",
-           "thirdata": "the page describes the data that we used", "tomsdata": "the page describes the data that we used"}
+           "thirdata": "the page describes the data that we used", "tomsdata": "the page describes the data that we used",
+           "era5data": "the page describes the data that we used"}
 # journals that show a check against robots: where the work, or its abstract, can be read instead
 INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "wright": "https://scienceandglobalsecurity.org/archive/sgs25wright.pdf",
            "lipikhina": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11753833/fullTextXML", "sadasivan": "https://www.osti.gov/biblio/6716897",
            "momoshima": "https://www.osti.gov/etdeweb/biblio/6195081",
            "christie": "https://www.osti.gov/biblio/7272651", "bauer": "https://www.osti.gov/biblio/7217664", "gilmore": "https://www.osti.gov/biblio/4107239",
-           "johnston": "https://escholarship.org/uc/item/7hn2v2k4", "era5": "https://api.crossref.org/works/10.1002/qj.3803",
+           "johnston": "https://www.osti.gov/biblio/7142396", "era5": "https://api.crossref.org/works/10.1002/qj.3803",
            "patmosx": "https://api.openalex.org/works/doi:10.1175/BAMS-D-12-00246.1", "murphy": "https://api.openalex.org/works/doi:10.1256/qj.04.94"}
 NOTE = {"murphy": "; the article itself was opened in a browser at https://zenodo.org/records/1236243",
+        "johnston": "; the preprint of 1976 was opened in a browser at https://escholarship.org/uc/item/7hn2v2k4",
         "patmosxdata": "NOAA's server was out of order (503) for programs and browser alike; the data files themselves were opened, they name the record C00837 and version v05r03",
         "patmosx7": "NOAA's server was out of order (503) for programs and browser alike; the data files themselves were opened, they name version v07r00"}
 # scans without a text layer: number of pages, and what was read by eye

@@ -236,10 +236,13 @@ def main():
             alt = {**res, 2: {**res[2], "result": d["hirs"]["result_as_written"]}}
             g = ratios(alt, d)
             (c2, _), (w2, _) = both(g, hit["central"], hit["least"])
-            out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, verdict=verdict.scale(c2, w2, {k: v["result"] for k, v in alt.items()}))
+            v2 = verdict.scale(c2, w2, {k: x["result"] for k, x in alt.items()})
+            out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, verdict=v2)
+            out["verdict_with_the_corrected_rule_alone"], out["verdict"] = v, verdict.under_both(v, v2)
         out.update(one_at_a_time(f, hit))
         depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
         out["reported_only"] = side_views(f, hit, d["placebo"]["loose"], depths, d["wind"])
+        out["range"] = range_of({**out, "rows": []})                    # reported wherever the central value is given (Addendum 7)
     json.dump(out, open(RES / "verdict.json", "w"), indent=1)
     names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}
     with open(RES / "scorecard.csv", "w", newline="") as fh:

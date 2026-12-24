@@ -15,6 +15,13 @@ def careful(ratio):
     return ratio ** 0.5 if ratio > 1 else ratio
 
 
+def under_both(a, b):
+    """Addendum 7: SUPPORTED or CONFIRMED is given only if it holds under both readings of the HIRS rule. a: verdict with the
+    corrected rule, b: with the rule as written."""
+    rank = {"CONFIRMED": 2, "SUPPORTED": 1}
+    return a if a not in rank else {2: "CONFIRMED", 1: "SUPPORTED", 0: "UNDETERMINED"}[min(rank[a], rank.get(b, 0))]
+
+
 def scale(central, least, tests):
     """tests: dict of test number -> PASS / FAIL / NEUTRAL / UNCLEAR / NO DATA."""
     if central <= 0.10:

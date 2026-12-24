@@ -133,9 +133,7 @@ def main():
     out["trials_in_clear_scenes"], out["trial_area_km2"] = len(areas), float(np.mean(areas))
     out["real_area_km2"] = next(a["area_km2"] for a in load("real_case")["areas"] if a["share"] == 0.9)
     v = load("verdict")
-    if v.get("provisional"):
-        q = v["provisional"]
-        out["if_the_main_assumption_is_worse"] = q["one_at_a_time"][q["moves_it_most"]]["probability"]
+    out["if_the_main_assumption_is_worse"] = (v.get("provisional") or v)["one_at_a_time"]["chance that such a cloud still shows after two hours"]["probability"]
     json.dump(out, open(RES / "summary.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

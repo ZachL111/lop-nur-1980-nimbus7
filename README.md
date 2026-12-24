@@ -43,7 +43,7 @@ It needs Python 3.12 or newer and, the first time, the internet for five Python 
 
 ## What is still open
 
-Three sources could settle most of what is open. We have not seen any of them.
+Three sources could settle most of what is open. We have not seen any of them. By our rules the claim can be called supported only if the first two arrive and turn out well.
 
 1. NASA has the images of the same satellite from three Octobers. They are free but need a login. Test 3 and the moisture in Test 1 wait for them. `python code/fetch_thir.py` downloads them, `python code/finish_tests.py` does the rest in the right order.
 2. EUMETSAT has the original NOAA-6 orbit file of the last pass before the test, free with an account. It shows the whole search area of Test 2. `python code/test2_orbits.py cut FILE` takes in the file, `./rebuild.sh` works out the result. The name of the file is in Addendum 6 of [PREDICTIONS.md](PREDICTIONS.md).

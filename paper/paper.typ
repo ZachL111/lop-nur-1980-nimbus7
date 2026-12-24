@@ -220,7 +220,7 @@ It is a soft pass. The heights rest on one story that does not name its source. 
 
 == The verdict
 
-Test 3 and the moisture half of Test 1 have no data yet, so our rules allow only one verdict for now: undetermined.
+Test 3 and the moisture half of Test 1 have no data yet, so our rules allow only one verdict for now: undetermined. It can rise to supported only if two things arrive and turn out well: the Nimbus 7 files for Test 3, and the original NOAA-6 file for Test 2, because the fail by the first HIRS rule stands until then.
 
 @tab-odds shows where the odds stand with the hit rate of the other satellites. By our fixed rules, without the moisture, the probability is #v("95", "verdict/provisional/central", scale: 100) % with the central values and #v("69", "verdict/provisional/least", scale: 100) % with the least favourable ones. This looks more certain than it is. If only the chance that such a cloud can still be seen after two hours is #f("0.1", "rules") instead of #f("0.3", "rules"), it is #v("84", "summary/if_the_main_assumption_is_worse", scale: 100) %, and of all assumptions this one matters most. The table also gives other choices that a careful reader could defend. They reach from #v("44", "verdict/provisional/range/low", scale: 100) to #v("99", "verdict/provisional/range/high", scale: 100) %.
 

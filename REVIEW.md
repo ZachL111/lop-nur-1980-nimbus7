@@ -108,7 +108,7 @@ What the reviewer said without a number:
 | H12 | Minor | Flight levels are given as if they were the heights of the debris | **Fixed.** The paper says that the flights over America took no samples below 11.3 km |
 | H13 | Minor | A wrong name in the references: it is William K. Roberts | **Fixed** |
 | H14 | Minor | Four statements about sources are not quite right | **Fixed.** Gupta's fixed point and the British places are named. The reference event of the seismological centre is named. The paper no longer says that the lists give no origin, and the table of numbers names the origin that Lipikhina and others give. The abstracts of Bauer and of the Nimbus 4 study are quoted for what they say. The EUMETSAT guide is cited |
-| H15 | Minor | "All 34 references opened" was not true for 13 of them | **Fixed.** `paper/references_checked.csv` has a column that says for each reference whether the page itself was opened, and how |
+| H15 | Minor | "All 34 references opened" was not true for 13 of them | **Fixed.** `paper/references_checked.csv` says for each of the 43 references of the new text whether the page itself was opened, and how: 24 by our program, 5 in a browser. 12 journal pages show a check against robots or did not answer, and there an open copy or a record with the title was read instead. For 2 data records NOAA's server was out of order, but the data files themselves name their version |
 | H16 | Minor | "No result changed its category" | **Fixed.** See S12 |
 | H17 | Minor | Three wrong statements in the logs | **Fixed** with dated corrections in DECISIONS.md and in `data/README.md` |
 | H18 | Minor | "220 searches in five languages" counts too much | **Fixed.** Now "about 200 searches, most of them in English" |
