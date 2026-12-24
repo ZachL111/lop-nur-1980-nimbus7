@@ -1,0 +1,13 @@
+Order of the programs (python -I, all in this folder; part/nparts = split over files)
+tape.py geom.py orbit.py          readers and geometry (orbit.py copied unchanged from input/decoder)
+register_round1.py, resid.py      first terrain fit, left-over error against scan angle
+register.py part nparts           final positions of every pass -> cache/reg
+summary.py                        overview of the fits, mean offsets
+grid.py part nparts terrain       10 km grid -> cache/terrain   (limb: without terrain fit; GRID_SHIFT=5: half-cell shift)
+prep.py part nparts tag field     surroundings (80th percentile)
+areas.py part nparts tag          trials and predicted areas (area.py)
+main.py                           main count (run.py, patches.py)
+alts.py, stable.py, near.py       other choices
+sheet.py, persist.py, verify.py, regcheck.py, weak.py, extra.py, gain.py, cal.py, faults.py   pictures and checks
+deliver.py, report.py             trials.csv, patches.csv, results.json, report.md
+recount.py                        main table once more from trials.csv alone

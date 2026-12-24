@@ -1,0 +1,36 @@
+{
+ "files": 155,
+ "files_of_half_an_orbit_or_more": 150,
+ "usual_median_k": 265.58,
+ "scatter_k": 1.8977279999999594,
+ "damaged": [
+  {
+   "orbit": 9923,
+   "start": "1980-10-11T05:40:57",
+   "median_k": 245.64,
+   "too_cold_by_k": 19.939999999999998
+  }
+ ],
+ "next_largest_difference_k": 9.670000000000016,
+ "trials_of_the_damaged": 2,
+ "hits_of_the_damaged": 0,
+ "trials_without": 1602,
+ "hits_without": 16,
+ "rate_without": 0.009987515605493134,
+ "whole_test_again_without_it": {
+  "primary": {
+   "trials": 1602,
+   "hits": 16,
+   "rate": 0.009987515605493134,
+   "upper95": 0.01794843467045188,
+   "hits_60K": 2
+  },
+  "loose": {
+   "trials": 1623,
+   "hits": 59,
+   "rate": 0.036352433764633395,
+   "upper95": 0.049109713925638426,
+   "hits_60K": 6
+  }
+ }
+}

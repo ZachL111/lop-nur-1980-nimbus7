@@ -487,5 +487,24 @@
     -3.96
    ]
   }
- ]
+ ],
+ "humidity": {
+  "values_of_the_month": 1117,
+  "month_percentiles_5_50_95": [
+   23.354098763042675,
+   48.64387175176172,
+   100.08411932352492
+  ],
+  "month_share_from_74": 0.17367949865711726,
+  "values_of_16_october": 39,
+  "stations_of_16_october": 8,
+  "highest_of_16_october": 68.82742635847112,
+  "lowest_of_16_october": 21.447319029039853,
+  "nearest_stations": [
+   "Korla",
+   "Ruoqiang",
+   "Urumqi"
+  ],
+  "highest_at_the_nearest": 61.534890778480985
+ }
 }

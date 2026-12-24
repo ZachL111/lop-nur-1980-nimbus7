@@ -1,0 +1,138 @@
+{
+ "primary": {
+  "trials": 1549,
+  "hits": 13,
+  "rate": 0.008392511,
+  "upper95": 0.01607429,
+  "hits_60K": 3,
+  "deepest": 69.38437
+ },
+ "loose": {
+  "trials": 1549,
+  "hits": 43,
+  "rate": 0.02775985,
+  "upper95": 0.0395636,
+  "hits_60K": 7,
+  "deepest": 69.38437
+ },
+ "any_sky": {
+  "trials": 2250,
+  "hits": 15,
+  "rate": 0.006666667,
+  "upper95": 0.01222666,
+  "hits_60K": 3,
+  "deepest": 69.38437
+ },
+ "natural_patches": 118,
+ "deepest_natural_patch_k": 69.4,
+ "our_cloud": {
+  "depth_k": 73.1,
+  "area_km2": 6700.0,
+  "ring_clear": 0.993
+ },
+ "median_area_km2": 17100.0,
+ "damaged_files": [
+  9923
+ ],
+ "hits": [
+  {
+   "orbit": 4726,
+   "site": "S12",
+   "depth_k": 33.7,
+   "counted": true
+  },
+  {
+   "orbit": 4754,
+   "site": "S02",
+   "depth_k": 60.4,
+   "counted": true
+  },
+  {
+   "orbit": 4781,
+   "site": "S17",
+   "depth_k": 53.9,
+   "counted": false
+  },
+  {
+   "orbit": 4781,
+   "site": "S19",
+   "depth_k": 65.7,
+   "counted": true
+  },
+  {
+   "orbit": 4878,
+   "site": "S11",
+   "depth_k": 38.6,
+   "counted": true
+  },
+  {
+   "orbit": 4906,
+   "site": "S09",
+   "depth_k": 49.6,
+   "counted": true
+  },
+  {
+   "orbit": 4947,
+   "site": "S18",
+   "depth_k": 34.2,
+   "counted": true
+  },
+  {
+   "orbit": 5003,
+   "site": "S01",
+   "depth_k": 42.6,
+   "counted": true
+  },
+  {
+   "orbit": 5099,
+   "site": "S01",
+   "depth_k": 52.3,
+   "counted": false
+  },
+  {
+   "orbit": 5100,
+   "site": "S01",
+   "depth_k": 69.4,
+   "counted": true
+  },
+  {
+   "orbit": 9784,
+   "site": "S17",
+   "depth_k": 32.0,
+   "counted": true
+  },
+  {
+   "orbit": 9936,
+   "site": "S16",
+   "depth_k": 38.8,
+   "counted": true
+  },
+  {
+   "orbit": 10074,
+   "site": "S05",
+   "depth_k": 35.9,
+   "counted": true
+  },
+  {
+   "orbit": 10102,
+   "site": "S02",
+   "depth_k": 42.9,
+   "counted": true
+  },
+  {
+   "orbit": 14953,
+   "site": "S03",
+   "depth_k": 44.0,
+   "counted": true
+  }
+ ],
+ "other_ways": 12,
+ "other_ways_lowest_rate": 0.005798969,
+ "other_ways_highest_rate": 0.01032924,
+ "other_ways_highest_upper95": 0.01855999,
+ "other_ways_without_a_deep_hit": 2,
+ "names_of_those_without_a_deep_hit": [
+  "4 neighbours",
+  "average of samples in a cell"
+ ]
+}

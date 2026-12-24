@@ -1,0 +1,6 @@
+import json, sys, numpy as np; sys.path.insert(0, 'indep/work/'); import tape
+R = [json.loads(l) for p in range(5) for l in open(tape.WORK + 'cache/reg/part%d.jsonl' % p)]; ok = sorted([r for r in R if r['status'] == 'ok'], key=lambda r: r['orbit']); print('files', len(R), 'ok', len(ok), 'other', [(r.get('orbit'), r['status'], r.get('nscan')) for r in R if r['status'] != 'ok'])
+c = np.array([r['corr'] for r in ok]); e = np.array([r['err'] for r in ok]); med = np.median(c, 0); mad = 1.4826 * np.median(np.abs(c - med), 0); print('median corr', med.round(3), 'scatter', mad.round(3), 'typical err', np.median(e, 0).round(3)); json.dump(med.tolist(), open(tape.WORK + 'cache/mean_corr.json', 'w'))
+for r in ok:
+    dev = np.abs(np.array(r['corr']) - med) / np.maximum(mad, .03)
+    if dev[:3].max() > 4 or max(r['err'][:2]) > .06 or r['edge'] or r['nwin'] < 25 or r['gaps'] > 3 or r['match'] < .97: print(r['orbit'], r['year'], r['doy'], 'corr', np.round(r['corr'], 2), '+-', np.round(r['err'], 2), 'r2 %.2f nw %d used %.2f contrast %.2f gaps %d %.1f match %.3f edge %s phi_span %.1f limb n %d sd %.2f' % (r['r2'], r['nwin'], r['used'], r['contrast'], r['gaps'], r['tgap'], r['match'], r['edge'], r['phi_span'], r['limb_n'], r['limb_sd']))

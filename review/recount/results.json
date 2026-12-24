@@ -1,0 +1,2043 @@
+{
+ "main": {
+  "config": {
+   "tag": "terrain",
+   "field": "near",
+   "upct": 85.0,
+   "conn": 8,
+   "centre": "mean",
+   "nodata": "notclear",
+   "area": "area",
+   "wind": "any",
+   "aside": "loose",
+   "damaged": false
+  },
+  "main": {
+   "trials": 1549,
+   "hits": 13,
+   "rate": 0.008392511,
+   "upper95": 0.01607429,
+   "upper_days": 0.01211773,
+   "upper_binomial_half": 0.01607429,
+   "deepest": 69.38437,
+   "hits60": 3,
+   "days": 89,
+   "hit_days": 13
+  },
+  "loose": {
+   "trials": 1549,
+   "hits": 43,
+   "rate": 0.02775985,
+   "upper95": 0.0395636,
+   "upper_days": 0.03479411,
+   "upper_binomial_half": 0.0395636,
+   "deepest": 69.38437,
+   "hits60": 7,
+   "days": 89,
+   "hit_days": 34
+  },
+  "anysky": {
+   "trials": 2250,
+   "hits": 15,
+   "rate": 0.006666667,
+   "upper95": 0.01222666,
+   "upper_days": 0.009846091,
+   "upper_binomial_half": 0.01222666,
+   "deepest": 69.38437,
+   "hits60": 3,
+   "days": 89,
+   "hit_days": 13
+  },
+  "anysky_loose": {
+   "trials": 2250,
+   "hits": 73,
+   "rate": 0.03244444,
+   "upper95": 0.04254139,
+   "upper_days": 0.03895509,
+   "upper_binomial_half": 0.04254139,
+   "deepest": 69.38437,
+   "hits60": 8,
+   "days": 89,
+   "hit_days": 47
+  },
+  "years": {
+   "1979": {
+    "main": {
+     "trials": 544,
+     "hits": 8,
+     "rate": 0.01470588,
+     "upper95": 0.03333483,
+     "upper_days": 0.02169219,
+     "upper_binomial_half": 0.03333483,
+     "deepest": 69.38437,
+     "hits60": 3,
+     "days": 30,
+     "hit_days": 8
+    },
+    "loose": {
+     "trials": 544,
+     "hits": 16,
+     "rate": 0.02941176,
+     "upper95": 0.05244163,
+     "upper_days": 0.04054173,
+     "upper_binomial_half": 0.05244163,
+     "deepest": 69.38437,
+     "hits60": 5,
+     "days": 30,
+     "hit_days": 13
+    },
+    "anysky": {
+     "trials": 730,
+     "hits": 10,
+     "rate": 0.01369863,
+     "upper95": 0.02858575,
+     "upper_days": 0.02080453,
+     "upper_binomial_half": 0.02858575,
+     "deepest": 69.38437,
+     "hits60": 3,
+     "days": 30,
+     "hit_days": 8
+    }
+   },
+   "1980": {
+    "main": {
+     "trials": 555,
+     "hits": 4,
+     "rate": 0.007207207,
+     "upper95": 0.02251258,
+     "upper_days": 0.01351351,
+     "upper_binomial_half": 0.02251258,
+     "deepest": 42.89276,
+     "hits60": 0,
+     "days": 30,
+     "hit_days": 4
+    },
+    "loose": {
+     "trials": 555,
+     "hits": 13,
+     "rate": 0.02342342,
+     "upper95": 0.0445517,
+     "upper_days": 0.0373444,
+     "upper_binomial_half": 0.0445517,
+     "deepest": 62.23019,
+     "hits60": 1,
+     "days": 30,
+     "hit_days": 8
+    },
+    "anysky": {
+     "trials": 784,
+     "hits": 4,
+     "rate": 0.005102041,
+     "upper95": 0.01597292,
+     "upper_days": 0.009320905,
+     "upper_binomial_half": 0.01597292,
+     "deepest": 42.89276,
+     "hits60": 0,
+     "days": 30,
+     "hit_days": 4
+    }
+   },
+   "1981": {
+    "main": {
+     "trials": 450,
+     "hits": 1,
+     "rate": 0.002222222,
+     "upper95": 0.01723517,
+     "upper_days": 0.006696429,
+     "upper_binomial_half": 0.01723517,
+     "deepest": 43.9895,
+     "hits60": 0,
+     "days": 29,
+     "hit_days": 1
+    },
+    "loose": {
+     "trials": 450,
+     "hits": 14,
+     "rate": 0.03111111,
+     "upper95": 0.05763937,
+     "upper_days": 0.04222784,
+     "upper_binomial_half": 0.05763937,
+     "deepest": 66.93805,
+     "hits60": 1,
+     "days": 29,
+     "hit_days": 13
+    },
+    "anysky": {
+     "trials": 736,
+     "hits": 1,
+     "rate": 0.001358696,
+     "upper95": 0.01056882,
+     "upper_days": 0.004149378,
+     "upper_binomial_half": 0.01056882,
+     "deepest": 43.9895,
+     "hits60": 0,
+     "days": 29,
+     "hit_days": 1
+    }
+   }
+  },
+  "seen": 2315,
+  "patches": {
+   "strict": 119,
+   "loose": 1045
+  }
+ },
+ "hits": [
+  {
+   "orbit": 4726,
+   "site": "S12",
+   "time": "1979-10-01 04:50:30",
+   "counted_in_main": true,
+   "lat": 42.83,
+   "lon": 98.47,
+   "area_km2": 1900,
+   "depth_K": 33.7,
+   "below_usual_K": 35.0,
+   "coldest_K": 269.3,
+   "ring_clear": 0.972,
+   "angle": 10.6,
+   "scan_lines": 7,
+   "scene_clear": 0.939,
+   "number": 1,
+   "look": "lone thin cloud over the Gobi, next small cloud 95 km away"
+  },
+  {
+   "orbit": 4754,
+   "site": "S02",
+   "time": "1979-10-03 05:27:36",
+   "counted_in_main": true,
+   "lat": 38.76,
+   "lon": 83.01,
+   "area_km2": 4100,
+   "depth_K": 60.4,
+   "below_usual_K": 62.7,
+   "coldest_K": 250.3,
+   "ring_clear": 0.974,
+   "angle": 29.3,
+   "scan_lines": 12,
+   "scene_clear": 0.938,
+   "number": 2,
+   "look": "lone cloud with a tapering tail over the desert, scattered cloud field 100 km to the south-west"
+  },
+  {
+   "orbit": 4781,
+   "site": "S17",
+   "time": "1979-10-05 04:21:04",
+   "counted_in_main": false,
+   "lat": 39.49,
+   "lon": 108.18,
+   "area_km2": 9100,
+   "depth_K": 53.9,
+   "below_usual_K": 59.6,
+   "coldest_K": 246.4,
+   "ring_clear": 0.978,
+   "angle": 19.0,
+   "scan_lines": 13,
+   "scene_clear": 0.726,
+   "number": 3,
+   "look": "separate group of clouds 140 km long, 90 km south of a large cloud band (any sky only)"
+  },
+  {
+   "orbit": 4781,
+   "site": "S19",
+   "time": "1979-10-05 04:22:45",
+   "counted_in_main": true,
+   "lat": 44.59,
+   "lon": 102.21,
+   "area_km2": 1900,
+   "depth_K": 65.7,
+   "below_usual_K": 66.4,
+   "coldest_K": 234.3,
+   "ring_clear": 0.953,
+   "angle": 4.0,
+   "scan_lines": 11,
+   "scene_clear": 0.964,
+   "number": 4,
+   "look": "cloud sitting on a mountain ridge of the Gobi Altai, one of a row of such ridge clouds"
+  },
+  {
+   "orbit": 4878,
+   "site": "S11",
+   "time": "1979-10-12 04:51:25",
+   "counted_in_main": true,
+   "lat": 45.04,
+   "lon": 94.64,
+   "area_km2": 4500,
+   "depth_K": 38.6,
+   "below_usual_K": 33.4,
+   "coldest_K": 259.0,
+   "ring_clear": 0.97,
+   "angle": 5.2,
+   "scan_lines": 11,
+   "scene_clear": 0.98,
+   "number": 5,
+   "look": "small cloud at the foot of the Altai, just beyond the tip of a large cloud band"
+  },
+  {
+   "orbit": 4906,
+   "site": "S09",
+   "time": "1979-10-14 05:27:59",
+   "counted_in_main": true,
+   "lat": 41.92,
+   "lon": 99.63,
+   "area_km2": 3500,
+   "depth_K": 49.6,
+   "below_usual_K": 42.2,
+   "coldest_K": 253.3,
+   "ring_clear": 0.992,
+   "angle": 52.9,
+   "scan_lines": 5,
+   "scene_clear": 0.992,
+   "number": 6,
+   "look": "bar of cloud 70 km north of a very large cloud field"
+  },
+  {
+   "orbit": 4947,
+   "site": "S18",
+   "time": "1979-10-17 04:41:08",
+   "counted_in_main": true,
+   "lat": 43.47,
+   "lon": 110.75,
+   "area_km2": 1900,
+   "depth_K": 34.2,
+   "below_usual_K": 39.4,
+   "coldest_K": 255.5,
+   "ring_clear": 1.0,
+   "angle": 51.7,
+   "scan_lines": 9,
+   "scene_clear": 0.818,
+   "number": 7,
+   "look": "fragment beside a large compact cloud 70 km away"
+  },
+  {
+   "orbit": 5003,
+   "site": "S01",
+   "time": "1979-10-21 05:56:06",
+   "counted_in_main": true,
+   "lat": 39.12,
+   "lon": 79.64,
+   "area_km2": 1800,
+   "depth_K": 42.6,
+   "below_usual_K": 44.6,
+   "coldest_K": 262.3,
+   "ring_clear": 0.98,
+   "angle": 8.9,
+   "scan_lines": 9,
+   "scene_clear": 0.995,
+   "number": 8,
+   "look": "a few small broken pieces among other scattered clouds"
+  },
+  {
+   "orbit": 5099,
+   "site": "S01",
+   "time": "1979-10-28 04:41:42",
+   "counted_in_main": false,
+   "lat": 38.61,
+   "lon": 78.58,
+   "area_km2": 14300,
+   "depth_K": 52.3,
+   "below_usual_K": 66.4,
+   "coldest_K": 239.8,
+   "ring_clear": 0.966,
+   "angle": 71.1,
+   "scan_lines": 21,
+   "scene_clear": 0.404,
+   "number": 9,
+   "look": "large single cloud near the edge of the view, probably the same cloud as number 10 but 103 minutes earlier (any sky only)"
+  },
+  {
+   "orbit": 5100,
+   "site": "S01",
+   "time": "1979-10-28 06:24:08",
+   "counted_in_main": true,
+   "lat": 38.58,
+   "lon": 79.56,
+   "area_km2": 10700,
+   "depth_K": 69.4,
+   "below_usual_K": 67.2,
+   "coldest_K": 237.1,
+   "ring_clear": 0.985,
+   "angle": 28.7,
+   "scan_lines": 29,
+   "scene_clear": 1.0,
+   "number": 10,
+   "look": "lone compact cloud with a tail to the south, two small clouds 60 to 100 km away, the deepest hit"
+  },
+  {
+   "orbit": 9784,
+   "site": "S17",
+   "time": "1980-10-01 05:20:40",
+   "counted_in_main": true,
+   "lat": 40.07,
+   "lon": 109.81,
+   "area_km2": 3900,
+   "depth_K": 32.0,
+   "below_usual_K": 33.7,
+   "coldest_K": 263.6,
+   "ring_clear": 0.992,
+   "angle": 69.9,
+   "scan_lines": 5,
+   "scene_clear": 0.845,
+   "number": 11,
+   "look": "thin streak in a gap between larger cloud fields, seen very obliquely"
+  },
+  {
+   "orbit": 9936,
+   "site": "S16",
+   "time": "1980-10-12 05:19:57",
+   "counted_in_main": true,
+   "lat": 43.11,
+   "lon": 107.19,
+   "area_km2": 2400,
+   "depth_K": 38.8,
+   "below_usual_K": 40.9,
+   "coldest_K": 254.0,
+   "ring_clear": 0.989,
+   "angle": 65.3,
+   "scan_lines": 5,
+   "scene_clear": 0.96,
+   "number": 12,
+   "look": "small lone cloud, seen obliquely"
+  },
+  {
+   "orbit": 10074,
+   "site": "S05",
+   "time": "1980-10-22 04:59:40",
+   "counted_in_main": true,
+   "lat": 40.21,
+   "lon": 84.88,
+   "area_km2": 1500,
+   "depth_K": 35.9,
+   "below_usual_K": 36.5,
+   "coldest_K": 265.6,
+   "ring_clear": 0.974,
+   "angle": 46.5,
+   "scan_lines": 7,
+   "scene_clear": 0.977,
+   "number": 13,
+   "look": "thin streak, the western end of a line that leads to a large cloud band"
+  },
+  {
+   "orbit": 10102,
+   "site": "S02",
+   "time": "1980-10-24 05:36:32",
+   "counted_in_main": true,
+   "lat": 39.25,
+   "lon": 82.5,
+   "area_km2": 2500,
+   "depth_K": 42.9,
+   "below_usual_K": 44.0,
+   "coldest_K": 259.7,
+   "ring_clear": 0.99,
+   "angle": 19.9,
+   "scan_lines": 7,
+   "scene_clear": 0.973,
+   "number": 14,
+   "look": "one piece of a broken line of clouds"
+  },
+  {
+   "orbit": 14953,
+   "site": "S03",
+   "time": "1981-10-10 05:39:12",
+   "counted_in_main": true,
+   "lat": 39.33,
+   "lon": 87.14,
+   "area_km2": 1600,
+   "depth_K": 44.0,
+   "below_usual_K": 45.6,
+   "coldest_K": 259.7,
+   "ring_clear": 0.954,
+   "angle": 10.7,
+   "scan_lines": 7,
+   "scene_clear": 0.955,
+   "number": 15,
+   "look": "narrow streak just beyond the tip of a large cloud band"
+  }
+ ],
+ "other_choices": {
+  "usual clear: 75th percentile": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 75.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1598,
+    "hits": 13,
+    "rate": 0.008135169,
+    "upper95": 0.01558325,
+    "upper_days": 0.01176471,
+    "upper_binomial_half": 0.01558325,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "loose": {
+    "trials": 1598,
+    "hits": 44,
+    "rate": 0.02753442,
+    "upper95": 0.03908543,
+    "upper_days": 0.03448276,
+    "upper_binomial_half": 0.03908543,
+    "deepest": 69.38437,
+    "hits60": 7,
+    "days": 89,
+    "hit_days": 36
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 15,
+    "rate": 0.006666667,
+    "upper95": 0.01222666,
+    "upper_days": 0.009846091,
+    "upper_binomial_half": 0.01222666,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "patches": {
+    "strict": 112,
+    "loose": 961
+   }
+  },
+  "usual clear: 95th percentile": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 95.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1367,
+    "hits": 12,
+    "rate": 0.008778347,
+    "upper95": 0.01725213,
+    "upper_days": 0.01283988,
+    "upper_binomial_half": 0.01725213,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 12
+   },
+   "loose": {
+    "trials": 1367,
+    "hits": 38,
+    "rate": 0.0277981,
+    "upper95": 0.04052343,
+    "upper_days": 0.03502769,
+    "upper_binomial_half": 0.04052343,
+    "deepest": 69.38437,
+    "hits60": 7,
+    "days": 89,
+    "hit_days": 30
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 15,
+    "rate": 0.006666667,
+    "upper95": 0.01222666,
+    "upper_days": 0.009846091,
+    "upper_binomial_half": 0.01222666,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "patches": {
+    "strict": 128,
+    "loose": 1113
+   }
+  },
+  "4 neighbours": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 4,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1552,
+    "hits": 9,
+    "rate": 0.005798969,
+    "upper95": 0.01263372,
+    "upper_days": 0.009003505,
+    "upper_binomial_half": 0.01263372,
+    "deepest": 49.55646,
+    "hits60": 0,
+    "days": 89,
+    "hit_days": 9
+   },
+   "loose": {
+    "trials": 1552,
+    "hits": 45,
+    "rate": 0.02899485,
+    "upper95": 0.04098471,
+    "upper_days": 0.03593237,
+    "upper_binomial_half": 0.04098471,
+    "deepest": 69.38437,
+    "hits60": 6,
+    "days": 89,
+    "hit_days": 36
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 11,
+    "rate": 0.004888889,
+    "upper95": 0.009913602,
+    "upper_days": 0.007324429,
+    "upper_binomial_half": 0.009913602,
+    "deepest": 53.90828,
+    "hits60": 0,
+    "days": 89,
+    "hit_days": 11
+   },
+   "patches": {
+    "strict": 101,
+    "loose": 992
+   }
+  },
+  "centre = coldest cell": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "cold",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1549,
+    "hits": 16,
+    "rate": 0.01032924,
+    "upper95": 0.01855999,
+    "upper_days": 0.01432319,
+    "upper_binomial_half": 0.01855999,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 16
+   },
+   "loose": {
+    "trials": 1549,
+    "hits": 45,
+    "rate": 0.029051,
+    "upper95": 0.04106359,
+    "upper_days": 0.03617049,
+    "upper_binomial_half": 0.04106359,
+    "deepest": 82.15366,
+    "hits60": 6,
+    "days": 89,
+    "hit_days": 34
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 18,
+    "rate": 0.008,
+    "upper95": 0.0139186,
+    "upper_days": 0.01127658,
+    "upper_binomial_half": 0.0139186,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 16
+   },
+   "patches": {
+    "strict": 118,
+    "loose": 1053
+   }
+  },
+  "ring: unobserved cells left out": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "ignore",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1549,
+    "hits": 13,
+    "rate": 0.008392511,
+    "upper95": 0.01607429,
+    "upper_days": 0.01211773,
+    "upper_binomial_half": 0.01607429,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "loose": {
+    "trials": 1549,
+    "hits": 43,
+    "rate": 0.02775985,
+    "upper95": 0.0395636,
+    "upper_days": 0.03479411,
+    "upper_binomial_half": 0.0395636,
+    "deepest": 69.38437,
+    "hits60": 7,
+    "days": 89,
+    "hit_days": 34
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 15,
+    "rate": 0.006666667,
+    "upper95": 0.01222666,
+    "upper_days": 0.009846091,
+    "upper_binomial_half": 0.01222666,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "patches": {
+    "strict": 125,
+    "loose": 1098
+   }
+  },
+  "height shift h x tan without ground height": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area_plain",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1546,
+    "hits": 14,
+    "rate": 0.009055627,
+    "upper95": 0.0169416,
+    "upper_days": 0.01283789,
+    "upper_binomial_half": 0.0169416,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 14
+   },
+   "loose": {
+    "trials": 1546,
+    "hits": 44,
+    "rate": 0.02846054,
+    "upper95": 0.04039198,
+    "upper_days": 0.03549937,
+    "upper_binomial_half": 0.04039198,
+    "deepest": 69.38437,
+    "hits60": 7,
+    "days": 89,
+    "hit_days": 35
+   },
+   "anysky": {
+    "trials": 2249,
+    "hits": 16,
+    "rate": 0.007114273,
+    "upper95": 0.01279979,
+    "upper_days": 0.01033243,
+    "upper_binomial_half": 0.01279979,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 14
+   },
+   "patches": {
+    "strict": 119,
+    "loose": 1045
+   }
+  },
+  "only trials with all wind files": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "ok",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1119,
+    "hits": 9,
+    "rate": 0.008042895,
+    "upper95": 0.01749904,
+    "upper_days": 0.01233397,
+    "upper_binomial_half": 0.01749904,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 74,
+    "hit_days": 9
+   },
+   "loose": {
+    "trials": 1119,
+    "hits": 27,
+    "rate": 0.02412869,
+    "upper95": 0.03776664,
+    "upper_days": 0.03168686,
+    "upper_binomial_half": 0.03776664,
+    "deepest": 69.38437,
+    "hits60": 6,
+    "days": 74,
+    "hit_days": 23
+   },
+   "anysky": {
+    "trials": 1584,
+    "hits": 10,
+    "rate": 0.006313131,
+    "upper95": 0.01322788,
+    "upper_days": 0.009858591,
+    "upper_binomial_half": 0.01322788,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 74,
+    "hit_days": 9
+   },
+   "patches": {
+    "strict": 119,
+    "loose": 1045
+   }
+  },
+  "only strict patches set aside": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "strict",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1517,
+    "hits": 12,
+    "rate": 0.007910349,
+    "upper95": 0.01555283,
+    "upper_days": 0.01165049,
+    "upper_binomial_half": 0.01555283,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 12
+   },
+   "loose": {
+    "trials": 1517,
+    "hits": 27,
+    "rate": 0.01779829,
+    "upper95": 0.02790943,
+    "upper_days": 0.02373366,
+    "upper_binomial_half": 0.02790943,
+    "deepest": 69.38437,
+    "hits60": 5,
+    "days": 89,
+    "hit_days": 24
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 15,
+    "rate": 0.006666667,
+    "upper95": 0.01222666,
+    "upper_days": 0.009846091,
+    "upper_binomial_half": 0.01222666,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "patches": {
+    "strict": 119,
+    "loose": 1045
+   }
+  },
+  "damaged orbit 9923 included": {
+   "config": {
+    "tag": "terrain",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": true
+   },
+   "main": {
+    "trials": 1548,
+    "hits": 13,
+    "rate": 0.008397933,
+    "upper95": 0.01608463,
+    "upper_days": 0.0121251,
+    "upper_binomial_half": 0.01608463,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "loose": {
+    "trials": 1548,
+    "hits": 43,
+    "rate": 0.02777778,
+    "upper95": 0.039589,
+    "upper_days": 0.03481023,
+    "upper_binomial_half": 0.039589,
+    "deepest": 69.38437,
+    "hits60": 7,
+    "days": 89,
+    "hit_days": 34
+   },
+   "anysky": {
+    "trials": 2256,
+    "hits": 15,
+    "rate": 0.006648936,
+    "upper95": 0.01219423,
+    "upper_days": 0.009808292,
+    "upper_binomial_half": 0.01219423,
+    "deepest": 69.38437,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 13
+   },
+   "patches": {
+    "strict": 120,
+    "loose": 1050
+   }
+  },
+  "average of samples in a cell": {
+   "config": {
+    "tag": "terrain",
+    "field": "mean",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1548,
+    "hits": 14,
+    "rate": 0.009043928,
+    "upper95": 0.0169198,
+    "upper_days": 0.01289887,
+    "upper_binomial_half": 0.0169198,
+    "deepest": 56.63429,
+    "hits60": 0,
+    "days": 89,
+    "hit_days": 14
+   },
+   "loose": {
+    "trials": 1548,
+    "hits": 45,
+    "rate": 0.02906977,
+    "upper95": 0.04108995,
+    "upper_days": 0.03678725,
+    "upper_binomial_half": 0.04108995,
+    "deepest": 66.87579,
+    "hits60": 5,
+    "days": 89,
+    "hit_days": 35
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 16,
+    "rate": 0.007111111,
+    "upper95": 0.01279412,
+    "upper_days": 0.01009215,
+    "upper_binomial_half": 0.01279412,
+    "deepest": 56.63429,
+    "hits60": 0,
+    "days": 89,
+    "hit_days": 15
+   },
+   "patches": {
+    "strict": 121,
+    "loose": 996
+   }
+  },
+  "no terrain fit of the single pass (limb roll, mean offsets)": {
+   "config": {
+    "tag": "limb",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1543,
+    "hits": 14,
+    "rate": 0.009073234,
+    "upper95": 0.01697441,
+    "upper_days": 0.01291656,
+    "upper_binomial_half": 0.01697441,
+    "deepest": 69.39066,
+    "hits60": 2,
+    "days": 89,
+    "hit_days": 14
+   },
+   "loose": {
+    "trials": 1543,
+    "hits": 45,
+    "rate": 0.02916397,
+    "upper95": 0.04122227,
+    "upper_days": 0.03564508,
+    "upper_binomial_half": 0.04122227,
+    "deepest": 69.39066,
+    "hits60": 5,
+    "days": 89,
+    "hit_days": 39
+   },
+   "anysky": {
+    "trials": 2249,
+    "hits": 16,
+    "rate": 0.007114273,
+    "upper95": 0.01279979,
+    "upper_days": 0.0100833,
+    "upper_binomial_half": 0.01279979,
+    "deepest": 69.39066,
+    "hits60": 2,
+    "days": 89,
+    "hit_days": 15
+   },
+   "patches": {
+    "strict": 119,
+    "loose": 1054
+   }
+  },
+  "grid shifted by half a cell": {
+   "config": {
+    "tag": "half",
+    "field": "near",
+    "upct": 85.0,
+    "conn": 8,
+    "centre": "mean",
+    "nodata": "notclear",
+    "area": "area",
+    "wind": "any",
+    "aside": "loose",
+    "damaged": false
+   },
+   "main": {
+    "trials": 1549,
+    "hits": 16,
+    "rate": 0.01032924,
+    "upper95": 0.01855999,
+    "upper_days": 0.01480051,
+    "upper_binomial_half": 0.01855999,
+    "deepest": 67.91547,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 15
+   },
+   "loose": {
+    "trials": 1549,
+    "hits": 47,
+    "rate": 0.03034216,
+    "upper95": 0.04255863,
+    "upper_days": 0.03758911,
+    "upper_binomial_half": 0.04255863,
+    "deepest": 67.91547,
+    "hits60": 7,
+    "days": 89,
+    "hit_days": 37
+   },
+   "anysky": {
+    "trials": 2250,
+    "hits": 18,
+    "rate": 0.008,
+    "upper95": 0.0139186,
+    "upper_days": 0.01129688,
+    "upper_binomial_half": 0.0139186,
+    "deepest": 67.91547,
+    "hits60": 3,
+    "days": 89,
+    "hit_days": 16
+   },
+   "patches": {
+    "strict": 118,
+    "loose": 1042
+   }
+  }
+ },
+ "weak": {
+  "clear_but_10K_below_core": 0.04799461,
+  "near_sites": {
+   "S00": 0.022,
+   "S01": 0.025,
+   "S02": 0.011,
+   "S03": 0.011,
+   "S04": 0.023,
+   "S05": 0.027,
+   "S06": 0.03,
+   "S07": 0.02,
+   "S08": 0.026,
+   "S09": 0.015,
+   "S10": 0.017,
+   "S11": 0.033,
+   "S12": 0.011,
+   "S13": 0.013,
+   "S14": 0.012,
+   "S15": 0.018,
+   "S16": 0.016,
+   "S17": 0.016,
+   "S18": 0.011,
+   "S19": 0.034,
+   "S20": 0.016
+  },
+  "by_site": {
+   "S00": [
+    98,
+    0,
+    2
+   ],
+   "S01": [
+    80,
+    2,
+    5
+   ],
+   "S02": [
+    87,
+    2,
+    2
+   ],
+   "S03": [
+    106,
+    1,
+    3
+   ],
+   "S04": [
+    99,
+    0,
+    1
+   ],
+   "S05": [
+    100,
+    1,
+    2
+   ],
+   "S06": [
+    86,
+    0,
+    3
+   ],
+   "S07": [
+    89,
+    0,
+    3
+   ],
+   "S08": [
+    75,
+    0,
+    1
+   ],
+   "S09": [
+    80,
+    1,
+    2
+   ],
+   "S10": [
+    85,
+    0,
+    1
+   ],
+   "S11": [
+    74,
+    1,
+    3
+   ],
+   "S12": [
+    69,
+    1,
+    1
+   ],
+   "S13": [
+    68,
+    0,
+    3
+   ],
+   "S14": [
+    58,
+    0,
+    2
+   ],
+   "S15": [
+    46,
+    0,
+    3
+   ],
+   "S16": [
+    54,
+    1,
+    2
+   ],
+   "S17": [
+    47,
+    1,
+    1
+   ],
+   "S18": [
+    45,
+    1,
+    2
+   ],
+   "S19": [
+    52,
+    1,
+    1
+   ],
+   "S20": [
+    51,
+    0,
+    0
+   ]
+  }
+ },
+ "stability_of_hits": {
+  "runs": 11,
+  "main_hits_kept_in_all": [
+   [
+    4906,
+    "S09"
+   ],
+   [
+    9936,
+    "S16"
+   ],
+   [
+    10102,
+    "S02"
+   ],
+   [
+    4878,
+    "S11"
+   ],
+   [
+    10074,
+    "S05"
+   ],
+   [
+    14953,
+    "S03"
+   ]
+  ],
+  "main_hits_runs": {
+   "4726 S12": 9,
+   "4781 S19": 8,
+   "4947 S18": 10,
+   "4906 S09": 11,
+   "5100 S01": 9,
+   "9936 S16": 11,
+   "10102 S02": 11,
+   "4754 S02": 10,
+   "4878 S11": 11,
+   "5003 S01": 10,
+   "9784 S17": 10,
+   "10074 S05": 11,
+   "14953 S03": 11
+  },
+  "other_hits_runs": {
+   "9894 S10": {
+    "runs": 2,
+    "choices": [
+     "cold",
+     "half"
+    ],
+    "depth": 35.41812
+   },
+   "5113 S18": {
+    "runs": 1,
+    "choices": [
+     "cold"
+    ],
+    "depth": 35.0144
+   },
+   "9867 S09": {
+    "runs": 1,
+    "choices": [
+     "cold"
+    ],
+    "depth": 56.33829
+   },
+   "14980 S08": {
+    "runs": 1,
+    "choices": [
+     "half"
+    ],
+    "depth": 44.12204
+   },
+   "9812 S10": {
+    "runs": 3,
+    "choices": [
+     "half",
+     "limb",
+     "plain"
+    ],
+    "depth": 43.99429
+   },
+   "9936 S11": {
+    "runs": 1,
+    "choices": [
+     "half"
+    ],
+    "depth": 49.07874
+   },
+   "9867 S08": {
+    "runs": 2,
+    "choices": [
+     "half",
+     "limb"
+    ],
+    "depth": 56.5506
+   },
+   "4809 S10": {
+    "runs": 1,
+    "choices": [
+     "half"
+    ],
+    "depth": 67.59317
+   },
+   "9977 S20": {
+    "runs": 1,
+    "choices": [
+     "mean"
+    ],
+    "depth": 31.65408
+   },
+   "14994 S06": {
+    "runs": 1,
+    "choices": [
+     "mean"
+    ],
+    "depth": 33.91174
+   }
+  }
+ },
+ "behind_single_sentences": {
+  "hits": {
+   "1": {
+    "own_median_below_usual_K": 26.8,
+    "same_ground_normal": {
+     "hours_away": 48.6,
+     "orbit": 4754,
+     "median_minus_usual_K": -5.9
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      95,
+      2000
+     ],
+     [
+      155,
+      1700
+     ],
+     [
+      168,
+      900
+     ]
+    ]
+   },
+   "2": {
+    "own_median_below_usual_K": 28.8,
+    "same_ground_normal": {
+     "hours_away": -22.6,
+     "orbit": 4741,
+     "median_minus_usual_K": -3.9
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      100,
+      13600
+     ],
+     [
+      127,
+      4900
+     ],
+     [
+      142,
+      700
+     ]
+    ]
+   },
+   "3": {
+    "own_median_below_usual_K": 29.6,
+    "same_ground_normal": {
+     "hours_away": 24.3,
+     "orbit": 4795,
+     "median_minus_usual_K": -4.5
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      89,
+      60000
+     ],
+     [
+      189,
+      500
+     ]
+    ]
+   },
+   "4": {
+    "own_median_below_usual_K": 24.5,
+    "same_ground_normal": {
+     "hours_away": 24.3,
+     "orbit": 4795,
+     "median_minus_usual_K": -0.6
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      32,
+      1500
+     ],
+     [
+      60,
+      3400
+     ],
+     [
+      85,
+      500
+     ]
+    ]
+   },
+   "5": {
+    "own_median_below_usual_K": 16.0,
+    "same_ground_normal": {
+     "hours_away": -22.6,
+     "orbit": 4865,
+     "median_minus_usual_K": -1.9
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      30,
+      600
+     ],
+     [
+      61,
+      21800
+     ],
+     [
+      108,
+      28700
+     ]
+    ]
+   },
+   "6": {
+    "own_median_below_usual_K": 19.4,
+    "same_ground_normal": {
+     "hours_away": -24.3,
+     "orbit": 4892,
+     "median_minus_usual_K": 4.0
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      67,
+      301600
+     ],
+     [
+      92,
+      2000
+     ]
+    ]
+   },
+   "7": {
+    "own_median_below_usual_K": 28.0,
+    "same_ground_normal": {
+     "hours_away": -24.3,
+     "orbit": 4933,
+     "median_minus_usual_K": -0.9
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      73,
+      26000
+     ],
+     [
+      134,
+      900
+     ]
+    ]
+   },
+   "8": {
+    "own_median_below_usual_K": 25.5,
+    "same_ground_normal": {
+     "hours_away": -24.3,
+     "orbit": 4989,
+     "median_minus_usual_K": -2.1
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      73,
+      19800
+     ],
+     [
+      108,
+      25100
+     ],
+     [
+      120,
+      3200
+     ]
+    ]
+   },
+   "9": {
+    "own_median_below_usual_K": 40.8,
+    "same_ground_normal": {
+     "hours_away": 1.7,
+     "orbit": 5100,
+     "median_minus_usual_K": -0.6
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      54,
+      3000
+     ],
+     [
+      137,
+      500
+     ],
+     [
+      149,
+      600
+     ]
+    ]
+   },
+   "10": {
+    "own_median_below_usual_K": 27.7,
+    "same_ground_normal": {
+     "hours_away": 24.3,
+     "orbit": 5114,
+     "median_minus_usual_K": -1.7
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      61,
+      1300
+     ],
+     [
+      99,
+      1000
+     ],
+     [
+      103,
+      500
+     ]
+    ]
+   },
+   "11": {
+    "own_median_below_usual_K": 21.1,
+    "same_ground_normal": {
+     "hours_away": 46.9,
+     "orbit": 9811,
+     "median_minus_usual_K": -8.7
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      104,
+      37800
+     ],
+     [
+      111,
+      70000
+     ],
+     [
+      112,
+      13300
+     ]
+    ]
+   },
+   "12": {
+    "own_median_below_usual_K": 26.2,
+    "same_ground_normal": {
+     "hours_away": -48.6,
+     "orbit": 9908,
+     "median_minus_usual_K": -0.3
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      194,
+      2000
+     ]
+    ]
+   },
+   "13": {
+    "own_median_below_usual_K": 22.4,
+    "same_ground_normal": {
+     "hours_away": 1.7,
+     "orbit": 10075,
+     "median_minus_usual_K": -4.2
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      78,
+      318700
+     ],
+     [
+      131,
+      800
+     ]
+    ]
+   },
+   "14": {
+    "own_median_below_usual_K": 24.1,
+    "same_ground_normal": {
+     "hours_away": -22.6,
+     "orbit": 10089,
+     "median_minus_usual_K": -5.5
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      78,
+      8700
+     ],
+     [
+      106,
+      1200
+     ],
+     [
+      166,
+      2000
+     ]
+    ]
+   },
+   "15": {
+    "own_median_below_usual_K": 29.9,
+    "same_ground_normal": {
+     "hours_away": -24.3,
+     "orbit": 14939,
+     "median_minus_usual_K": -2.4
+    },
+    "nearest_cold_groups_km_and_km2": [
+     [
+      64,
+      524200
+     ],
+     [
+      143,
+      30100
+     ]
+    ]
+   }
+  },
+  "sample_spacing_km": {
+   "at_70_deg": 35.3,
+   "below": 5.6
+  },
+  "clouds_9_and_10": [
+   {
+    "height_km": 5,
+    "cloud_moved_ms": [
+     11.5,
+     -3.2
+    ],
+    "wind_ms": [
+     -0.0,
+     0.6
+    ]
+   },
+   {
+    "height_km": 6,
+    "cloud_moved_ms": [
+     10.9,
+     -3.4
+    ],
+    "wind_ms": [
+     1.7,
+     -1.4
+    ]
+   },
+   {
+    "height_km": 7,
+    "cloud_moved_ms": [
+     10.4,
+     -3.5
+    ],
+    "wind_ms": [
+     4.8,
+     -0.4
+    ]
+   },
+   {
+    "height_km": 8,
+    "cloud_moved_ms": [
+     9.8,
+     -3.6
+    ],
+    "wind_ms": [
+     7.6,
+     1.4
+    ]
+   },
+   {
+    "height_km": 9,
+    "cloud_moved_ms": [
+     9.3,
+     -3.8
+    ],
+    "wind_ms": [
+     10.2,
+     0.8
+    ]
+   },
+   {
+    "height_km": 10,
+    "cloud_moved_ms": [
+     8.7,
+     -3.9
+    ],
+    "wind_ms": [
+     11.5,
+     0.2
+    ]
+   },
+   {
+    "height_km": 11,
+    "cloud_moved_ms": [
+     8.2,
+     -4.0
+    ],
+    "wind_ms": [
+     11.2,
+     0.5
+    ]
+   },
+   {
+    "height_km": 12,
+    "cloud_moved_ms": [
+     7.6,
+     -4.2
+    ],
+    "wind_ms": [
+     12.3,
+     -0.4
+    ]
+   }
+  ],
+  "years_differ_by_chance": 0.078
+ },
+ "calibration": {
+  "note": "counts of a pass divided by the usual clear counts, at count 130 (gain.py)",
+  "orbit_9923": 0.63,
+  "all_other_passes": [
+   0.85,
+   1.15
+  ]
+ },
+ "position_against_monthly_map_km": {
+  "note": "16-84 % range of the single passes (regcheck.py)",
+  "terrain_fit": {
+   "east_west": [
+    -1.3,
+    1.0
+   ],
+   "north_south": [
+    -0.7,
+    0.6
+   ],
+   "largest": 2.9
+  },
+  "without_terrain_fit": {
+   "east_west": [
+    -2.2,
+    1.8
+   ],
+   "north_south": [
+    -1.6,
+    1.0
+   ],
+   "largest": 4.9
+  }
+ },
+ "checks": {
+  "surroundings_brute_force_largest_difference_K": 0.1,
+  "random_puffs_inside_area": [
+   0.897,
+   0.909,
+   0.908,
+   0.908,
+   0.903,
+   0.912
+  ],
+  "ring_share_with_true_distances_largest_difference": 0.01,
+  "largest_displacement_of_a_pass_against_monthly_map_km": 2.9
+ },
+ "strict_patches_by_year": {
+  "1979": 46,
+  "1980": 44,
+  "1981": 29
+ },
+ "strict_patches_in_9992": 1,
+ "rate_by_angle": {
+  "note": "trials, strict hits",
+  "a0_30": [
+   561,
+   7
+  ],
+  "a30_50": [
+   422,
+   3
+  ],
+  "a50_72": [
+   566,
+   3
+  ]
+ },
+ "files": {
+  "total": 155,
+  "with_daylight_pass_over_region": 149,
+  "no_daylight_scans_over_region": [
+   4740,
+   4961,
+   5031,
+   5086,
+   9991,
+   15050
+  ],
+  "left_out_by_rule": [
+   9991,
+   9992
+  ],
+  "damaged_calibration": [
+   9923
+  ],
+  "passes_in_count": 147,
+  "passes_with_counted_trials": 145,
+  "days_with_counted_trials": 89
+ },
+ "trials": {
+  "rows": 2332,
+  "reasons": {
+   "clear below 80 %": 701,
+   "counted": 1549,
+   "observed below 90 %": 65,
+   "damaged file (calibration)": 7,
+   "left out by rule": 10
+  },
+  "wind": {
+   "filled": 430,
+   "ok": 1119
+  },
+  "median_area_km2": 17100.0
+ },
+ "registration": {
+  "median_roll_pitch_yaw_deg": [
+   0.051,
+   -0.07,
+   -0.035
+  ],
+  "scatter_deg": [
+   0.06,
+   0.056,
+   0.093
+  ],
+  "typical_error_deg": [
+   0.013,
+   0.013,
+   0.026
+  ],
+  "angle_step_correction": -0.0017,
+  "pass_to_pass_scatter_km": {
+   "terrain": [
+    1.1,
+    0.7
+   ],
+   "without_terrain_fit": [
+    2.0,
+    1.3
+   ]
+  }
+ },
+ "pass_shift_K": {
+  "4726": 5.7,
+  "4727": 10.2,
+  "4741": 9.5,
+  "4754": 6.9,
+  "4768": 8.0,
+  "4781": 7.1,
+  "4782": 8.8,
+  "4795": 6.6,
+  "4796": 7.2,
+  "4809": 3.8,
+  "4810": 5.4,
+  "4823": 3.5,
+  "4824": 5.8,
+  "4837": 3.8,
+  "4850": 3.8,
+  "4851": 1.1,
+  "4864": 1.4,
+  "4865": -2.1,
+  "4878": -2.1,
+  "4879": -3.9,
+  "4892": -1.5,
+  "4893": -4.4,
+  "4906": -3.4,
+  "4920": -4.1,
+  "4933": -6.0,
+  "4934": -1.1,
+  "4947": -3.1,
+  "4948": 0.7,
+  "4962": 2.0,
+  "4975": -2.4,
+  "4976": 3.0,
+  "4989": 0.0,
+  "5002": -1.4,
+  "5003": 0.3,
+  "5016": -2.5,
+  "5017": -3.5,
+  "5030": -2.5,
+  "5044": -2.4,
+  "5045": 0.6,
+  "5058": 1.1,
+  "5085": -0.4,
+  "5099": -0.2,
+  "5100": -0.5,
+  "5113": -0.6,
+  "5114": -0.0,
+  "5127": -0.5,
+  "5128": -3.3,
+  "5141": -1.6,
+  "9784": 3.3,
+  "9798": 2.6,
+  "9811": -2.6,
+  "9812": 5.7,
+  "9825": 1.1,
+  "9826": 7.5,
+  "9839": 3.6,
+  "9840": 6.8,
+  "9853": 3.5,
+  "9854": 5.1,
+  "9867": 1.3,
+  "9880": -0.6,
+  "9881": -1.0,
+  "9894": -4.5,
+  "9895": -1.5,
+  "9908": -2.6,
+  "9909": -1.6,
+  "9922": -1.7,
+  "9936": 0.5,
+  "9937": 1.9,
+  "9950": 2.5,
+  "9963": -2.2,
+  "9964": 2.3,
+  "9977": -0.3,
+  "9978": 4.4,
+  "9992": 5.1,
+  "10005": 1.5,
+  "10006": 3.8,
+  "10019": 3.2,
+  "10033": 1.0,
+  "10046": -2.7,
+  "10047": 0.8,
+  "10060": -3.2,
+  "10061": 1.5,
+  "10074": -1.7,
+  "10075": 3.4,
+  "10088": -3.4,
+  "10089": 0.0,
+  "10102": -2.1,
+  "10115": -4.6,
+  "10116": -0.2,
+  "10129": -3.9,
+  "10130": -0.6,
+  "10143": -2.9,
+  "10144": 0.2,
+  "10157": -1.4,
+  "10158": 1.3,
+  "10171": -2.9,
+  "10185": -2.2,
+  "10198": -4.2,
+  "10199": -1.6,
+  "14828": 2.5,
+  "14829": -2.5,
+  "14842": -3.3,
+  "14843": 0.7,
+  "14856": -0.4,
+  "14857": 3.0,
+  "14870": 2.5,
+  "14883": -1.3,
+  "14884": 2.0,
+  "14897": 0.0,
+  "14898": 4.7,
+  "14925": 1.5,
+  "14926": 6.5,
+  "14939": 3.9,
+  "14953": 4.3,
+  "14980": 3.0,
+  "14981": 4.9,
+  "14994": 2.0,
+  "14995": 4.1,
+  "15008": 1.9,
+  "15009": 2.1,
+  "15022": 1.7,
+  "15036": 1.5,
+  "15049": 0.3,
+  "15063": -1.7,
+  "15064": 3.4,
+  "15077": -2.6,
+  "15078": 0.9,
+  "15091": -4.0,
+  "15092": 1.0,
+  "15105": -2.2,
+  "15118": -6.1,
+  "15119": 0.3,
+  "15132": -2.5,
+  "15133": 0.7,
+  "15146": -1.1,
+  "15147": -1.1,
+  "15160": -2.5,
+  "15161": -1.4,
+  "15174": -5.4,
+  "15188": -4.1,
+  "15201": -4.8,
+  "15202": -0.4,
+  "15215": -3.8,
+  "15216": -1.1,
+  "15229": -8.1,
+  "15230": -7.1,
+  "15243": -8.0,
+  "15244": -1.3
+ }
+}

@@ -198,7 +198,7 @@ def two_choices_at_once(p):
     def odds(x):
         return x / (1 - x)
     views = {f"air {r['air']}": ("air", r) for r in p["rows"] if r["air"] != "not counted"}
-    views.update({k: ("rate" if "rate" in k or "isolation" in k else k, q) for k, q in p["reported_only"].items()})
+    views.update({k: ("rate" if "rate" in k or "isolation" in k else "air" if "moist" in k else k, q) for k, q in p["reported_only"].items()})
     views["chance to be seen 0.1"] = ("seen", dict(central=p["one_at_a_time"]["chance that such a cloud still shows after two hours"]["probability"]))   # the other column has it anyway
     out = {}
     for k in ("central", "least"):
@@ -270,9 +270,19 @@ def main():
             v2 = verdict.scale(c2, w2, {k: x["result"] for k, x in alt.items()})
             out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, verdict=v2)
             out["verdict_with_the_corrected_rule_alone"], out["verdict"] = v, verdict.under_both(v, v2)
+        if not d["orbit"]:                          # what the original NOAA-6 file can still do. If it shows enough, HIRS has no say any more
+            out["if_the_noaa6_file_shows"] = {}
+            for name, r2 in (("no_cold_cloud", "PASS"), ("a_cold_cloud", "FAIL")):
+                alt = {**res, 2: {**res[2], "result": r2}}
+                (c3, _), (w3, _) = both(ratios(alt, d), hit["central"], hit["least"])
+                out["if_the_noaa6_file_shows"][name] = dict(test_2=r2, central=c3, least=w3, verdict=verdict.scale(c3, w3, {k: x["result"] for k, x in alt.items()}))
         out.update(one_at_a_time(f, hit))
         depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
         out["reported_only"] = side_views(f, hit, d["placebo"]["loose"], depths, d["wind"])
+        air, rule = "moisture of the air (Test 1)", load("test1_moisture_rule.json")          # for readers who do not trust ERA5's humidity
+        for name, g in (("moisture_left_out", {k: r for k, r in f.items() if k != air}), ("air_moist_after_all", {**f, air: rule["moist"]["ratio"]})):
+            (c4, _), (w4, _) = both(g, hit["central"], hit["least"])
+            out["reported_only"][name] = dict(central=c4, least=w4)
         out["range"], out["two_at_once"] = (g({**out, "rows": []}) for g in (range_of, two_choices_at_once))      # reported wherever the central value is given (Addendum 7)
     json.dump(out, open(RES / "verdict.json", "w"), indent=1)
     names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}

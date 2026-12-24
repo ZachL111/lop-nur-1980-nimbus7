@@ -1,10 +1,9 @@
 {
  "tests": {
   "1": {
-   "result": "UNCLEAR",
-   "key": "of the heights from 8 to 11 km, 11 km fits best: its air ends 34 km (1.5 sigma) from the cloud; no data yet on the moisture",
-   "file": "results/test1_wind.json",
-   "waiting": true
+   "result": "PASS",
+   "key": "of the heights from 8 to 11 km, 11 km fits best: its air ends 34 km (1.5 sigma) from the cloud; at most 68 % humidity over ice, limit 74 %",
+   "file": "results/test1_wind.json, results/test1_moisture.json"
   },
   "2": {
    "result": "UNCLEAR",
@@ -13,10 +12,9 @@
    "as_first_written": "FAIL"
   },
   "3": {
-   "result": "NO DATA",
-   "key": "needs 155 image files that NASA gives out after a free login; 147 of them have never been opened",
-   "file": "data/manifest/thir_files.tsv",
-   "waiting": true
+   "result": "UNCLEAR",
+   "key": "16 hits in 1604 trials, 1.0 % (95 % limit 1.8 %)",
+   "file": "results/test3_placebo.json"
   },
   "4": {
    "result": "NEUTRAL",
@@ -34,182 +32,131 @@
   "least": 0.1
  },
  "inside": 0.9,
+ "hit_rate": {
+  "central": 0.00997506234413965,
+  "least": 0.017926145138822815
+ },
+ "factors": {
+  "moisture of the air (Test 1)": 2.499877276520544,
+  "strip upwind of ground zero (Test 1)": 0.6,
+  "image before the test (Test 2)": 1.0
+ },
+ "factors_least": {
+  "moisture of the air (Test 1)": 1.5811000210361594,
+  "strip upwind of ground zero (Test 1)": 0.6,
+  "image before the test (Test 2)": 1.0
+ },
+ "central": 0.9830505424943413,
+ "central_odds": 57.998938441902716,
+ "least": 0.8410692081779101,
+ "least_odds": 5.292046925176201,
  "verdict": "UNDETERMINED",
- "waiting_for_tests": [
-  1,
-  3
- ],
- "what_if": [
-  {
-   "air": "dry",
-   "image_before": "PASS",
-   "hit_rate_0.001": 0.9995129079396006,
-   "hit_rate_0.003": 0.9985401459854014,
-   "hit_rate_0.01": 0.9951503394762367,
-   "hit_rate_0.03": 0.9855907780979827,
-   "hit_rate_0.1": 0.9535315985130112,
-   "hit_rate_for_90": 0.22800000000000006,
-   "hit_rate_for_99": 0.020727272727272733
+ "hirs_rule_as_written": {
+  "test_2": "FAIL",
+  "central": 0.3169465559469561,
+  "least": 0.06274134130479878,
+  "verdict": "UNDETERMINED"
+ },
+ "verdict_with_the_corrected_rule_alone": "SUPPORTED",
+ "if_the_noaa6_file_shows": {
+  "no_cold_cloud": {
+   "test_2": "PASS",
+   "central": 0.9910070311289393,
+   "least": 0.8794393924248566,
+   "verdict": "SUPPORTED"
   },
-  {
-   "air": "dry",
-   "image_before": "UNCLEAR",
-   "hit_rate_0.001": 0.9990749306197965,
-   "hit_rate_0.003": 0.997229916897507,
-   "hit_rate_0.01": 0.9908256880733946,
-   "hit_rate_0.03": 0.972972972972973,
-   "hit_rate_0.1": 0.9152542372881356,
-   "hit_rate_for_90": 0.12000000000000004,
-   "hit_rate_for_99": 0.010909090909090912
-  },
-  {
-   "air": "moist",
-   "image_before": "PASS",
-   "hit_rate_0.001": 0.9935976757949104,
-   "hit_rate_0.003": 0.9810358565737052,
-   "hit_rate_0.01": 0.9394648489164716,
-   "hit_rate_0.03": 0.8380070786822761,
-   "hit_rate_0.1": 0.6081401475237092,
-   "hit_rate_for_90": 0.017243697478991602,
-   "hit_rate_for_99": 0.0015676088617265092
-  },
-  {
-   "air": "moist",
-   "image_before": "UNCLEAR",
-   "hit_rate_0.001": 0.9879052749263136,
-   "hit_rate_0.003": 0.9645727895206907,
-   "hit_rate_0.01": 0.8909257561869844,
-   "hit_rate_0.03": 0.7313769751693002,
-   "hit_rate_0.1": 0.4495837187789084,
-   "hit_rate_for_90": 0.009075630252100843,
-   "hit_rate_for_99": 0.0008250572956455312
+  "a_cold_cloud": {
+   "test_2": "FAIL",
+   "central": 0.3169465559469561,
+   "least": 0.06274134130479878,
+   "verdict": "UNDETERMINED"
   }
- ],
- "provisional": {
-  "hit_rate": {
-   "central": 0.011799410029498525,
-   "least": 0.026796801580548948
+ },
+ "one_at_a_time": {
+  "chance that such a cloud still shows after two hours": {
+   "probability": 0.9376432716696785,
+   "odds_divided_by": 3.8571428571428577
   },
-  "factors": {
-   "strip upwind of ground zero (Test 1)": 0.6,
-   "image before the test (Test 2)": 1.0
+  "how often nature makes such a patch (Test 3)": {
+   "probability": 0.9699462336351866,
+   "odds_divided_by": 1.797096050166987
   },
-  "central": 0.9514882705568454,
-  "least": 0.6912697116416088,
-  "rows": [
-   {
-    "air": "dry",
-    "central": 0.9891926942613206,
-    "least": 0.8286776753341283,
-    "central_odds": 91.53,
-    "least_odds": 4.836950916643761
-   },
-   {
-    "air": "moist",
-    "central": 0.8737762126499571,
-    "least": 0.44142226766875886,
-    "central_odds": 6.922436974789917,
-    "least_odds": 0.7902611259250697
-   },
-   {
-    "air": "not counted",
-    "central": 0.9514882705568454,
-    "least": 0.6912697116416088,
-    "central_odds": 19.61357142857143,
-    "least_odds": 2.2390731901210303
-   }
-  ],
-  "one_at_a_time": {
-   "chance that such a cloud still shows after two hours": {
-    "probability": 0.8356614626129828,
-    "odds_divided_by": 3.8571428571428568
-   },
-   "how often nature makes such a patch (Test 3)": {
-    "probability": 0.8962270776559107,
-    "odds_divided_by": 2.2710289339515235
-   },
-   "strip upwind of ground zero (Test 1)": {
-    "probability": 0.9514882705568454,
-    "odds_divided_by": 1.0
-   },
-   "image before the test (Test 2)": {
-    "probability": 0.9514882705568454,
-    "odds_divided_by": 1.0
-   }
+  "moisture of the air (Test 1)": {
+   "probability": 0.9734625881112906,
+   "odds_divided_by": 1.5811000210361594
   },
-  "moves_it_most": "chance that such a cloud still shows after two hours",
-  "reported_only": {
-   "loose_isolation": {
-    "central": 0.8234028344587074,
-    "least": 0.44935915102483154
-   },
-   "depth_counted": {
-    "natural_patches": 52,
-    "as_deep_as_60K": 4,
-    "ratio": 4.24,
-    "central": 0.98811808854672
-   },
-   "four_tests_looked_at": {
-    "central": 0.830605886445446,
-    "least": 0.35887913507191843
-   },
-   "place_at_the_height_of_its_temperature": {
-    "ratio": 2.4155213030944727,
-    "central": 0.9793290198245361,
-    "least": 0.776783511223977
-   },
-   "strip_left_out": {
-    "central": 0.9703169723311778
-   },
-   "rate_scaled_to_nimbus_7": {
-    "times": 2.2293605660938165,
-    "rate": 0.026305139422935886,
-    "central": 0.8979367528755618,
-    "least": 0.501086804074661
-   },
-   "rate_scaled_at_equal_sharpness": {
-    "times": 4.637069977475139,
-    "rate": 0.0409755815388083,
-    "upper95": 0.10516414733927806,
-    "central": 0.849577985164877,
-    "least": 0.36327496594493225
-   }
+  "strip upwind of ground zero (Test 1)": {
+   "probability": 0.9830505424943413,
+   "odds_divided_by": 1.0
   },
-  "range": {
-   "central": {
-    "low": 0.8234028344587074,
-    "low_is": "loose_isolation",
-    "high": 0.9891926942613206,
-    "high_is": "air dry",
-    "choices": 14
-   },
-   "least": {
-    "low": 0.35887913507191843,
-    "low_is": "four_tests_looked_at",
-    "high": 0.8286776753341283,
-    "high_is": "air dry",
-    "choices": 8
-   }
+  "image before the test (Test 2)": {
+   "probability": 0.9830505424943413,
+   "odds_divided_by": 1.0
+  }
+ },
+ "moves_it_most": "chance that such a cloud still shows after two hours",
+ "reported_only": {
+  "loose_isolation": {
+   "central": 0.9400426273932287,
+   "least": 0.6561246917387561
   },
-  "two_at_once": {
-   "central": {
-    "low": 0.5382451375078817,
-    "low_is": "loose_isolation and four_tests_looked_at",
-    "high": 0.9974298820418662,
-    "high_is": "air dry and depth_counted",
-    "choices": 41
-   },
-   "least": {
-    "low": 0.12482924676066792,
-    "low_is": "four_tests_looked_at and rate_scaled_at_equal_sharpness",
-    "high": 0.8825955359942967,
-    "high_is": "air dry and place_at_the_height_of_its_temperature",
-    "choices": 17
-   }
+  "depth_counted": {
+   "natural_patches": 109,
+   "as_deep_as_60K": 6,
+   "ratio": 6.2857142857142865,
+   "central": 0.9972645065373387
   },
-  "hirs_rule_as_written": {
-   "central": 0.2817492484018921,
-   "least": 0.042862038956396786
+  "four_tests_looked_at": {
+   "central": 0.9354827663098091,
+   "least": 0.5695243435370242
+  },
+  "place_at_the_height_of_its_temperature": {
+   "ratio": 2.4155213030944727,
+   "central": 0.9929127108169963,
+   "least": 0.8915974061966301
+  },
+  "strip_left_out": {
+   "central": 0.9897609066656581
+  },
+  "moisture_left_out": {
+   "central": 0.9586789055812993,
+   "least": 0.7699598112175574
+  },
+  "air_moist_after_all": {
+   "central": 0.9352542620237863,
+   "least": 0.6757376023243049
+  }
+ },
+ "range": {
+  "central": {
+   "low": 0.9352542620237863,
+   "low_is": "air_moist_after_all",
+   "high": 0.9972645065373387,
+   "high_is": "depth_counted",
+   "choices": 13
+  },
+  "least": {
+   "low": 0.5695243435370242,
+   "low_is": "four_tests_looked_at",
+   "high": 0.8915974061966301,
+   "high_is": "place_at_the_height_of_its_temperature",
+   "choices": 6
+  }
+ },
+ "two_at_once": {
+  "central": {
+   "low": 0.7831394392300948,
+   "low_is": "four_tests_looked_at and air_moist_after_all",
+   "high": 0.998865716657697,
+   "high_is": "depth_counted and place_at_the_height_of_its_temperature",
+   "choices": 27
+  },
+  "least": {
+   "low": 0.32295546327437263,
+   "low_is": "loose_isolation and four_tests_looked_at",
+   "high": 0.8387615123272187,
+   "high_is": "place_at_the_height_of_its_temperature and moisture_left_out",
+   "choices": 9
   }
  }
 }

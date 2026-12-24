@@ -157,6 +157,23 @@ def main():
     s = o["two_channel"]
     out["spot_of_the_guide_reads_warmer_by_k"] = s["reading_with_the_spot_of_the_guide"] - s["reading"]
     out["real_area_km2"] = next(a["area_km2"] for a in load("real_case")["areas"] if a["share"] == 0.9)
+    rows = list(csv.DictReader(open(ROOT / "data" / "derived" / "moisture_samples.csv")))
+    here = json.load(open(ROOT / "data" / "derived" / "moisture_cloud.json"))
+    share = lambda kind: float(np.mean([float(r["cloud_max"]) <= here["cloud_max"] for r in rows if r["kind"] == kind]))
+    above = sorted((p for p in here["profile"] if p["km"] > 11), key=lambda p: p["km"])[:2]
+    out["moisture"] = dict(highest_of_all=max([here["rh_max"]] + [p["rh_max"] for p in here["path"]]), natural_with_no_more_era5_cloud=share("patch"), clear_with_no_more_era5_cloud=share("clear"),
+                           next_levels_above=[dict(km=p["km"], rh_ice=p["rh_ice"]) for p in above])
+    deep = [float(r["rh_max"]) for r in rows if r["kind"] == "patch" and float(r["depth_k"]) >= 50]     # looked at after the result was known
+    out["moisture"].update(natural_50k_deep=len(deep), natural_50k_deep_and_drier=sum(m < here["rh_max"] for m in deep))
+    # which of our hits of Test 3 does the independent count have too?
+    ours = {(int(r["orbit"]), r["site"]): float(r["strict"]) for r in csv.DictReader(open(RES / "test3_trials.csv"))
+            if r["day"] != placebo.TEST_DAY and float(r["seen"]) >= placebo.SEEN and float(r["clear"]) >= placebo.CLEAR and float(r["strict"]) > 0}
+    theirs = {(h["orbit"], h["site"]): h for h in load("recount")["hits"]}
+    both = [k for k in ours if k in theirs]
+    deepest = max(ours, key=ours.get)
+    out["recount"] = dict(our_hits=len(ours), found_there_too=len(both), found_and_counted_there=sum(theirs[k]["counted"] for k in both), deepest_here_k=ours[deepest],
+                          deepest_there_k=theirs[deepest]["depth_k"] if deepest in theirs else None, ours_from_60k=[[*k, round(v, 1)] for k, v in ours.items() if v >= 60],
+                          theirs_from_60k=[[*k, h["depth_k"]] for k, h in theirs.items() if h["depth_k"] >= 60 and h["counted"]])
     v = load("verdict")
     out["if_the_main_assumption_is_worse"] = (v.get("provisional") or v)["one_at_a_time"]["chance that such a cloud still shows after two hours"]["probability"]
     json.dump(out, open(RES / "summary.json", "w"), indent=1)

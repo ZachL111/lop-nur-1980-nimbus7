@@ -40,7 +40,7 @@ def one(name, *cmd, needs=None):
 STAGES = [
     all_versions("observation", "code/observe.py"),
     all_versions("winds", "code/test1_wind.py", "run") + all_versions("ozone, prediction", "code/test4_ozone.py", "predict") + one("balloon check", "code/check_balloons.py", "run")
-    + one("the other days", "code/other_days.py") + one("numbers of the independent re-analysis", "code/blind.py"),
+    + one("the other days", "code/other_days.py") + one("numbers of the independent sessions", "code/blind.py"),
     all_versions("search areas", "code/test1_wind.py", "areas") + all_versions("Test 2, version 5.3", "code/test2_before.py", "run") + all_versions("Test 2, second instrument", "code/test2_hirs.py", "run")
     + one("Test 2, version 7", "code/test2_version7.py", "run") + all_versions("evening look", "code/extra_evening.py") + all_versions("the real cloud by the rules of Test 3", "code/placebo.py", "real")
     + all_versions("ozone, result", "code/test4_ozone.py", "run")
@@ -48,6 +48,9 @@ STAGES = [
     + one("Test 3, trials", "code/placebo.py", "trials", needs=DER / "patches.csv")
     + one("moisture limit", "code/test1_moisture.py", "threshold", needs=DER / "moisture_samples.csv"),
     one("moisture at the cloud", "code/test1_moisture.py", "run", needs=DER / "moisture_cloud.json")
+    + one("look-alikes in detail", "code/lookalikes.py", needs=DER / "lookalike_registration.json")
+    + one("areas without the smoothing", "code/plain_areas.py", needs=DER / "patches.csv")
+    + one("are the image files sound", "code/file_check.py", needs=DER / "file_check.csv")
     + one("Test 2, original files", "code/test2_orbits.py", "run", needs=next(DER.glob("noaa6_orbit_*.npz"), DER / "noaa6_orbit_0257.npz")),
     one("odds and verdict", "code/scorecard.py"),
     one("numbers for the text", "code/summary.py") + one("order of rules and data", "tools/timeline.py", needs="git"),

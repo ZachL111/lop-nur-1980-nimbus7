@@ -140,5 +140,58 @@
  },
  "spot_of_the_guide_reads_warmer_by_k": 7.645119825682286,
  "real_area_km2": 21600.0,
- "if_the_main_assumption_is_worse": 0.8356614626129828
+ "moisture": {
+  "highest_of_all": 68.21967063552057,
+  "natural_with_no_more_era5_cloud": 0.19008264462809918,
+  "clear_with_no_more_era5_cloud": 0.6194125159642401,
+  "next_levels_above": [
+   {
+    "km": 11.17903995513916,
+    "rh_ice": 33.43340713006753
+   },
+   {
+    "km": 11.93008041381836,
+    "rh_ice": 21.684956635701283
+   }
+  ],
+  "natural_50k_deep": 81,
+  "natural_50k_deep_and_drier": 10
+ },
+ "recount": {
+  "our_hits": 16,
+  "found_there_too": 11,
+  "found_and_counted_there": 9,
+  "deepest_here_k": 69.645,
+  "deepest_there_k": 69.4,
+  "ours_from_60k": [
+   [
+    5100,
+    "S01",
+    69.6
+   ],
+   [
+    14870,
+    "S01",
+    67.0
+   ]
+  ],
+  "theirs_from_60k": [
+   [
+    4754,
+    "S02",
+    60.4
+   ],
+   [
+    4781,
+    "S19",
+    65.7
+   ],
+   [
+    5100,
+    "S01",
+    69.4
+   ]
+  ]
+ },
+ "if_the_main_assumption_is_worse": 0.9376432716696785
 }

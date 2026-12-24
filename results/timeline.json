@@ -16,10 +16,10 @@
    "name": "1. Moisture",
    "rules": "14:25:39",
    "on_github": "14:25:41",
-   "opened": "waiting",
-   "result": "waiting",
+   "opened": "14:26:03",
+   "result": "14:26:36",
    "rule_commit": "1ed30a6",
-   "result_commit": null
+   "result_commit": "9517d86"
   },
   {
    "test": "2a",

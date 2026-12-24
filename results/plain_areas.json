@@ -1,0 +1,43 @@
+{
+ "test3": {
+  "primary": {
+   "trials": 1610,
+   "hits": 15,
+   "rate": 0.009316770186335404,
+   "upper95": 0.0170679058727581,
+   "deepest": 69.645,
+   "hits_60K": 2
+  },
+  "loose": {
+   "trials": 1631,
+   "hits": 56,
+   "rate": 0.034334763948497854,
+   "upper95": 0.04677305995919209,
+   "deepest": 69.645,
+   "hits_60K": 5
+  },
+  "median_area_km2": 17400.0,
+  "smaller_by": 0.1030927835051546,
+  "real_scene": {
+   "area_km2": 19300.0,
+   "clear": 0.852,
+   "holds_our_cloud": true
+  }
+ },
+ "test2": [
+  {
+   "pass_time": "01:17",
+   "area_km2": 101300.0,
+   "visible": 0.24481737413622903,
+   "greatest_contrast": 13.18701171875,
+   "cold_patches": 0
+  },
+  {
+   "pass_time": "02:57",
+   "area_km2": 55000.0,
+   "visible": 0.7436363636363637,
+   "greatest_contrast": 7.94140625,
+   "cold_patches": 0
+  }
+ ]
+}

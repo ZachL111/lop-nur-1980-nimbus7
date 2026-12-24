@@ -177,6 +177,26 @@ def fig_days():
     style.save(fig, OUT / "fig2_days.png")
 
 
+def lookalikes(fig, v, r):
+    """Our cloud and the natural cloud that looks most like it, at the same scale and in the same colours."""
+    axs = fig.subplots(1, 3, sharex=True, sharey=True)
+    day = lambda q: f"{int(q['time'][8:10])} Oct {q['time'][:4]}, {q['clock']}"
+    names = (f"c  Our cloud, {day(r['ours'])}", f"d  Natural, {day(r['twin'][0])}", f"e  The same at {r['twin'][1]['clock']}")
+    ours = dict(r["ours"], view=load("observation.json")["corrected"]["view_zenith"])          # at the middle of the cloud, as in the text
+    for ax, t, name, q in zip(axs, v["t"], names, [ours, *r["twin"]]):
+        im = ax.pcolormesh(v["x"], v["y"], np.ma.masked_equal(t / 10.0, 0), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(name, fontsize=8)
+        ax.text(-285, -182, f"view {q['view']:.0f}° from the vertical, {q['depth_k']:.0f} K", fontsize=6.8, color=INK, path_effects=style.halo(1.8))
+    axs[0].plot([180, 280], [165, 165], color=INK, lw=1.4)
+    axs[0].text(230, 150, "100 km", fontsize=6.8, ha="center", va="top", path_effects=style.halo(1.8))
+    bar = fig.colorbar(im, ax=axs, shrink=0.8, pad=0.012, aspect=16)
+    bar.set_label("11.5 µm (K)")
+    bar.outline.set_visible(False)
+
+
 def fig_placebo():
     """Test 3, or the second estimate with other satellites (Addendum 4) as long as Test 3 has no data."""
     real = load("observation.json")["patch"]
@@ -197,14 +217,22 @@ def fig_placebo():
                 ("NOAA-6, evening, 1980", q["by_set"]["NOAA-06_asc"]), ("NOAA-6, morning, 1980", q["by_set"]["NOAA-06_des"])]
         title = "b  Natural patches in the same images"
     rows = [q for q in rows if q[1]]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 3.0), width_ratios=[1, 1.2], layout="constrained")
+    views = DER / "lookalike_views.npz"
+    if (RES / "test3_placebo.json").exists() and views.exists():
+        whole = plt.figure(figsize=(7.1, 4.55), layout="constrained")
+        fig, low = whole.subfigures(2, 1, height_ratios=[2.8, 1.75], hspace=0.02)
+        a, b = fig.subplots(1, 2, width_ratios=[1, 1.2])
+        lookalikes(low, np.load(views), load("lookalikes.json"))
+        fig = whole
+    else:
+        fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 3.0), width_ratios=[1, 1.2], layout="constrained")
     for y, (name, q) in enumerate(rows[::-1]):
         main = y == len(rows) - 1
         col = BLUE if main else "#84b9f3"
         a.plot([100 * q["rate"], 100 * q["upper95"]], [y, y], color=col, lw=2 if main else 1.4)
         a.plot(100 * q["rate"], y, "o", ms=7 if main else 5.5, color=col, mec=PAPER, mew=1)
         a.plot(100 * q["upper95"], y, "|", ms=7, mew=1.5, color=col)
-        a.annotate(f"{q['hits']} of {q['trials']}", (1, y), xycoords=("axes fraction", "data"), xytext=(0, 0), textcoords="offset points", ha="right", va="center", fontsize=6.8, color=INK)
+        a.annotate(f"{q['hits']} of {q['trials']:,}", (1, y), xycoords=("axes fraction", "data"), xytext=(0, 0), textcoords="offset points", ha="right", va="center", fontsize=6.8, color=INK)
     a.set_yticks(range(len(rows)), [q[0] for q in rows[::-1]])
     a.tick_params(axis="y", length=0, labelcolor=INK)
     a.axvline(3, color=SOFT, lw=0.8)
@@ -213,13 +241,15 @@ def fig_placebo():
     a.text(3.25, len(rows) - 0.1, "3 %", ha="left", va="center", fontsize=6.8, color=SOFT)
     a.text(10.25, len(rows) - 0.1, "10 %", ha="left", va="center", fontsize=6.8, color=SOFT)
     a.set_xlim(0, max(16, 135 * max(q[1]["upper95"] for q in rows)))
+    a.set_xticks([0, 5, 10, 15])
     a.set_xlabel("imagined tests that nature would fake (%)")
     a.set_title("a  Hit rate and its 95 % upper limit")
-    for strict, col, size, lab in ((False, "#b6d5f8", 9, "loosely isolated"), (True, BLUE, 13, "strictly isolated")):
+    for strict, col, size, lab in ((False, "#b6d5f8", 9, "only loosely isolated"), (True, BLUE, 13, "strictly isolated")):
         Q = [q for q in P if (q["isolated"] == "True") == strict and q["isolated_loose"] == "True"]
         b.scatter([f(q, "area_km2") / 1000 for q in Q], [f(q, "depth_k") for q in Q], s=size, color=col, edgecolor=PAPER, linewidth=0.4, label=f"{lab} ({len(Q)})")
     b.plot(real["area_km2"] / 1000, real["depth_k"], "o", ms=8, color=ORANGE, mec=PAPER, mew=1.2)
-    b.annotate("the cloud of\n16 October 1980", (real["area_km2"] / 1000, real["depth_k"]), xytext=(9, 0), textcoords="offset points", va="center", fontsize=7.5, weight="bold", path_effects=style.halo())
+    b.annotate("the cloud of\n16 October 1980", (real["area_km2"] / 1000, real["depth_k"]), xytext=(0.62, 80), textcoords="data", va="center", fontsize=7.5, weight="bold", path_effects=style.halo(2),
+               arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkB=5))
     b.set_xscale("log")
     b.set_xticks([0.5, 1, 2, 5, 10, 30], ["0.5", "1", "2", "5", "10", "30"])
     b.minorticks_off()
