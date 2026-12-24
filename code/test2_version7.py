@@ -124,13 +124,15 @@ def run(day):
     steps = {name: t1.upwind_cloud(air, json.load(open(path / "observation.json")))
              for name, path in (("corrected", ROOT / "results"), ("first", ROOT / "results" / "first"))}
     out = dict(day=day, file=FILES[day], passes=[])
+    paths = {name: np.zeros(len(steps[name][0][1]), bool) for name in steps}
     for hour in times:
         g, own7, own5 = together(g7, g5, hour)
         g["vza"], g["az"], fit = view(s7, hour)
         g["around"] = patches.surroundings(g["tz"])
         r = dict(view=fit, against_version_5=compare(s7, s5, hour), areas={})
         for name in steps:
-            q, _ = t2.one_pass(g, steps[name], hour, t2.CANDIDATE_KM2)
+            q, clear = t2.one_pass(g, steps[name], hour, t2.CANDIDATE_KM2)
+            paths[name] |= clear
             m = np.zeros(own7.shape, bool)
             c = np.array(q["cells"])
             m[c[:, 0], c[:, 1]] = True
@@ -142,6 +144,7 @@ def run(day):
     found = [c for p in out["passes"] for a in p["areas"].values() for c in a["groups"]]
     seen = out["passes"][-1]["areas"]["corrected"]["visible"] if out["passes"] else 0.0
     out["versions_agree"] = bool(agree)
+    out["paths_seen_clear"] = {name: float(v.mean()) for name, v in paths.items()}          # reported, does not decide
     out["result"] = "NOT USED" if not agree else "FAIL" if any(c["similar"] for c in found) else "PASS" if seen >= NEED and not found else "UNCLEAR"
     path = ROOT / "results" / "test2_version7.json" if day == "19801016" else ROOT / "data" / "external" / f"try_version7_{day}.json"
     json.dump(out, open(path, "w"))
@@ -149,6 +152,7 @@ def run(day):
         print(p["pass_time"], "| view", p["view"], "| against version 5.3", {k: round(v, 3) for k, v in p["against_version_5"].items()})
         for name, a in p["areas"].items():
             print("  ", name, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in a.items() if k != "cells"})
+    print("possible paths seen clear in at least one pass", out["paths_seen_clear"])
     print(out["result"])
 
 

@@ -4,3 +4,5 @@ test,data,first opened (UTC),how we know
 2b,NOAA-6 HIRS of 16 October 1980,2026-12-24T08:46:22,time stamp of the downloaded file
 4,TOMS grids of October 1980,2026-12-24T08:21:53,time stamp of the first downloaded file
 5,Reports of 1980,2026-12-24T08:05:23,time stamp of the first file of the literature search
+2c,"NOAA-6 AVHRR of 16 October 1980, version 7 of PATMOS-x",2026-12-24T09:25:55,clock printed just before the file was read; downloaded earlier and left closed
+3b,"AVHRR of October 1979, 1980 and 1981 (PATMOS-x 5.3), without 16 October 1980",2026-12-24T09:00:17,time stamp of the first file cut out of a download

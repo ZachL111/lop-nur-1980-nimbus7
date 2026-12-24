@@ -34,6 +34,13 @@ def close_match(passes):
     return any(g.get("close_match") for p in passes for g in p["groups"])
 
 
+def version_7(v):
+    """The result with version 7 (Addendum 5) in the form of the first one: area of the corrected position, cold patches of either area."""
+    if v is None or not v["versions_agree"]:
+        return None
+    return dict(result=v["result"], passes=[dict(p["areas"]["corrected"], groups=[g for a in p["areas"].values() for g in a["groups"]]) for p in v["passes"]])
+
+
 def tests():
     """Result of every test: dict number -> dict(result, key, file, ratio parts)."""
     wind, moist, daily, orbit = load("test1_wind.json"), load("test1_moisture.json"), load("test2_before.json"), load("test2_orbits.json")
@@ -48,18 +55,18 @@ def tests():
     else:
         out[1] = dict(result="PASS" if moist["result"] == "dry" else "UNCLEAR", key=f"{key}; at most {max([moist['rh_max_at_cloud']] + moist['along_path']):.0f} % humidity over ice, limit {moist['threshold']:.0f} %",
                       file="results/test1_wind.json, results/test1_moisture.json")
-    t = orbit or daily
+    seven = version_7(load("test2_version7.json"))
+    t = orbit or seven or daily
     if t is None:
         out[2] = dict(result="WAITING", key="", file="")
     else:
         last = max(t["passes"], key=lambda p: p["pass_time"]) if t["passes"] else None
         r = t["result"]
         key = "no image" if last is None else f"{100 * last['visible']:.0f} % of the search area seen at {last['pass_time']} UTC, {sum(len(p['groups']) for p in t['passes'])} cold patches"
-        file = "results/test2_orbits.json" if orbit else "results/test2_before.json"
-        if hirs and not orbit:                      # the worse of the two instruments counts (Addendum 3), HIRS with the corrected limit
+        file = "results/test2_orbits.json" if orbit else "results/test2_version7.json" if seven else "results/test2_before.json"
+        if hirs and not orbit and last["visible"] < 0.80:   # AVHRR shows too little: the worse of the two instruments counts (Addendum 3), HIRS with the corrected limit
             h = hirs["result_corrected"]
             r = "FAIL" if "FAIL" in (r, h) else "PASS" if "PASS" in (r, h) else r
-            key += f"; {100 * hirs['passes'][-1]['places']['either']:.0f} % of the places with a second instrument"
             file += ", results/test2_hirs.json"
         out[2] = dict(result=r, key=key, file=file)
     if placebo is None:
@@ -70,8 +77,9 @@ def tests():
     z = ozone["cloud_8_12_km"]
     out[4] = dict(result=ozone["result"], key=f"{z['difference_17']:+.1f} DU against a noise of {z['noise']:.1f} DU ({z['sigma_17']:.1f} sigma)", file="results/test4_ozone.json")
     out[5] = dict(result="WAITING", key="", file="") if records is None else dict(result=records["result"], key=records["key"], file="results/test5_records.json")
-    return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone, hirs=hirs,
-                     capped=orbit is None and hirs is not None and hirs["result_corrected"] == "PASS")
+    gap = orbit is None and hirs is not None and t is not None and last["visible"] < 0.80          # does HIRS have a say?
+    return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone, hirs=hirs if gap else None,
+                     capped=gap and hirs["result_corrected"] == "PASS", other=load("extra_avhrr.json"))
 
 
 def ratios(res, d, moist=None):
@@ -115,6 +123,17 @@ def main():
                 row["hit_rate_for_90"], row["hit_rate_for_99"] = base / 9, base / 99
                 table.append(row)
         out["what_if"] = table
+        if d["other"]:                              # Addendum 4: the look-alike rate of another instrument, as long as Test 3 has no data
+            q = d["other"]["sharp"]["afternoon"]
+            rows = []
+            for name, moist in (("dry", 0.70 / 0.15), ("moist", 0.30 / 0.85), ("not counted", 1.0)):
+                (c, co), (w, wo) = both(ratios(res, d, moist), rate(q), q["upper95"])
+                rows.append(dict(air=name, central=c, least=w, central_odds=co, least_odds=wo))
+            out["provisional"] = dict(hit_rate=dict(central=rate(q), least=q["upper95"]), rows=rows)
+            if d["hirs"] and d["hirs"]["result_as_written"] == "FAIL":
+                alt = {**res, 2: {**res[2], "result": "FAIL"}}
+                (c, _), (w, _) = both(ratios(alt, d), rate(q), q["upper95"])
+                out["provisional"]["hirs_rule_as_written"] = dict(central=c, least=w)
     else:
         p = d["placebo"]["primary"]
         f = ratios(res, d)
@@ -129,7 +148,7 @@ def main():
         if v == "CONFIRMED" and (res[2]["result"] == "NO DATA" or d["capped"]):
             v = "SUPPORTED"
         out["verdict"] = v
-        if d["hirs"] and not d["orbit"] and d["hirs"]["result_as_written"] != d["hirs"]["result_corrected"]:
+        if d["hirs"] and d["hirs"]["result_as_written"] != d["hirs"]["result_corrected"]:
             # the HIRS rule exactly as written in Addendum 3
             alt = {**res, 2: {**res[2], "result": d["hirs"]["result_as_written"]}}
             g = ratios(alt, d)

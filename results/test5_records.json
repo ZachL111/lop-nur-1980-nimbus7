@@ -1,0 +1,45 @@
+{
+ "result": "PASS",
+ "key": "main cloud reported at 9.1 to 12.2 km two days later, aircraft found debris from 11.3 km up; no height is known for the first hours",
+ "main_layer_km": [
+  9.144,
+  12.192
+ ],
+ "lowest_sampled_km": 11.28,
+ "seconds_from_the_time_used": {
+  "UPI, Peking, 17 October 1980": -29.670000000000073,
+  "UPI, Washington, 18 October 1980": -29.670000000000073,
+  "Nuclear Safety Bureau of Japan, 20 October 1980": -29.670000000000073,
+  "ISC Bulletin, event 637150": -0.2000000000007276,
+  "Gupta 1995, Table 2": 0.0
+ },
+ "km_from_the_place_used": {
+  "ISC Bulletin, event 637150": 71.91718330875135,
+  "Gupta 1995, Table 2": 0.0,
+  "Carmichael and Williams 2026, Table 1": 9.32707539482837
+ },
+ "layers_km": {
+  "UPI, Washington, 18 October 1980": [
+   9.144,
+   12.192
+  ],
+  "Kownacka, Jaworowski and Zajac 1999": [
+   12.0,
+   15.0
+  ],
+  "Roberts and Lezberg 1981 (NASA)": [
+   11.28,
+   13.11
+  ],
+  "Mason 1982 (Los Alamos)": [
+   12.192,
+   19.507
+  ]
+ },
+ "sources_with_debris_between_8_and_12_km": [
+  "UPI, Washington, 18 October 1980",
+  "Kownacka, Jaworowski and Zajac 1999",
+  "Roberts and Lezberg 1981 (NASA)"
+ ],
+ "records": 11
+}

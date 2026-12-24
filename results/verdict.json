@@ -2,13 +2,13 @@
  "tests": {
   "1": {
    "result": "WAITING",
-   "key": "air from 11 km ends 16 km (0.74 sigma) from the cloud; moisture needs the Test 3 images",
+   "key": "air from 11 km ends 26 km (1.19 sigma) from the cloud; moisture needs the Test 3 images",
    "file": "results/test1_wind.json"
   },
   "2": {
    "result": "UNCLEAR",
-   "key": "50 % of the search area seen at 02:57 UTC, 0 cold patches; 79 % of the places with a second instrument",
-   "file": "results/test2_before.json, results/test2_hirs.json"
+   "key": "78 % of the search area seen at 02:57 UTC, 0 cold patches",
+   "file": "results/test2_version7.json, results/test2_hirs.json"
   },
   "3": {
    "result": "WAITING",
@@ -21,9 +21,9 @@
    "file": "results/test4_ozone.json"
   },
   "5": {
-   "result": "WAITING",
-   "key": "",
-   "file": ""
+   "result": "PASS",
+   "key": "main cloud reported at 9.1 to 12.2 km two days later, aircraft found debris from 11.3 km up; no height is known for the first hours",
+   "file": "results/test5_records.json"
   }
  },
  "visible": {
@@ -34,8 +34,7 @@
  "verdict": "WAITING",
  "waiting_for_tests": [
   1,
-  3,
-  5
+  3
  ],
  "what_if": [
   {
