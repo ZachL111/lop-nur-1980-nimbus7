@@ -150,3 +150,15 @@ What was known: Test 1 winds and the search areas in `results/test2_search_areas
 - A cold group "holds" in the area if at least 500 km2 of it lies inside. Isolation is not asked for. Its size is the size of the whole group.
 - One change that makes the test harder on the claim. At 07:30 local time the desert is perhaps 25 K colder than at noon, so the same cloud would stand out less. Therefore a group also counts as similar, and Test 2 fails, if its coldest cell is at 245 K or below and its area is within the factor of two, even when the contrast is only 30 to 45 K. For a close match the same temperature rule is used: coldest cell within 10 K of the candidate's 229 K.
 - The evening passes are looked at afterwards, in the area where ERA5 carries the cloud. They do not enter the result.
+
+## Addendum 2, 24 December 2026: the original NOAA-6 orbit files, fixed before either is opened
+
+What was known: the PATMOS-x file of 16 October 1980 had been opened. It joins two passes, 01:17 and 02:57 UTC, and the seam runs through the search area. The 02:57 pass shows 50 % of its area and the 01:17 pass 23 %, all clear. Taken together, 67 % of the possible paths of a natural cloud were seen, all clear. By the rule (80 %) that is UNCLEAR.
+
+An orbit file holds the full width of its pass, so it can show the rest of the area. If the files can be had (`NSS.GHRR.NA.D80290.S0225.E0411.B0677374.GC` and `NSS.GHRR.NA.D80290.S0035.E0229.B0677173.GC`):
+
+- The rules and thresholds of Test 2 and of Addendum 1 stay as they are. Each pass is judged with the area for its own time and only with its own samples.
+- PASS: the 02:57 pass shows at least 80 % of its area, not hidden, and neither pass has a patch 30 K or more colder than its surroundings in its area.
+- FAIL: a similar patch in either pass.
+- UNCLEAR: anything else.
+- The result from the orbit files then replaces the one from PATMOS-x. Both are reported.

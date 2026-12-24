@@ -26,6 +26,8 @@ HIDDEN = 15.0                          # K
 SIMILAR_K, SIMILAR_T, WEAK_K = 45.0, 245.0, 30.0
 SIZE = (0.5, 2.0)                      # times the area of the candidate
 LEAST = 500.0                          # km2 inside the area
+SAME_PASS = 0.2                        # hours; the daily file joins several passes, a cell counts only for the pass that took it
+LAST = 4.5                             # hours UTC, the time of the test
 
 
 def small(day, node):
@@ -127,10 +129,10 @@ def cell(la, lo):
             np.clip(np.round((x - patches.X[0]) / patches.CELL).astype(int), 0, len(patches.X) - 1))
 
 
-def groups(g, area):
-    """Connected cold groups that lie in the area with at least 500 km2: 15 K below the surroundings, coldest cell 30 K or more."""
+def groups(g, area, own):
+    """Connected cold groups with at least 500 km2 in the seen part of the area: 15 K below the surroundings, coldest cell 30 K or more."""
     con = patches.surroundings(g["tz"]) - g["tz"]
-    lab, _ = label(np.nan_to_num(con, nan=-99) >= patches.EDGE, structure=np.ones((3, 3)))
+    lab, _ = label((np.nan_to_num(con, nan=-99) >= patches.EDGE) & own, structure=np.ones((3, 3)))
     out = []
     for k in np.unique(lab[area]):
         if k == 0:
@@ -146,55 +148,60 @@ def groups(g, area):
     return sorted(out, key=lambda q: -q["depth_k"]), con
 
 
+def pass_times(g, lat=(36, 46), lon=(80, 100)):
+    """Times (hours) of the passes that took the image around Lop Nur. The daily file joins several."""
+    box = (patches.GLAT > lat[0]) & (patches.GLAT < lat[1]) & (patches.GLON > lon[0]) & (patches.GLON < lon[1])
+    h = np.sort(g["sec"][box & np.isfinite(g["sec"])]) / 3600
+    return [float(np.median(q)) for q in np.split(h, np.where(np.diff(h) > SAME_PASS)[0] + 1) if len(q) > 50]
+
+
+def one_pass(g, steps, hour, size):
+    """The search area for the time of one pass, and what that pass itself shows in it."""
+    when, la, lo, h = min(steps, key=lambda q: abs((q[0] - q[0].replace(hour=0, minute=0, second=0)).total_seconds() / 3600 - hour))
+    la, lo = seen_from(g, la, lo, h)
+    area = t1.area(la, lo)
+    own = np.isfinite(g["t"]) & (np.abs(g["sec"] / 3600 - hour) < SAME_PASS)
+    found, con = groups(g, area, own)
+    hidden = own & ((con >= HIDDEN) | (g["clear"] - g["t"] >= HIDDEN))
+    for q in found:
+        fits = SIZE[0] * size <= q["area_km2"] <= SIZE[1] * size
+        q["similar"] = bool(fits and (q["depth_k"] >= SIMILAR_K or q["t_min"] <= SIMILAR_T))
+    j, i = cell(la, lo)
+    c = thir.latlon(thir.unit(la, lo).mean(0))
+    look = area & own
+    top = lambda f, a: float(f(a[look])) if look.any() else None
+    return dict(pass_time=f"{int(hour)}:{int(hour % 1 * 60):02d}".zfill(5), minutes_before_test=(LAST - hour) * 60, area_time=when.strftime("%H:%M"), area_km2=float(area.sum() * 100),
+                centre_lat=float(c[0]), centre_lon=float(c[1]), seen=float(own[area].mean()), visible=float((own & ~hidden)[area].mean()),
+                view_zenith=top(np.nanmedian, g["vza"]), coldest_k=top(np.nanmin, g["t"]), median_k=top(np.nanmedian, g["t"]), clear_sky_median_k=top(np.nanmedian, g["clear"]),
+                greatest_contrast=top(np.nanmax, con), groups=found, cells=[[int(a), int(b)] for a, b in zip(*np.where(area))]), (own & ~hidden)[j, i]
+
+
 def run(day):
     obs = json.load(open(ROOT / "results" / "observation.json"))
     air = t1.SmallAir(day)
     s = read(day, "des")
     g = to_grid(s)
     steps = t1.upwind_cloud(air, obs)
-    # the pass time at the centre of the area for that very time
-    best = None
-    for when, la, lo, h in steps:
-        c = thir.latlon(thir.unit(la, lo).mean(0))
-        j, i = cell(np.array([c[0]]), np.array([c[1]]))
-        sec = float(g["sec"][j[0], i[0]])
-        if np.isfinite(sec):
-            miss = abs((when - when.replace(hour=0, minute=0, second=0)).total_seconds() - sec)
-            if best is None or miss < best[0]:
-                best = miss, when, la, lo, h, sec
-    out = dict(day=day)
-    if best is None or best[5] > 4.5 * 3600:
-        out["result"] = "NO DATA" if best is None else "UNCLEAR"
-        out["note"] = "the search area was not seen before 04:30 UTC"
+    times = [h for h in pass_times(g) if h < LAST]
+    out = dict(day=day, scan_bearing=bearing_to_track(s)[1], passes=[])
+    seen = np.zeros(len(steps[0][1]), bool)
+    for h in times:
+        q, clear = one_pass(g, steps, h, obs["patch"]["area_km2"])
+        out["passes"].append(q)
+        seen |= clear
+    out["paths_seen_clear"] = float(seen.mean())
+    found = [q for p in out["passes"] for q in p["groups"]]
+    if not out["passes"]:
+        out["result"] = "NO DATA"
+    elif any(q["similar"] for q in found):
+        out["result"] = "FAIL"
+    elif not found and max(p["visible"] for p in out["passes"]) >= 0.8:
+        out["result"] = "PASS"
     else:
-        _, when, la, lo, h, sec = best
-        la, lo = seen_from(g, la, lo, h)
-        area = t1.area(la, lo)
-        found, con = groups(g, area)
-        seen = np.isfinite(g["t"])
-        hidden = seen & ((con >= HIDDEN) | (g["clear"] - g["t"] >= HIDDEN))
-        size = obs["patch"]["area_km2"]
-        for q in found:
-            fits = SIZE[0] * size <= q["area_km2"] <= SIZE[1] * size
-            q["similar"] = bool(fits and (q["depth_k"] >= SIMILAR_K or q["t_min"] <= SIMILAR_T))
-        visible = float((seen & ~hidden)[area].mean())
-        c = thir.latlon(thir.unit(la, lo).mean(0))
-        out.update(pass_time=f"{int(sec // 3600):02d}:{int(sec % 3600 // 60):02d}", minutes_before_test=float((t1.SHOT - t1.SHOT.replace(hour=0, minute=0, second=0, microsecond=0)).total_seconds() - sec) / 60,
-                   area_time=when.strftime("%H:%M"), area_km2=float(area.sum() * 100), centre_lat=float(c[0]), centre_lon=float(c[1]), seen=float(seen[area].mean()), visible=visible,
-                   view_zenith=float(np.nanmedian(g["vza"][area])), scan_bearing=bearing_to_track(s)[1],
-                   coldest_k=float(np.nanmin(g["t"][area])), median_k=float(np.nanmedian(g["t"][area])), greatest_contrast=float(np.nanmax(con[area])),
-                   clear_sky_median_k=float(np.nanmedian(g["clear"][area])), cloudy_share_in_record=float((g["cloudy"][area] >= 2).mean()), groups=found)
-        if any(q["similar"] for q in found):
-            out["result"] = "FAIL"
-        elif not found and visible >= 0.8:
-            out["result"] = "PASS"
-        else:
-            out["result"] = "UNCLEAR"
-        cells = np.where(area)
-        out["cells"] = [[int(a), int(b)] for a, b in zip(*cells)]
+        out["result"] = "UNCLEAR"
     path = ROOT / "results" / "test2_before.json" if day == "19801016" else ROOT / "data" / "external" / f"try_test2_{day}.json"
     json.dump(out, open(path, "w"))
-    print(json.dumps({k: v for k, v in out.items() if k != "cells"}, indent=1))
+    print(json.dumps({**out, "passes": [{k: v for k, v in p.items() if k != "cells"} for p in out["passes"]]}, indent=1))
 
 
 if __name__ == "__main__":
