@@ -92,6 +92,14 @@ def main():
     e = load("extra_evening")
     q = [p for p in e["passes"] if p["seen"] > 0.8][0]
     out["evening"] = dict(time=q["pass_time"], hours_after=q["hours_after_image"], km_from_ground_zero=float(thir.distance_bearing(40.719, 89.651, q["centre_lat"], q["centre_lon"])[0]))
+    # Test 3 needs these files; the two of 16 October are here
+    wanted = {line.split("\t")[2] for line in (ROOT / "data" / "manifest" / "thir_files.tsv").read_text().splitlines() if line.count("\t") >= 2 and not line.startswith("#")}
+    out["thir_files_wanted"] = len(wanted)
+    out["thir_files_beside_ours"] = len(wanted - {p.name for p in (ROOT / "data" / "raw").iterdir()})
+    v = load("verdict")
+    if v.get("provisional"):
+        q = v["provisional"]
+        out["if_the_main_assumption_is_worse"] = q["one_at_a_time"][q["moves_it_most"]]["probability"]
     json.dump(out, open(RES / "summary.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 

@@ -10,7 +10,8 @@ or set by us before the data were opened             #f("30", "rules")       mus
 or written down in the log                           #f("20", "log")         must stand in DECISIONS.md
 or fixed in a program                                #f("0.04", "code")      must stand in one of the programs
 In the README a computed number is followed by       <!--v test1_wind/best/miss_km digits=0 scale=1-->
-Any other digit in the text is reported as unmarked. The finished PDF must contain every marked number.
+and every other number in it must stand in PREDICTIONS.md.
+Any other digit in the paper is reported as unmarked. The finished PDF must contain every marked number.
 """
 import json
 import pathlib
@@ -119,6 +120,13 @@ def main():
             computed.append((t, path))
             if e:
                 wrong.append("README: " + e)
+        rest = re.sub(r"```.*?```", " ", R.sub(" ", text), flags=re.S)                  # commands
+        rest = re.sub(r"\]\([^)]*\)|`[^`]*`|(?m:^\| \d\. )", " ", rest)                      # links, file names, numbers of the tests in the table
+        for n in NAMES:
+            rest = re.sub(n, " ", rest)
+        for t in re.findall(r"\d[\d.,:]*\d|\d", rest):
+            if not stands_in(t, "rules"):                                              # a number set beforehand stands in PREDICTIONS.md
+                loose.append(f"README, unmarked number {t!r}")
     if PDF.exists():
         from pypdf import PdfReader
         pages = PdfReader(PDF).pages

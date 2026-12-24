@@ -62,5 +62,8 @@
   "time": "12:37",
   "hours_after": 6.061566666666667,
   "km_from_ground_zero": 508.345426085316
- }
+ },
+ "thir_files_wanted": 155,
+ "thir_files_beside_ours": 153,
+ "if_the_main_assumption_is_worse": 0.8356614626129828
 }
