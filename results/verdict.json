@@ -13,7 +13,7 @@
   },
   "3": {
    "result": "UNCLEAR",
-   "key": "16 hits in 1604 trials, 1.0 % (95 % limit 1.8 %)",
+   "key": "16 hits in 1604 trials, 1.0 % (95 % limit 1.8 %); 2 of the hits are 60 K deep or more, and the rule allows none",
    "file": "results/test3_placebo.json"
   },
   "4": {
@@ -55,20 +55,41 @@
   "test_2": "FAIL",
   "central": 0.3169465559469561,
   "least": 0.06274134130479878,
+  "central_if_seen_less": 0.10738195126305453,
   "verdict": "UNDETERMINED"
  },
  "verdict_with_the_corrected_rule_alone": "SUPPORTED",
+ "test_3_word_by_word": {
+  "central": 0.9851832367448289,
+  "least": 0.8535198455286013
+ },
  "if_the_noaa6_file_shows": {
   "no_cold_cloud": {
    "test_2": "PASS",
    "central": 0.9910070311289393,
    "least": 0.8794393924248566,
+   "central_if_seen_less": 0.9661817666955687,
    "verdict": "SUPPORTED"
   },
-  "a_cold_cloud": {
+  "a_weaker_cloud": {
+   "test_2": "UNCLEAR",
+   "central": 0.9586789055812993,
+   "least": 0.7699598112175574,
+   "central_if_seen_less": 0.857448325017819,
+   "verdict": "SUPPORTED"
+  },
+  "a_similar_cloud": {
    "test_2": "FAIL",
    "central": 0.3169465559469561,
    "least": 0.06274134130479878,
+   "central_if_seen_less": 0.10738195126305453,
+   "verdict": "UNDETERMINED"
+  },
+  "a_cloud_that_closely_matches": {
+   "test_2": "FAIL",
+   "central": 0.12219431357476337,
+   "least": 0.019687036128554717,
+   "central_if_seen_less": 0.034832881313399414,
    "verdict": "UNDETERMINED"
   }
  },

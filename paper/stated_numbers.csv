@@ -57,7 +57,7 @@ paper,rules,20, km. From there up to about {} km it stays between ,"height up to
 paper,rules,219, km it stays between {} and ,"highest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
 paper,rules,210, and {} K. So the temperature gives a ,"lowest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
 paper,rules,16, image of {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-paper,thirdata,06:34,", {} UTC, after the corrections. Dark ","time of the image, UTC",time stored in the file for scan 3048
+paper,thirdata,06:34,", {} UTC, corrected. Dark is cold. ","time of the image, UTC",time stored in the file for scan 3048
 paper,rules,14, days before and after. On the {}th and the ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
 paper,rules,17,th and the {}th it was clear. On the ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
 paper,rules,15,th it was clear. On the {}th natural clouds crossed it. At ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
@@ -92,13 +92,13 @@ paper,rules,18, to {} km and followed it in the ERA,"highest height, km",PREDICT
 paper,rules,8, rule looks at the heights from {} to ,"lower edge of the window of Test 1, km",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
 paper,rules,11, to {} km. One of them must end within ,"upper edge of the window of Test 1, km",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
 paper,rules,2," km. One of them must end within {} sigma of the cloud, where one ","limit of Test 1, sigma",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
-paper,rules,22.6," winds, the start and the image: {} km east to west and ","one sigma east to west, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
-paper,rules,21.7, km east to west and {} km north to south. Of these ,"one sigma north to south, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
+paper,rules,22.6," error of winds, start and image: {} km east to west and ","one sigma east to west, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
+paper,rules,21.7," km east to west and {} km north to south. The highest, ","one sigma north to south, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
 paper,telegadas,0.6," height of an average cloud of {} megatons, ","yield at which the curve is read, megatons",UNSCEAR's yield
-paper,log,8, degrees. Debris from {} to ,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
-paper,log,12, to {} km would lie along a line toward ,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
-paper,log,200, balloon winds between {} and ,"layer compared, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
-paper,log,400, and {} hPa by ,"layer compared, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
+paper,log,8," east-southeast, and debris from {} to ","heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
+paper,log,12, to {} km would point toward ,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
+paper,log,200, balloon winds at these heights ({} to ,"upper limit of the layer, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
+paper,log,400, to {} hPa) by ,"lower limit of the layer, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
 paper,rules,2.5, per component. We had assumed {} m/s. ,"error of the wind, m/s",PREDICTIONS.md: 2.5 m/s for the wind
 paper,rules,75, has within {} km of them and between ,"distance for the humidity, km",PREDICTIONS.md: between 8 and 11 km within 75 km of a point
 paper,rules,8, km of them and between {} and ,"lower end of the layer, km",PREDICTIONS.md: between 8 and 11 km within 75 km of a point
@@ -113,16 +113,19 @@ paper,rules,10," appear there, just short of the {} % that the rule asks for. Th
 paper,rules,80," of the second. The rule asks for {} %, so the result is unclear. ","share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
 paper,thirdata,06:34, the place where the cloud was at {} was clear at ,"time of the image, UTC",time stored in the file for scan 3048
 paper,rules,20," a test, at ground zero and at {} other places in the deserts of ",other places where a test is imagined,PREDICTIONS.md: 20 other points over desert or dry steppe
+paper,rules,80," scenes count, where at least {} % of the area outside cold ","share of the scene that must be clear, %","PREDICTIONS.md: at least 80 % of what was observed, outside any isolated patch, was clear"
+paper,log,12, cold patches is less than {} K colder than clear ground ,"how much colder than usual counts as cloudy, K",DECISIONS.md: a cell is clear if it is less than 12 K colder than usual for the place and the month
 paper,rules,95, % at {} % confidence. The rate alone ,"confidence of the upper limit, percent","PREDICTIONS.md: Upper limit, 95 %, one-sided"
 paper,rules,3," pass, because the rule allows {} %. But the rule also allows no ","largest rate for a pass, %","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,rules,60, rule also allows no hit that is {} K or more colder than its ,"depth that a hit may not reach, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,rules,60," hits from {} K on, its result is unclear too. ","depth from which no hit is allowed, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
-paper,rules,60," of them no hit reached {} K, and the test would have been ","depth from which no hit is allowed, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
+paper,rules,60," of them no hit reached {} K, a pass by our rule. The low ","depth from which no hit is allowed, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,code,50, of them are less than {} K colder than their ,"depth, K","code/lookalikes.py: hits_below_50k=sum(h[""depth_k""] < 50 for h in hits)"
 paper,code,28, look-alike that we found. On {} October ,day of the natural cloud in October 1979,code/lookalikes.py: stood over the western Taklamakan on 28 October 1979
+paper,code,150," smaller cold patches within {} km, and ours had none. We saw ","distance from the cloud, km",code/lookalikes.py: other_cold_groups_within_150_km=sum(v < 150 for v in others)
 paper,code,60, put their cloud beyond {} degrees. With ,"view angle, degrees",code/summary.py: beyond_60=int((angle > 60).sum())
 paper,rules,80," %, where {} % are needed (","share of the scene that must be clear, %","PREDICTIONS.md: at least 80 % of what was observed, outside any isolated patch, was clear"
-paper,rules,15," UTC on the {}th, the natural cloud of that day ",day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,15," UTC on the {}th, its natural cloud would have ",day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
 paper,rules,3, limit. A pass needs at most {} % and no hit from ,"largest rate for a pass, %","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K"
 paper,rules,60," % and no hit from {} K on, and ","depth that forbids a pass, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
 paper,rules,10," K on, and {} % is a fail. b: all isolated ","hit rate for a fail, percent","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
@@ -138,7 +141,8 @@ paper,unscear,0.39, test would fail. UNSCEAR puts {} of the ,"fission debris put
 paper,unscear,0.5, of the {} megatons of fission into the ,"fission yield, megatons","Table 1, page 195, same line"
 paper,rules,0.1, seen after two hours. If it is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-paper,rules,80," shows no cold cloud in at least {} % of the area, the claim is ","share of the area that must be seen, %",PREDICTIONS.md: at least 80 % of the area is seen and not hidden by other cloud
+paper,rules,80," the image. If it shows at least {} % of the area, HIRS no longer ","share of the area that must be seen, %",PREDICTIONS.md: at least 80 % of the area is seen and not hidden by other cloud
+paper,rules,0.1, % if the chance to be seen is {}). With only a weak cold patch ,"the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1, to be seen after two hours {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, nothing else changed , ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,60, isolated natural patches are {} K or more colder than their ,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings
@@ -148,7 +152,7 @@ paper,log,10, the place may be off by about {} km. - The cloud is fainter than ,
 paper,code,12, A thick cloud top above {} km would look as cold as the air ,"lowest height counted, km",code/summary.py: up = [k for k in h if 12 <= k <= 18]
 paper,msc53,1978, has scanned the films from April {} to March ,first month of the scanned infrared films,"table on page 48: 1 April 1978 to 1 March 1981, every three hours"
 paper,msc53,1981, to March {} . There should be pictures of ,last month of the scanned infrared films,table on page 48
-paper,log,20," image that lay about {} km too far west, and a damaged ","error of the image before it was corrected, km",DECISIONS.md: the NOAA-6 image was placed about 20 km too far west
+paper,log,20," image that lay about {} km too far west, a damaged image ","error of the image before it was corrected, km",DECISIONS.md: the NOAA-6 image was placed about 20 km too far west
 README,rules,16, in a weather satellite image of {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,rules,16, On {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,rules,80, cloud in it. Our rule asks for {} % ,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud

@@ -7,7 +7,7 @@ Everything that the one-command build needs is in this folder. The larger origin
 | `raw/` | The two Nimbus 7 THIR orbit files of 16 October 1980 around the time of the test, unchanged and set to read-only. `raw/other_days/` holds the 500 scan lines around Lop Nur from six more files, `raw/lookalike/` the 500 scan lines around a natural cloud of 28 October 1979 from two |
 | `derived/` | Small files cut from the originals by the scripts named below |
 | `records/` | Facts taken from documents, with the source of each: records of the test, places of other air bursts, the list of literature searches |
-| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit, `extracts_checked.csv` compares the small files with the originals |
+| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit, `extracts_checked.csv` compares the small files with the originals. `thir_files.tsv` lists the 155 files of Test 3, `sites.csv` the places of its imagined tests |
 | `external/` | Not in the repository. The download scripts put the originals here |
 | `SHA256SUMS` | Checksums of every file in this folder. `python tools/manifest.py --check` compares them |
 
@@ -15,9 +15,9 @@ Everything that the one-command build needs is in this folder. The larger origin
 
 | Data | Archive | Account needed | Fetched by | Small files made from it |
 |---|---|---|---|---|
-| Nimbus 7 THIR, product THIRN7L1CLDT version 001 | NASA GES DISC | Yes, free NASA Earthdata login | `code/fetch_thir.py` | `raw/` (the two orbits themselves, and parts of eight others), `site_views.npz`, `passes/`, `patches.csv`, `lookalike_views.npz`, `lookalike_registration.json`, `file_check.csv`, `test3_without_orbit_9923.json` |
+| Nimbus 7 THIR, product THIRN7L1CLDT version 001 | NASA GES DISC | Yes, free NASA Earthdata login | `code/fetch_thir.py` | `raw/` (the two orbits themselves, and parts of eight others), `site_views.npz`, `passes/`, `passes.json` (how many files gave a grid), `patches.csv`, `patch_cells.npz` (the grid cells of each patch), `lookalike_views.npz`, `lookalike_registration.json`, `file_check.csv`, `test3_without_orbit_9923.json` |
 | ERA5 on pressure levels | NSF NCAR copy on AWS, Google Cloud copy as a spare | No | `code/era5.py`, called by the `fetch`, `air` and `winds` steps | `air_19801016.npz`, `air_downwind.npz`, `endpoints.csv`, `avhrr_endpoints.csv`, `real_endpoints.csv`, `other_days_endpoints.csv`, `moisture_samples.csv`, `moisture_cloud.json`, `lookalike_wind.json` |
-| NOAA-6, TIROS-N and NOAA-7 AVHRR, PATMOS-x version 5.3 | NOAA NCEI | No | `code/test2_before.py fetch`, `code/extra_avhrr.py fetch` | `noaa6_19801016_asc.npz`, `noaa6_19801016_des.npz`, `avhrr_passes/`, `avhrr_patches.csv` |
+| NOAA-6, TIROS-N and NOAA-7 AVHRR, PATMOS-x version 5.3 | NOAA NCEI | No | `code/test2_before.py fetch`, `code/extra_avhrr.py fetch` | `noaa6_19801016_asc.npz`, `noaa6_19801016_des.npz`, `avhrr_passes/`, `avhrr_patches.csv`, `avhrr_patch_cells.npz` |
 | NOAA-6 AVHRR, PATMOS-x version 7 | NOAA open bucket on AWS | No | `code/test2_version7.py fetch` | `noaa6_v7_19801016.npz` |
 | NOAA-6 HIRS/2 level 1b | CEDA | No | `code/test2_hirs.py fetch` | `noaa6_hirs_19801016.npz` |
 | Nimbus 7 TOMS ozone and reflectivity, version 8 | NASA Goddard | No | `code/test4_ozone.py fetch` | `toms_october_1980.npz` |

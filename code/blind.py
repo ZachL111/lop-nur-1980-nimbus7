@@ -40,7 +40,7 @@ def humidity():
                 other_ways=len(changes), other_ways_that_call_the_air_moist=sum(q["cls"] != "dry" for q in changes),
                 satellite=dict(colder_than_era5_says_k=-sat["anomaly"], uncertainty_k=sat["sigma"], times_as_moist=best, times_as_moist_low=low, times_as_moist_high=up,
                                times_as_moist_low90=low95, times_as_moist_high90=up95, limit=all_clouds["limit"], highest_on_the_path=all_clouds["point"],
-                               chance_moist=all_clouds["prob_at_or_above"], chance_moist_whole_column=column["prob_at_or_above"]),
+                               times_as_moist_by_its_first_version=r["part2b"]["original_rule_both_edges"]["factor"][key]["factor"], chance_moist=all_clouds["prob_at_or_above"], chance_moist_whole_column=column["prob_at_or_above"]),
                 clouds_that_are_surely_high=dict(clouds=high["clouds"], limit=high["limits"]["20"], share_as_dry=high["share_as_dry"], limit_after_the_satellite=high[key]["limit"],
                                                  highest_on_the_path=high[key]["point"], chance_moist=high[key]["chance"], chance_moist_whole_column=high["whole column"]["chance"]),
                 natural_clouds_as_dry=r["part2c"]["share_there"], natural_clouds_as_dry_low=r["part2c"]["ci_there"][0], natural_clouds_as_dry_high=r["part2c"]["ci_there"][1])

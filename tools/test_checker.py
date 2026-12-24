@@ -41,7 +41,7 @@ CASES = [
     ("tests needed for the best verdict", (P, "Tests 1, 2 and 3 passed", "Tests 1 and 2 passed")),
     ("chance in words", (P, "the chance of that at one half", "the chance of that at one tenth")),
     ("years of comparison", (P, "the air in October 1979 or October 1981", "the air in October 1977 or October 1983")),
-    ("years in the table of data", (P, "record for October 1979, October 1980 and October 1981", "record for October 1969, October 1970 and October 1971")),
+    ("years in the table of data", (P, "NOAA-6 for October 1980 and NOAA-7 for October 1981", "NOAA-6 for October 1970 and NOAA-7 for October 1971")),
     ("year of an older test", (P, "December 1978", "December 1976")),
     ("hours in words", (P, "still be seen after two hours. We assume", "still be seen after six hours. We assume")),
     ("rule changed in the README", (M, "80 %<!--f rules-->", "60 %<!--f rules-->")),
@@ -69,10 +69,10 @@ CASES = [
     ("verdict in the README", (M, "Verdict: undetermined", "Verdict: supported")),
     ("result of a test in the README", (M, "| 1. The air | PASS", "| 1. The air | FAIL")),
     ("result by the rule as first written left out", (M, "UNCLEAR, or FAIL", "UNCLEAR, or PASS")),
-    ("number of deep look-alikes in words", (P, "But two of these clouds were almost as cold", "But three of these clouds were almost as cold")),
+    ("number of deep look-alikes in words", (P, "But two of these clouds stood out from the ground", "But three of these clouds stood out from the ground")),
     ("day of the best look-alike", (P, '#f("28", "code") October 1979', '#f("18", "code") October 1979')),
     ("depth of a look-alike", (P, '#v("70", "lookalikes/twin/1/depth_k")', '#v("52", "lookalikes/twin/0/depth_k")')),
-    ("twice in place of half", (P, "a natural cloud half as deep", "a natural cloud twice as deep")),
+    ("twice in place of half", (P, "a natural cloud that stood out half as much", "a natural cloud that stood out twice as much")),
     ("a cold cloud in place of none", (P, "shows no cold cloud upwind", "shows a cold cloud upwind")),
 ]
 UNSEEN = [
@@ -82,7 +82,7 @@ UNSEEN = [
     ("after in place of before", (P, "before we opened the data for them", "after we opened the data for them")),
     ("a sentence left out", (P, " Nobody has measured the chance that such a cloud can still be seen", " The chance that such a cloud can still be seen")),
     ("the wrong table named", (P, "@tab-odds shows the odds", "@tab-score shows the odds")),
-    ("moist in place of dry", (P, "the air there is drier than at most natural ice clouds", "the air there is moister than at most natural ice clouds")),
+    ("moist in place of dry", (P, "the air there is drier than at most natural clouds", "the air there is moister than at most natural clouds")),
     ("heads of a table exchanged", (M, "| Central assumptions | Least favourable assumptions |", "| Least favourable assumptions | Central assumptions |")),
     ("a number of a source changed in the text and in the table", (P, '#f("30,000", "upi18") to', '#f("20,000", "upi18") to'), (N, 'upi18,"30,000"', 'upi18,"20,000"')),
 ]

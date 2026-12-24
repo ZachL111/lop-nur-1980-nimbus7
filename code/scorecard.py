@@ -48,6 +48,8 @@ def tests():
     """Result of every test: dict number -> dict(result, key, file, ratio parts)."""
     wind, moist, daily, orbit = load("test1_wind.json"), load("test1_moisture.json"), load("test2_before.json"), load("test2_orbits.json")
     placebo, ozone, records, hirs = load("test3_placebo.json"), load("test4_ozone.json"), load("test5_records.json"), load("test2_hirs.json")
+    if orbit and orbit["result"] == "NOT USED":                 # the file does not agree with version 7 (Addendum 6): as if it were not there
+        orbit = None
     out = {}
     b = wind["best"]
     key = f"of the heights from 8 to 11 km, {b['release_km']:g} km fits best: its air ends {b['miss_km']:.0f} km ({b['sigma']:.1f} sigma) from the cloud"
@@ -68,7 +70,7 @@ def tests():
         key = "no image" if last is None else f"{100 * last['visible']:.0f} % of the search area seen at {last['pass_time']} UTC, {sum(len(p['groups']) for p in t['passes'])} cold patches"
         written = None
         file = "results/test2_orbits.json" if orbit else "results/test2_version7.json" if seven else "results/test2_before.json"
-        if hirs and not orbit and last["visible"] < 0.80:   # AVHRR shows too little: the worse of the two instruments counts (Addendum 3), HIRS with the corrected limit
+        if hirs and last["visible"] < 0.80:   # AVHRR shows too little, even in its original file (Addendum 7): the worse of the two instruments counts (Addendum 3), HIRS with the corrected limit
             h = hirs["result_corrected"]
             r = "FAIL" if "FAIL" in (r, h) else "PASS" if "PASS" in (r, h) else r
             file += ", results/test2_hirs.json"
@@ -81,11 +83,12 @@ def tests():
         out[3] = dict(result="NO DATA", key=f"needs {n} image files that NASA gives out after a free login; {unseen} of them have never been opened", file="data/manifest/thir_files.tsv", waiting=True)
     else:
         p = placebo["primary"]
-        out[3] = dict(result=placebo["result"], key=f"{p['hits']} hits in {p['trials']} trials, {100 * p['rate']:.1f} % (95 % limit {100 * p['upper95']:.1f} %)", file="results/test3_placebo.json")
+        deep = f"; {p['hits_60K']} of the hits are 60 K deep or more, and the rule allows none" if p["hits_60K"] else ""
+        out[3] = dict(result=placebo["result"], key=f"{p['hits']} hits in {p['trials']} trials, {100 * p['rate']:.1f} % (95 % limit {100 * p['upper95']:.1f} %){deep}", file="results/test3_placebo.json")
     z = ozone["cloud_8_12_km"]
     out[4] = dict(result=ozone["result"], key=f"{z['difference_17']:+.1f} DU against a noise of {z['noise']:.1f} DU ({z['sigma_17']:.1f} sigma)", file="results/test4_ozone.json")
     out[5] = dict(result="NO DATA", key="", file="", waiting=True) if records is None else dict(result=records["result"], key=records["key"], file="results/test5_records.json")
-    gap = orbit is None and hirs is not None and t is not None and last["visible"] < 0.80          # does HIRS have a say?
+    gap = hirs is not None and t is not None and last["visible"] < 0.80          # does HIRS have a say?
     return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone, hirs=hirs if gap else None,
                      capped=gap and hirs["result_corrected"] == "PASS", other=load("extra_avhrr.json"))
 
@@ -93,7 +96,7 @@ def tests():
 def ratios(res, d, moist=None):
     """The factors after the starting odds, by name."""
     f = {}
-    if res[2]["result"] != "FAIL":
+    if res[2]["result"] != "FAIL" and not any(p["groups"] for p in d["before"]["passes"]):          # any cold patch before the test, also a weak one
         m = d["moist"]["ratio"] if d["moist"] else moist
         if m is not None:
             f["moisture of the air (Test 1)"] = m
@@ -109,6 +112,11 @@ def both(f, central_rate, upper_rate):
     c = verdict.step(VISIBLE["central"], INSIDE, central_rate, list(f.items()))
     w = verdict.step(VISIBLE["least"], INSIDE, upper_rate, [(k, verdict.careful(v)) for k, v in f.items()])
     return c, w
+
+
+def seen_less(f, hit):
+    """The central probability with the least favourable chance that such a cloud still shows after two hours, nothing else changed (Addendum 7)."""
+    return verdict.step(VISIBLE["least"], INSIDE, hit["central"], list(f.items()))[0]
 
 
 def one_at_a_time(f, hit):
@@ -268,14 +276,21 @@ def main():
             g = ratios(alt, d)
             (c2, _), (w2, _) = both(g, hit["central"], hit["least"])
             v2 = verdict.scale(c2, w2, {k: x["result"] for k, x in alt.items()})
-            out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, verdict=v2)
+            out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, central_if_seen_less=seen_less(g, hit), verdict=v2)
             out["verdict_with_the_corrected_rule_alone"], out["verdict"] = v, verdict.under_both(v, v2)
+        exact = load("plain_areas.json")
+        if exact:                                   # Test 3 counted word by word (code/plain_areas.py). For information, the verdict does not use it
+            q = exact["test3_word_by_word"]["primary"]
+            (c5, _), (w5, _) = both(f, rate(q), q["upper95"])
+            out["test_3_word_by_word"] = dict(central=c5, least=w5)
         if not d["orbit"]:                          # what the original NOAA-6 file can still do. If it shows enough, HIRS has no say any more
             out["if_the_noaa6_file_shows"] = {}
-            for name, r2 in (("no_cold_cloud", "PASS"), ("a_cold_cloud", "FAIL")):
+            for name, r2, change in (("no_cold_cloud", "PASS", {}), ("a_weaker_cloud", "UNCLEAR", {"moisture of the air (Test 1)": 1.0}), ("a_similar_cloud", "FAIL", {}),
+                                     ("a_cloud_that_closely_matches", "FAIL", {"image before the test (Test 2)": CLOSE})):
                 alt = {**res, 2: {**res[2], "result": r2}}
-                (c3, _), (w3, _) = both(ratios(alt, d), hit["central"], hit["least"])
-                out["if_the_noaa6_file_shows"][name] = dict(test_2=r2, central=c3, least=w3, verdict=verdict.scale(c3, w3, {k: x["result"] for k, x in alt.items()}))
+                g = {**ratios(alt, d), **change}
+                (c3, _), (w3, _) = both(g, hit["central"], hit["least"])
+                out["if_the_noaa6_file_shows"][name] = dict(test_2=r2, central=c3, least=w3, central_if_seen_less=seen_less(g, hit), verdict=verdict.scale(c3, w3, {k: x["result"] for k, x in alt.items()}))
         out.update(one_at_a_time(f, hit))
         depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
         out["reported_only"] = side_views(f, hit, d["placebo"]["loose"], depths, d["wind"])

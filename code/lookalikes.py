@@ -18,7 +18,7 @@ import struct
 import sys
 
 import numpy as np
-from scipy.ndimage import binary_dilation, label
+from scipy.ndimage import binary_dilation, distance_transform_edt, label
 from scipy.spatial import cKDTree
 
 import patches
@@ -35,6 +35,7 @@ TWIN = (5099, 5100)                                 # the two passes that show t
 PLACE = (38.7, 79.0)
 HALF, STEP = (300.0, 200.0), 5.0                    # km, size and cells of the small pictures of figure 5
 SIMILAR = (45.0, 2900.0, 11600.0)                   # K and km2: a similar cloud in the words of Test 2
+COMPANY = 300.0                                     # km2, smallest cold group that counts as a neighbour
 SLANTED = 60.0                                      # degrees
 
 
@@ -94,6 +95,17 @@ def trial_views(job):
     return out
 
 
+def neighbours(o, reg, depth):
+    """How far from the edge of the cloud are the other cold groups of the image? Same grid and same 15 K as in the patch finder."""
+    g = patches.to_grid(o, reg["offset"], reg["north_km"], scene.Terrain())
+    con = patches.surroundings(g["tz"]) - g["tz"]
+    lab, n = label(np.nan_to_num(con, nan=-99) >= patches.EDGE, structure=np.ones((3, 3)))
+    cloud = lab == lab[np.unravel_index(np.nanargmin(np.abs(np.where(lab > 0, con, np.nan) - depth)), con.shape)]
+    far = distance_transform_edt(~cloud) * patches.CELL
+    size = np.bincount(lab.ravel()) * patches.CELL ** 2
+    return sorted(float(far[lab == k].min()) for k in range(1, n + 1) if size[k] >= COMPANY and not cloud[lab == k].any())
+
+
 def picture(job):
     """One cloud: a small picture at 11.5 um around its middle, and its numbers in both channels."""
     path, q, reg = job
@@ -110,10 +122,12 @@ def picture(job):
     shown = np.where(np.isfinite(d), t[ok][np.where(np.isfinite(d), i, 0)], 0).reshape(len(gy), len(gx))
     far = np.where(np.isfinite(x), np.hypot(x, y), 9e9)
     ring = (far > 110) & (far < 220) & np.isfinite(wet)
+    others = neighbours(o, reg, q["depth_k"])
     return np.round(shown * 10).astype(np.uint16), dict(
         orbit=o.orbit, time=(o.start + dt.timedelta(seconds=q["sec"])).strftime("%Y-%m-%dT%H:%M:%S"), clock=(o.start + dt.timedelta(seconds=q["sec"])).strftime("%H:%M"),
         view=q["vza"], depth_k=q["depth_k"], area_km2=q["area_km2"], ring_clear=q["ring_clear"], lat=q["lat"], lon=q["lon"], coldest_k=q["t_min"], surroundings_k=q["t_around"],
-        water_vapour_coldest_k=float(np.nanmin(np.where(far < 60, wet, np.nan))), water_vapour_around_k=float(np.median(wet[ring])))
+        water_vapour_coldest_k=float(np.nanmin(np.where(far < 60, wet, np.nan))), water_vapour_around_k=float(np.median(wet[ring])),
+        other_cold_groups_within_150_km=sum(v < 150 for v in others), nearest_other_cold_group_km=others[0])
 
 
 def real_scene(ends):
@@ -159,6 +173,7 @@ def main():
     count = lambda q: dict(trials=len(q), hits=sum(map(hit, q)), rate=sum(map(hit, q)) / len(q))
     before = next(t for t in T if t["site"] == "S00" and int(t["orbit"]) == 9978)
     out = dict(strict_natural_patches=len(nature), at_least_60k=sum(v >= 60 for v in nature), deepest_natural_k=nature[0], ours_k=ours["depth_k"], deeper_than_ours=sum(v > ours["depth_k"] for v in nature),
+               deeper_with_loose_isolation=sorted((q["depth_k"] for q in P if q["isolated_loose"] == "True" and q["start"][:10] != placebo.TEST_DAY and q["depth_k"] > ours["depth_k"]), reverse=True),
                hits=hits, days_with_hits=len({h["time"][:10] for h in hits}), hits_below_50k=sum(h["depth_k"] < 50 for h in hits), hits_similar_to_ours=sum(h["similar_as_in_test_2"] for h in hits),
                deep_hits=[h for h in hits if h["depth_k"] >= 60], slanted_views=dict(beyond_degrees=SLANTED, **count(slanted)), largest_view=max(seen[int(t["orbit"]), t["site"]][0] for t in counted),
                ground_zero_itself=dict(count(here), loose_hits=sum(map(loose, [t for t in T if t["site"] == "S00" and t["day"] != placebo.TEST_DAY and t["seen"] >= placebo.SEEN and t["clear_loose"] >= placebo.CLEAR]))),
@@ -182,6 +197,8 @@ def main():
     out["twin_km_from_ground_zero"] = float(thir.distance_bearing(*zero, b["lat"], b["lon"])[0])
     out["twin_minutes_between"] = (dt.datetime.fromisoformat(b["time"]) - dt.datetime.fromisoformat(a["time"])).total_seconds() / 60
     best = min(json.load(open(WIND))["heights"], key=lambda q: q["miss_km"])
+    two = [h for h in out["deep_hits"]]
+    out["deep_hits_apart_km"] = float(thir.distance_bearing(two[0]["lat"], two[0]["lon"], two[1]["lat"], two[1]["lon"])[0]) if len(two) == 2 else None
     out["twin_carried_by_the_wind"] = dict(best_top_km=best["top_km"], miss_km=best["miss_km"])
     np.savez_compressed(DER / "lookalike_views.npz", t=np.stack([v[0] for v in views]), x=np.arange(-HALF[0], HALF[0] + 1, STEP), y=np.arange(-HALF[1], HALF[1] + 1, STEP))
     json.dump(out, open(RES / "lookalikes.json", "w"), indent=1)

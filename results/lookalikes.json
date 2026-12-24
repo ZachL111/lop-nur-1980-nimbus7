@@ -4,6 +4,11 @@
  "deepest_natural_k": 70.109,
  "ours_k": 72.8613,
  "deeper_than_ours": 0,
+ "deeper_with_loose_isolation": [
+  96.4188,
+  75.9857,
+  75.4697
+ ],
  "hits": [
   {
    "time": "1979-10-01T04:50:37",
@@ -277,7 +282,9 @@
   "coldest_k": 229.4531,
   "surroundings_k": 302.3144,
   "water_vapour_coldest_k": 228.078125,
-  "water_vapour_around_k": 231.796875
+  "water_vapour_around_k": 231.796875,
+  "other_cold_groups_within_150_km": 0,
+  "nearest_other_cold_group_km": 205.91260281974002
  },
  "twin": [
   {
@@ -294,6 +301,8 @@
    "surroundings_k": 291.6638,
    "water_vapour_coldest_k": 228.859375,
    "water_vapour_around_k": 232.5,
+   "other_cold_groups_within_150_km": 2,
+   "nearest_other_cold_group_km": 58.309518948453004,
    "era5_humidity": 112.84,
    "era5_cloud_cover": 0.844
   },
@@ -311,6 +320,8 @@
    "surroundings_k": 306.7544,
    "water_vapour_coldest_k": 228.078125,
    "water_vapour_around_k": 240.453125,
+   "other_cold_groups_within_150_km": 10,
+   "nearest_other_cold_group_km": 70.71067811865476,
    "era5_humidity": 103.88,
    "era5_cloud_cover": 0.859
   }
@@ -324,6 +335,7 @@
  },
  "twin_km_from_ground_zero": 891.2387620377829,
  "twin_minutes_between": 102.46666666666667,
+ "deep_hits_apart_km": 22.39803295872521,
  "twin_carried_by_the_wind": {
   "best_top_km": 9.5,
   "miss_km": 20.63438620364886

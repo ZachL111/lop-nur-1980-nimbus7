@@ -154,12 +154,14 @@ def main():
              if r["set"] in ("TIROS-N_asc", "NOAA-07_asc") and float(r["seen"]) >= 0.90 and float(r["clear"]) >= 0.80]
     out["trials_in_clear_scenes"], out["trial_area_km2"] = len(areas), float(np.mean(areas))
     out["view_of_the_trials"] = view_of_the_trials()
+    own = [v for k, v in load("extra_avhrr")["sharp"]["by_set"].items() if k.startswith("NOAA-06")]              # October 1980, morning and evening (Addendum 4)
+    out["noaa6_by_itself"] = dict(trials=sum(v["trials"] for v in own), hits=sum(v["hits"] for v in own))
     s = o["two_channel"]
     out["spot_of_the_guide_reads_warmer_by_k"] = s["reading_with_the_spot_of_the_guide"] - s["reading"]
     out["real_area_km2"] = next(a["area_km2"] for a in load("real_case")["areas"] if a["share"] == 0.9)
     rows = list(csv.DictReader(open(ROOT / "data" / "derived" / "moisture_samples.csv")))
     here = json.load(open(ROOT / "data" / "derived" / "moisture_cloud.json"))
-    share = lambda kind: float(np.mean([float(r["cloud_max"]) <= here["cloud_max"] for r in rows if r["kind"] == kind]))
+    share = lambda kind: float(np.mean([float(r["cloud_max"]) <= round(here["cloud_max"], 3) for r in rows if r["kind"] == kind]))          # the list has three decimals
     above = sorted((p for p in here["profile"] if p["km"] > 11), key=lambda p: p["km"])[:2]
     out["moisture"] = dict(highest_of_all=max([here["rh_max"]] + [p["rh_max"] for p in here["path"]]), natural_with_no_more_era5_cloud=share("patch"), clear_with_no_more_era5_cloud=share("clear"),
                            next_levels_above=[dict(km=p["km"], rh_ice=p["rh_ice"]) for p in above])
@@ -171,7 +173,8 @@ def main():
     theirs = {(h["orbit"], h["site"]): h for h in load("recount")["hits"]}
     both = [k for k in ours if k in theirs]
     deepest = max(ours, key=ours.get)
-    out["recount"] = dict(our_hits=len(ours), found_there_too=len(both), found_and_counted_there=sum(theirs[k]["counted"] for k in both), deepest_here_k=ours[deepest],
+    out["recount"] = dict(our_hits=len(ours), found_there_too=len(both), found_and_counted_there=sum(theirs[k]["counted"] for k in both),
+                          deep_in_both=sum(theirs[k]["counted"] and ours[k] >= 60 and theirs[k]["depth_k"] >= 60 for k in both), deepest_here_k=ours[deepest],
                           deepest_there_k=theirs[deepest]["depth_k"] if deepest in theirs else None, ours_from_60k=[[*k, round(v, 1)] for k, v in ours.items() if v >= 60],
                           theirs_from_60k=[[*k, h["depth_k"]] for k, h in theirs.items() if h["depth_k"] >= 60 and h["counted"]])
     v = load("verdict")
