@@ -34,6 +34,8 @@
   "sigma": 1.6956714418016483,
   "miss_km": 37.8258868756574
  },
+ "wind_minus_temperature_km": 1.5349586895228082,
+ "largest_other_fit_km": 7.255454162670248,
  "lowest_air_km": 29.60645538642083,
  "lowest_air_bearing": 288.57385821614355,
  "strip_kelvin": 2.06744384765625,

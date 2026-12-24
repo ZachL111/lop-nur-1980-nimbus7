@@ -172,18 +172,28 @@ def fig_days():
 
 
 def fig_placebo():
-    r = load("test3_placebo.json")
+    """Test 3, or the second estimate with other satellites (Addendum 4) as long as Test 3 has no data."""
     real = load("observation.json")["patch"]
-    P = [q for q in csv.DictReader(open(DER / "patches.csv")) if q["start"][:10] != "1980-10-16"]
+    other = load("extra_avhrr.json")
     f = lambda q, k: float(q[k])
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 2.9), width_ratios=[1, 1.25], layout="constrained")
-    rows = [("strict isolation, clear scene\n(the rule)", r["primary"]), ("  1979", r["by_year"].get("1979")), ("  1980", r["by_year"].get("1980")), ("  1981", r["by_year"].get("1981")),
-            ("loose isolation, clear scene", r["loose"]), ("strict isolation, any sky", r["any_sky"])]
-    if (RES / "extra_avhrr.json").exists():
-        rows.append(("AVHRR on two other\nsatellites", load("extra_avhrr.json")["sharp"]["afternoon"]))
+    if (RES / "test3_placebo.json").exists():
+        r = load("test3_placebo.json")
+        P = [q for q in csv.DictReader(open(DER / "patches.csv")) if q["start"][:10] != "1980-10-16"]
+        rows = [("strict isolation, clear scene\n(the rule)", r["primary"]), ("  1979", r["by_year"].get("1979")), ("  1980", r["by_year"].get("1980")), ("  1981", r["by_year"].get("1981")),
+                ("loose isolation, clear scene", r["loose"]), ("strict isolation, any sky", r["any_sky"]), ("AVHRR on two other\nsatellites", other["sharp"]["afternoon"])]
+        title = "b  Natural patches of three Octobers"
+    else:
+        sets = ("TIROS-N_asc", "NOAA-07_asc")
+        P = [q for q in csv.DictReader(open(DER / "avhrr_patches.csv")) if q["blurred"] == "0" and q["set"] in sets]
+        q = other["sharp"]
+        rows = [("both satellites, strict\nisolation (the rule)", q["afternoon"]), ("  TIROS-N, October 1979", q["by_set"][sets[0]]), ("  NOAA-7, October 1981", q["by_set"][sets[1]]),
+                ("same images, blurred to\nthe resolution of THIR", other["blurred"]["afternoon"]), ("loose isolation", q["afternoon_loose"]), ("any sky", q["afternoon_any_sky"]),
+                ("NOAA-6, evening, 1980", q["by_set"]["NOAA-06_asc"]), ("NOAA-6, morning, 1980", q["by_set"]["NOAA-06_des"])]
+        title = "b  Natural patches in the same images"
     rows = [q for q in rows if q[1]]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 3.0), width_ratios=[1, 1.2], layout="constrained")
     for y, (name, q) in enumerate(rows[::-1]):
-        main = name.startswith("strict isolation, clear")
+        main = y == len(rows) - 1
         col = BLUE if main else "#84b9f3"
         a.plot([100 * q["rate"], 100 * q["upper95"]], [y, y], color=col, lw=2 if main else 1.4)
         a.plot(100 * q["rate"], y, "o", ms=7 if main else 5.5, color=col, mec=PAPER, mew=1)
@@ -197,8 +207,8 @@ def fig_placebo():
     a.text(2.7, len(rows) - 0.1, "pass", ha="right", va="center", fontsize=6.8, color=SOFT)
     a.text(10.3, len(rows) - 0.1, "fail", ha="left", va="center", fontsize=6.8, color=SOFT)
     a.set_xlim(0, max(16, 135 * max(q[1]["upper95"] for q in rows)))
-    a.set_xlabel("imagined tests that a natural patch would fake (%)")
-    a.set_title("a  Hit rate, with its 95 % upper limit")
+    a.set_xlabel("imagined tests that nature would fake (%)")
+    a.set_title("a  Hit rate and its 95 % upper limit")
     for strict, col, size, lab in ((False, "#b6d5f8", 9, "loosely isolated"), (True, BLUE, 13, "strictly isolated")):
         Q = [q for q in P if (q["isolated"] == "True") == strict and q["isolated_loose"] == "True"]
         b.scatter([f(q, "area_km2") / 1000 for q in Q], [f(q, "depth_k") for q in Q], s=size, color=col, edgecolor=PAPER, linewidth=0.4, label=f"{lab} ({len(Q)})")
@@ -210,8 +220,9 @@ def fig_placebo():
     b.set_xlabel("area (thousand km²)")
     b.set_ylabel("colder than surroundings (K)")
     b.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.1)
-    b.set_ylim(28, 80)
-    b.set_title("b  Natural patches of three Octobers")
+    deepest = max([f(q, "depth_k") for q in P if q["isolated_loose"] == "True"] + [real["depth_k"]])
+    b.set_ylim(28, max(80, deepest + 6))
+    b.set_title(title)
     style.save(fig, OUT / "fig5_placebo.png")
 
 

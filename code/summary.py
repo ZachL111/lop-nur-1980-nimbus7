@@ -52,6 +52,8 @@ def main():
     out["within_2_sigma_from"], out["within_2_sigma_to"] = min(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14), max(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14)
     out["worst_12_16"] = max(h[k]["sigma"] for k in h if 12 <= k <= 16)
     out["wind_10.5"] = dict(sigma=h[10.5]["sigma"], miss_km=h[10.5]["miss_km"])
+    out["wind_minus_temperature_km"] = w["best"]["release_km"] - w["height_from_temperature"]["km"]
+    out["largest_other_fit_km"] = max(math.hypot(q["east_km"], q["north_shift_km"]) for q in o["registration_variants"].values())
     low = w["strip"]["low_wind"][0]
     out["lowest_air_km"] = math.hypot(low["east_km"], low["north_km"])
     out["lowest_air_bearing"] = math.degrees(math.atan2(low["east_km"], low["north_km"])) % 360
