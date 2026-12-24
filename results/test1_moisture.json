@@ -1,0 +1,17 @@
+{
+ "rh_max_at_cloud": 59.50234578250542,
+ "threshold": 73.762,
+ "along_path": [
+  68.21967063552057,
+  65.65319457749243,
+  61.21986786744672,
+  60.20541249981684
+ ],
+ "too_dry_for_cirrus": true,
+ "result": "dry",
+ "ratio": 2.499877276520544,
+ "share_of_natural_patches_drier": 0.13636363636363635,
+ "share_of_clear_days_drier": 0.32567049808429116,
+ "era5_cloud_fraction": 0.0078125,
+ "era5_cloud_ice_mg_per_kg": 1.6689300537109375
+}
