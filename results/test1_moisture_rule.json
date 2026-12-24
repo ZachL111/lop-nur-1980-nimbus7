@@ -1,0 +1,36 @@
+{
+ "natural_patches": 484,
+ "ordinary_clear_days": 1566,
+ "measured": true,
+ "threshold_rh_percent": 73.762,
+ "dry": {
+  "share_of_clear_days": 0.5025526483726867,
+  "share_of_natural_patches": 0.20103092783505155,
+  "ratio": 2.499877276520544
+ },
+ "moist": {
+  "share_of_clear_days": 0.49744735162731335,
+  "share_of_natural_patches": 0.7989690721649485,
+  "ratio": 0.6226115239722502
+ },
+ "natural_percentiles_5_20_50_80_95": [
+  39.4495,
+  73.762,
+  101.16,
+  110.474,
+  117.4455
+ ],
+ "clear_percentiles_5_20_50_80_95": [
+  31.8825,
+  49.19,
+  73.55,
+  100.42,
+  113.72749999999999
+ ],
+ "strict_patches": {
+  "n": 84,
+  "median": 94.275,
+  "below_threshold": 20
+ },
+ "separation": 0.711003055634717
+}
