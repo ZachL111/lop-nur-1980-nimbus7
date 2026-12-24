@@ -198,3 +198,14 @@ What was known: everything above. No AVHRR image of October 1979 or October 1981
 - Reported as well: the same images averaged over 14 by 42 km, which is how coarse THIR was at the place of the candidate.
 - Use: it is reported beside Test 3. It does not enter the verdict and cannot replace Test 3. As long as Test 3 has no data, the scorecard also shows the odds with this rate, marked as provisional.
 - Our expectation: 1 to 8 %, a little more than in Test 3, because AVHRR shows smaller clouds.
+
+## Note, 24 December 2026: the position of the cloud was corrected
+
+This changes no rule. It changes a number that the rules use, after the wind test had been read, so it is written down here.
+
+The blind re-analysis placed the cloud 27 km farther east and 7 km farther north than we had. The mistake was ours. Our program lacked three things: the clock that restarts inside every scan line, the slanted view of high ground (near the edge of the view, mountains appear shifted too), and the warmth of sunlit slopes. With them our own program, which shares no code with the re-analysis, agrees with it to 6 km. The timing rule can be checked on the edge of the Earth's disc, which was not used to find it: the scatter there falls from 0.73 to 0.05 samples. The centre in the image moves from 40.17 N 91.29 E to 40.22 N 91.55 E.
+
+- Tests 1, 2 and 4 were run again. Both versions are kept: `results/` holds the corrected one, `results/first/` the first one, made with `LOPNUR_FIRST=1`. No test changes its result.
+- The wind fit gets worse. The best height is still 11 km, now 1.2 sigma from the cloud instead of 0.7. At 9.5 km, the height that the temperature of the cloud suggests, it is 2.5 sigma instead of 1.6. This is a point against the claim and will be reported as one.
+- Test 3 uses the corrected geometry for every pass, the real one included. Apart from the passes known from the start, none of its images has been opened.
+

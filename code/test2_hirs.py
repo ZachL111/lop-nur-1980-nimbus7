@@ -94,7 +94,7 @@ def surroundings(q):
 def pattern():
     """The candidate as THIR saw it: cells of 10 km with the share covered by cloud at 225 K. East and north km from its centre."""
     o = thir.read(ROOT / "data" / "raw" / "Nimbus7-THIRCLDT_1980m1016t053044_o09992_DR6306.TAP")
-    obs = json.load(open(ROOT / "results" / "observation.json"))
+    obs = json.load(open(scene.RESULTS / "observation.json"))
     g = patches.to_grid(o, obs["registration"]["offset"], obs["registration"]["north_km"])
     found, con, bg = patches.find(g)
     c = next(f for f in found if f["isolated"])
@@ -218,7 +218,7 @@ def fetch():
 
 
 def run():
-    obs = json.load(open(ROOT / "results" / "observation.json"))
+    obs = json.load(open(scene.RESULTS / "observation.json"))
     air = t1.SmallAir("19801016")
     steps = t1.upwind_cloud(air, obs)
     s = t2.read("19801016", "des")
@@ -245,7 +245,7 @@ def run():
         found = [c for p in out["passes"] for c in p["rules"][name]["cold_views"]]
         seen = out["passes"][-1]["rules"][name]["seen"]
         out[f"result_{name}"] = "NOT USED" if not works else "FAIL" if any(c["similar"] for c in found) else "PASS" if seen >= NEED and not found else "UNCLEAR"
-    json.dump(out, open(ROOT / "results" / "test2_hirs.json", "w"))
+    json.dump(out, open(scene.RESULTS / "test2_hirs.json", "w"))
     print(json.dumps({**out, "passes": [{k: v for k, v in p.items() if k not in ("cells", "views")} for p in out["passes"]]}, indent=1))
 
 

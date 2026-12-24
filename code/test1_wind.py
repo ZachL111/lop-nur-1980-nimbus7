@@ -17,6 +17,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 import patches
+import scene
 import thir
 import winds
 
@@ -109,7 +110,6 @@ def drift(air, obs, day, start_after=START_AFTER, vertical=True):
 
 def strip(air, obs, day, n=20000, seed=1105):
     """Share of low-level parcels that appear upwind of ground zero, for Test 1c."""
-    import scene
     rng = np.random.default_rng(seed)
     terrain = scene.Terrain()
     ground = float(terrain.at(terrain.raw, np.array([GZ[0]]), np.array([GZ[1]]))[0]) / 1000
@@ -135,7 +135,7 @@ def strip(air, obs, day, n=20000, seed=1105):
 
 
 def run(day):
-    obs = json.load(open(ROOT / "results" / "observation.json"))
+    obs = json.load(open(scene.RESULTS / "observation.json"))
     air = SmallAir(day)
     rows = drift(air, obs, day)
     s = np.array([r["sigma"] for r in rows])
@@ -160,7 +160,7 @@ def run(day):
     c = obs["two_channel"]
     out["height_from_temperature"] = dict(kelvin=c["kelvin"], km=at(c["kelvin"]), low_km=at(c["high95"]), high_km=at(c["low95"]),
                                           coldest_air_k=float(tt[-1]), coldest_air_km=float(zz[-1] / 1000), one_channel_km=at(obs["as_filed"]["t_min"]))
-    path = ROOT / "results" / "test1_wind.json" if day == "19801016" else ROOT / "data" / "external" / f"try_test1_wind_{day}.json"
+    path = scene.RESULTS / "test1_wind.json" if day == "19801016" else ROOT / "data" / "external" / f"try_test1_wind_{day}.json"
     json.dump(out, open(path, "w"), indent=1)
     print("8 to 11 km: best", out["best_height_8_11"], "km,", round(out["best_sigma_8_11"], 2), "sigma; 5 to 18 km: best", out["best_height_5_18"], "km,",
           round(out["best_sigma_5_18"], 2), "sigma; fits:", fits, "does not fit:", no)
@@ -206,7 +206,7 @@ def area(la, lo, share=0.95):
 
 def areas(day):
     from scipy.spatial import ConvexHull
-    obs = json.load(open(ROOT / "results" / "observation.json"))
+    obs = json.load(open(scene.RESULTS / "observation.json"))
     air = SmallAir(day)
     out = dict(rule="95 % of 40,000 parcels; heights even from 7 to 12 km; true positions, before the parallax of the other satellite's view",
                code="test1_wind.upwind_cloud and test1_wind.area give the area for any time and view", times=[])
@@ -225,7 +225,7 @@ def areas(day):
                                  km_from_ground_zero=round(float(thir.distance_bearing(*GZ, *c)[0])),
                                  by_height=[dict(height_km=float(k), lat=round(float(y), 2), lon=round(float(x), 2)) for k, y, x in zip(hs, q[0], q[1])],
                                  outline=[[round(float(a), 2), round(float(b), 2)] for a, b in hull]))
-    path = ROOT / "results" / "test2_search_areas.json" if day == "19801016" else ROOT / "data" / "external" / f"try_areas_{day}.json"
+    path = scene.RESULTS / "test2_search_areas.json" if day == "19801016" else ROOT / "data" / "external" / f"try_areas_{day}.json"
     json.dump(out, open(path, "w"), indent=1)
     for r in out["times"][::4]:
         print(r["time"], "centre", r["centre_lat"], r["centre_lon"], "area", int(r["area_km2"]), "km2,", r["km_from_ground_zero"], "km from ground zero;",

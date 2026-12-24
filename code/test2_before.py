@@ -177,7 +177,7 @@ def one_pass(g, steps, hour, size):
 
 
 def run(day):
-    obs = json.load(open(ROOT / "results" / "observation.json"))
+    obs = json.load(open(scene.RESULTS / "observation.json"))
     air = t1.SmallAir(day)
     s = read(day, "des")
     g = to_grid(s)
@@ -199,7 +199,7 @@ def run(day):
         out["result"] = "PASS"
     else:
         out["result"] = "UNCLEAR"
-    path = ROOT / "results" / "test2_before.json" if day == "19801016" else ROOT / "data" / "external" / f"try_test2_{day}.json"
+    path = scene.RESULTS / "test2_before.json" if day == "19801016" else ROOT / "data" / "external" / f"try_test2_{day}.json"
     json.dump(out, open(path, "w"))
     print(json.dumps({**out, "passes": [{k: v for k, v in p.items() if k != "cells"} for p in out["passes"]]}, indent=1))
 

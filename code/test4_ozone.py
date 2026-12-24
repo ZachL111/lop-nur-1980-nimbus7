@@ -15,6 +15,7 @@ import sys
 import numpy as np
 
 import test1_wind as t1
+import scene
 import thir
 import winds
 
@@ -55,7 +56,7 @@ def make_air():
 
 def at_noon(h_low, h_high, n=20000, seed=17, wind_sd=winds.SD_WIND):
     """Follow parcels from the cloud's true position until local noon of 17 October, when TOMS passed."""
-    obs = json.load(open(ROOT / "results" / "observation.json"))
+    obs = json.load(open(scene.RESULTS / "observation.json"))
     air = t1.SmallAir(None, AIR)
     rng = np.random.default_rng(seed)
     h = rng.uniform(h_low, h_high, n)
@@ -121,7 +122,7 @@ def predict():
         print(name, {k: v for k, v in out[name].items() if not k.startswith("mask")})
     out["expectation"] = ("neutral: averaged over the predicted area the change is below about 1 Dobson unit, and even inside a compact debris "
                           "patch it is a few units, about the size of the weather noise in ozone or less")
-    json.dump(out, open(ROOT / "results" / "test4_prediction.json", "w"))
+    json.dump(out, open(scene.RESULTS / "test4_prediction.json", "w"))
 
 
 URL = "https://acd-ext.gsfc.nasa.gov/anonftp/toms/nimbus7/data/"
@@ -169,7 +170,7 @@ def fetch():
 
 def run():
     f = np.load(ROOT / "data" / "derived" / "toms_october_1980.npz")
-    pred = json.load(open(ROOT / "results" / "test4_prediction.json"))
+    pred = json.load(open(scene.RESULTS / "test4_prediction.json"))
     j0, i0 = f["j"][0], f["i"][0]
     oz = np.where(f["ozone"] > 0, f["ozone"], np.nan).astype(float)
     lat = TLAT[f["j"]]
@@ -220,7 +221,7 @@ def run():
     main_ = out["cloud_8_12_km"]
     out["result"] = "NEUTRAL" if not main_["found"] else "FOUND: TRACE BACK"
     out["ratio"] = 1.0
-    json.dump(out, open(ROOT / "results" / "test4_ozone.json", "w"), indent=1)
+    json.dump(out, open(scene.RESULTS / "test4_ozone.json", "w"), indent=1)
     for k in ("cloud_8_12_km", "higher_12_18_km"):
         print(k, {a: (round(b, 3) if isinstance(b, float) else b) for a, b in out[k].items() if a != "differences"})
         print("   daily differences:", out[k]["differences"])

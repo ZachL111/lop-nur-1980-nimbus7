@@ -16,7 +16,7 @@ from test4_ozone import AIR, IMAGE
 
 
 def main():
-    obs = json.load(open(t2.ROOT / "results" / "observation.json"))
+    obs = json.load(open(t2.scene.RESULTS / "observation.json"))
     s = t2.read("19801016", "asc")
     g = t2.to_grid(s)
     air = t1.SmallAir(None, AIR)
@@ -47,7 +47,7 @@ def main():
                      cold_15K_km2=float((look & (con >= 15)).sum() * 100), clear_sky_median_k=float(np.nanmedian(g["clear"][look])))
         out["passes"].append(q)
         out.setdefault("cells", {})[q["pass_time"]] = [[int(a), int(b)] for a, b in zip(*np.where(area))]
-    json.dump(out, open(t2.ROOT / "results" / "extra_evening.json", "w"))
+    json.dump(out, open(t2.scene.RESULTS / "extra_evening.json", "w"))
     print(json.dumps(out["passes"], indent=1))
 
 

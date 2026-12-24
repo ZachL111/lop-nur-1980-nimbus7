@@ -63,7 +63,8 @@ def to_grid(o, offset=0.0, north_km=0.0, terrain=None):
          "scan": np.where(hit, rows[r][i], -1).astype(int), "sample": np.where(hit, c[i], -1).astype(int),
          "sec": np.where(hit, o.seconds[rows][r][i], np.nan)}
     terrain = terrain or scene.Terrain()
-    g["z"] = terrain.at(terrain.z, GLAT, GLON).astype(np.float32)
+    ground = (GLAT, GLON) if scene.FIRST else terrain.seen(GLAT, GLON, g["vza"], np.nan_to_num(g["az"]))
+    g["z"] = terrain.at(terrain.z, *ground).astype(np.float32)         # height of the ground that the slanted view really meets
     g["tz"] = (g["t"] + LAPSE * np.nan_to_num(g["z"])).astype(np.float32)
     return g
 

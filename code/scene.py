@@ -1,5 +1,12 @@
-"""Geometry of one THIR daytime pass: line jitter, sample positions, view angles, registration to terrain."""
+"""Geometry of one THIR daytime pass: timing of the samples, positions, view angles, registration to terrain.
+
+The first version of this file knew only a line shift measured at the edge of the Earth's disc, and matched the image
+to terrain height as if seen from straight above. The blind re-analysis found three effects that it missed: the clock
+that restarts inside every line, the slanted view of high ground, and the warmth of sunlit slopes. They move the cloud
+by 23 km. With LOPNUR_FIRST=1 the programs use the first version and write to results/first/, so that both can be compared.
+"""
 import json
+import os
 import pathlib
 
 import numpy as np
@@ -10,7 +17,11 @@ import thir
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SAT_HEIGHT = 955.0            # km
 NADIR = 184                   # 11.5 um sample at anchor 46
-STEP = None                   # degrees of scan angle per sample, measured in observe.py
+FRAME = 34                    # places of one telemetry frame (40 ms); the last one holds a copy, so there are 33 real samples
+RISE = 0.64                   # places by which the last sample of a frame runs ahead: 1.2 ms per sample against 40/34 ms per place
+TURN = 1062.5                 # places in one turn of the mirror (1.25 s)
+FIRST = os.environ.get("LOPNUR_FIRST") == "1"
+RESULTS = ROOT / "results" / ("first" if FIRST else "")
 
 
 def daytime(o, lat0=20.0, lat1=62.0):
@@ -46,6 +57,26 @@ def line_shift(t):
     return np.nan_to_num(a), np.nan_to_num(b), left, right
 
 
+def copies(count):
+    """Place (0 to 33) of the copied sample in each line: every 34th count equals the one before it."""
+    same, i = count[:, 1:] == count[:, :-1], np.arange(1, count.shape[1])
+    return np.stack([same[:, i[(i % FRAME) == p] - 1].mean(1) for p in range(FRAME)], 1).argmax(1)
+
+
+def places(o, rows):
+    """Where each sample really lies on the even scale of the file (samples), apart from a constant.
+    Inside a frame the samples run ahead a little more each time. A line can only begin at every second place, while the
+    mirror turns evenly, so each line slips by a multiple of half a place. Both follow from the place of the copies."""
+    i, q = np.arange(368)[None], copies(o.count115[rows]).astype(float)
+    m = (i - q[:, None]) % FRAME
+    ahead = np.where(m == 0, RISE - 1, RISE * (m - 1) / (FRAME - 2))
+    turns = np.round((o.seconds[rows] - o.seconds[rows[0]]) / 1.25)
+    phase = (q + TURN * turns) % FRAME                       # stays the same if the mirror turns evenly
+    mean = np.angle(np.exp(2j * np.pi * phase / FRAME).mean()) * FRAME / (2 * np.pi)
+    slip = (phase - mean + FRAME / 2) % FRAME - FRAME / 2
+    return i + ahead - RISE / 2 - slip[:, None]
+
+
 def angles(ground_range):
     """Scan angle and view zenith angle (degrees) for a ground range in km from the sub-satellite point."""
     c = np.asarray(ground_range) / thir.R_EARTH
@@ -57,13 +88,16 @@ def positions(o, rows, jitter=True, offset=0.0, north_km=0.0):
     """Latitude, longitude, view zenith, bearing to the sub-satellite point for each 11.5 um sample.
     Sample 4k sits at anchor k; between anchors positions follow the great circle, spaced by scan angle.
     offset (samples) and north_km are the registration found by register()."""
-    t = o.t115[rows]
     lat, lon = o.lat[rows], o.lon[rows]
     n = len(rows)
-    ja, jb, _, _ = line_shift(t)
     i = np.arange(368)
-    sh = ja[:, None] + (jb - ja)[:, None] * np.clip((i - 6) / 358.0, 0, 1) if jitter else np.zeros((n, 368))
-    x = i - sh - offset                                              # nominal sample actually seen
+    if not jitter:
+        x = np.zeros((n, 1)) + i - offset
+    elif FIRST:
+        ja, jb, _, _ = line_shift(o.t115[rows])
+        x = i - (ja[:, None] + (jb - ja)[:, None] * np.clip((i - 6) / 358.0, 0, 1)) - offset
+    else:
+        x = places(o, rows) - offset                                 # nominal sample actually seen
     v = thir.unit(lat, lon)                                          # (n, 92, 3)
     rng = thir.distance_bearing(lat[:, 46, None], lon[:, 46, None], lat, lon)[0]
     sgn = np.where(np.arange(92) < 46, -1.0, 1.0)
@@ -91,7 +125,7 @@ class Terrain:
         z = np.load(path or ROOT / "data" / "derived" / "terrain.npz")
         self.lat, self.lon = z["lat"], z["lon"]
         ky, kx = 111.2 * (self.lat[1] - self.lat[0]), 111.2 * np.cos(np.radians(41)) * (self.lon[1] - self.lon[0])
-        s = (sig_ns / ky, sig_ew / kx)
+        s = self.sig = (sig_ns / ky, sig_ew / kx)
         self.raw = z["z"].astype(np.float32)
         self.z = gaussian_filter(self.raw, s)
         self.lake = gaussian_filter(z["lake"].astype(np.float32), s)
@@ -100,14 +134,36 @@ class Terrain:
         y, x = (la - self.lat[0]) / (self.lat[1] - self.lat[0]), (lo - self.lon[0]) / (self.lon[1] - self.lon[0])
         return map_coordinates(grid, [np.nan_to_num(y, nan=-9), np.nan_to_num(x, nan=-9)], order=1, cval=np.nan)
 
+    def seen(self, la, lo, vz, az, rounds=6):
+        """The point where a slanted line of sight meets the ground: high ground is met earlier, on the satellite's side."""
+        t = np.tan(np.radians(np.clip(np.nan_to_num(vz), 0, 78)))
+        z = np.nan_to_num(self.at(self.z, la, lo))
+        for _ in range(rounds):
+            z = 0.5 * z + 0.5 * np.nan_to_num(self.at(self.z, *thir.destination(la, lo, az, z / 1000 * t)))
+        return thir.destination(la, lo, az, z / 1000 * t)
 
-def register(o, rows, terrain, centre=None, radius=650.0, hole=150.0, boot=0, seed=1):
+    def sunlight(self, when):
+        """Extra sunlight on the slopes compared with flat ground, smoothed like the terrain."""
+        g = 2 * np.pi * (when.timetuple().tm_yday - 1 + when.hour / 24) / 365.2422
+        dec = 0.006918 - 0.399912 * np.cos(g) + 0.070257 * np.sin(g) - 0.006758 * np.cos(2 * g) + 0.000907 * np.sin(2 * g)
+        late = 229.18 * (0.000075 + 0.001868 * np.cos(g) - 0.032077 * np.sin(g) - 0.014615 * np.cos(2 * g) - 0.040849 * np.sin(2 * g))
+        p, hour = np.radians(self.lat)[:, None], np.radians((when.hour * 60 + when.minute + when.second / 60 + late) / 4 - 180 + self.lon[None])
+        up = np.sin(p) * np.sin(dec) + np.cos(p) * np.cos(dec) * np.cos(hour)
+        north = np.cos(p) * np.sin(dec) - np.sin(p) * np.cos(dec) * np.cos(hour)
+        east = -np.cos(dec) * np.sin(hour)
+        ky, kx = 111.2 * (self.lat[1] - self.lat[0]), 111.2 * (self.lon[1] - self.lon[0])
+        zy, zx = np.gradient(self.raw / 1000.0, axis=0) / ky, np.gradient(self.raw / 1000.0, axis=1) / (kx * np.cos(p))
+        f = (up - zx * east - zy * north) / np.sqrt(1 + zx ** 2 + zy ** 2) - up
+        return gaussian_filter(f.astype(np.float32), self.sig)
+
+
+def register(o, rows, terrain, centre=None, radius=650.0, hole=150.0, boot=0, seed=1, views=(0.0, 90.0), sunlit=True):
     """Find the constant offset along the scan (samples) and along the track (km) that best lines the pass up with
-    elevation and lakes. With a centre, only samples between hole and radius km of it are used; without, all land
-    between 34 and 48 N, 76 and 112 E. Errors come from resampling blocks of the image."""
+    elevation, lakes and sunlit slopes. With a centre, only samples between hole and radius km of it are used; without, all land
+    between 34 and 48 N, 76 and 112 E. views limits the view zenith angle. Errors come from resampling blocks of the image."""
     t = o.t115[rows]
     la, lo, vz, _, _ = positions(o, rows)
-    use = np.isfinite(t) & np.isfinite(la) & (vz < 75.5) & (t > 200)
+    use = np.isfinite(t) & np.isfinite(la) & (vz < 75.5) & (t > 200) & (vz >= views[0]) & (vz <= views[1])
     if centre is not None:
         dc = thir.distance_bearing(centre[0], centre[1], la, lo)[0]
         use &= (dc < radius) & (dc > hole)
@@ -127,12 +183,20 @@ def register(o, rows, terrain, centre=None, radius=650.0, hole=150.0, boot=0, se
         return np.where(u, a - gaussian_filter(np.where(u, a, 0), s) / w, 0)[u]
 
     y = highpass(np.nan_to_num(tb))
-    es, ns = np.arange(-1.0, 2.01, 0.25), np.arange(-20, 21, 5.0)
-    X = np.empty((len(ns), len(es), len(y), 2), np.float32)
+    if FIRST:
+        es, ns, maps = np.arange(-1.0, 2.01, 0.25), np.arange(-20, 21, 5.0), (terrain.z, terrain.lake)
+    else:
+        es, ns, maps = np.arange(-1.5, 2.51, 0.25), np.arange(-15, 31, 5.0), (terrain.z, terrain.lake)
+        if sunlit:
+            maps += (1000 * terrain.sunlight(o.when(rows[len(rows) // 2])),)
+    X = np.empty((len(ns), len(es), len(y), len(maps)), np.float32)
     for j, e in enumerate(es):
-        a, b, _, _, _ = positions(o, rows, offset=e)
+        a, b, v, z, _ = positions(o, rows, offset=e)
         for i, n in enumerate(ns):
-            X[i, j] = np.stack([highpass(np.nan_to_num(terrain.at(g, a[sl] + n / 111.2, b[sl]))) for g in (terrain.z, terrain.lake)], 1)
+            p, q = a[sl] + n / 111.2, b[sl]
+            if not FIRST:
+                p, q = terrain.seen(p, q, v[sl], z[sl])
+            X[i, j] = np.stack([highpass(np.nan_to_num(terrain.at(g, p, q))) for g in maps], 1)
     block = (np.where(u)[0] // 15) * 100 + np.where(u)[1] // 6
     ids, inv = np.unique(block, return_inverse=True)
     parts = [np.where(inv == b)[0] for b in range(len(ids))]
@@ -142,7 +206,7 @@ def register(o, rows, terrain, centre=None, radius=650.0, hole=150.0, boot=0, se
 
     def peak(w):
         A, b = np.tensordot(w, xx, 1), np.tensordot(w, xy, 1)
-        r2 = (np.linalg.solve(A + 1e-6 * np.eye(2), b[..., None])[..., 0] * b).sum(-1) / (w @ yy)
+        r2 = (np.linalg.solve(A + 1e-6 * np.eye(len(maps)), b[..., None])[..., 0] * b).sum(-1) / (w @ yy)
         i, j = np.unravel_index(r2.argmax(), r2.shape)
         f = lambda v, k: 0.0 if k in (0, len(v) - 1) else 0.5 * (v[k - 1] - v[k + 1]) / (v[k - 1] - 2 * v[k] + v[k + 1])
         return es[j] + 0.25 * f(r2[i], j), ns[i] + 5 * f(r2[:, j], i), r2.max(), j in (0, len(es) - 1) or i in (0, len(ns) - 1)

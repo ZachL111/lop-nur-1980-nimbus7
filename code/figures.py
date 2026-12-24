@@ -179,6 +179,8 @@ def fig_placebo():
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 2.9), width_ratios=[1, 1.25], layout="constrained")
     rows = [("strict isolation, clear scene\n(the rule)", r["primary"]), ("  1979", r["by_year"].get("1979")), ("  1980", r["by_year"].get("1980")), ("  1981", r["by_year"].get("1981")),
             ("loose isolation, clear scene", r["loose"]), ("strict isolation, any sky", r["any_sky"])]
+    if (RES / "extra_avhrr.json").exists():
+        rows.append(("AVHRR on two other\nsatellites", load("extra_avhrr.json")["sharp"]["afternoon"]))
     rows = [q for q in rows if q[1]]
     for y, (name, q) in enumerate(rows[::-1]):
         main = name.startswith("strict isolation, clear")
@@ -186,15 +188,15 @@ def fig_placebo():
         a.plot([100 * q["rate"], 100 * q["upper95"]], [y, y], color=col, lw=2 if main else 1.4)
         a.plot(100 * q["rate"], y, "o", ms=7 if main else 5.5, color=col, mec=PAPER, mew=1)
         a.plot(100 * q["upper95"], y, "|", ms=7, mew=1.5, color=col)
-        a.annotate(f"{q['hits']} of {q['trials']}", (100 * q["upper95"], y), xytext=(6, 0), textcoords="offset points", va="center", fontsize=6.8, color=SOFT)
+        a.annotate(f"{q['hits']} of {q['trials']}", (1, y), xycoords=("axes fraction", "data"), xytext=(0, 0), textcoords="offset points", ha="right", va="center", fontsize=6.8, color=INK)
     a.set_yticks(range(len(rows)), [q[0] for q in rows[::-1]])
     a.tick_params(axis="y", length=0, labelcolor=INK)
     a.axvline(3, color=SOFT, lw=0.8)
     a.axvline(10, color=SOFT, lw=0.8)
-    a.set_ylim(-0.6, len(rows) - 0.1)
-    a.text(3, len(rows) - 0.3, "pass", ha="right", va="center", fontsize=6.8, color=SOFT)
-    a.text(10, len(rows) - 0.3, "fail", ha="left", va="center", fontsize=6.8, color=SOFT)
-    a.set_xlim(0, max(16, 118 * max(q[1]["upper95"] for q in rows)))
+    a.set_ylim(-0.6, len(rows) + 0.15)
+    a.text(2.7, len(rows) - 0.1, "pass", ha="right", va="center", fontsize=6.8, color=SOFT)
+    a.text(10.3, len(rows) - 0.1, "fail", ha="left", va="center", fontsize=6.8, color=SOFT)
+    a.set_xlim(0, max(16, 135 * max(q[1]["upper95"] for q in rows)))
     a.set_xlabel("imagined tests that a natural patch would fake (%)")
     a.set_title("a  Hit rate, with its 95 % upper limit")
     for strict, col, size, lab in ((False, "#b6d5f8", 9, "loosely isolated"), (True, BLUE, 13, "strictly isolated")):
@@ -207,7 +209,7 @@ def fig_placebo():
     b.minorticks_off()
     b.set_xlabel("area (thousand km²)")
     b.set_ylabel("colder than surroundings (K)")
-    b.legend(loc="lower right", handletextpad=0.2, borderaxespad=0.1)
+    b.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.1)
     b.set_ylim(28, 80)
     b.set_title("b  Natural patches of three Octobers")
     style.save(fig, OUT / "fig5_placebo.png")
@@ -232,14 +234,22 @@ def fig_before():
         ax.contour(patches.GLON, patches.GLAT, m, [0.5], colors=ORANGE, linewidths=1.3)
         mark_zero(ax, label=False)
         ax.plot(obs["centre_lon"], obs["centre_lat"], "o", ms=5, mfc="none", mec=INK, mew=1.1)
-        gap = (q["minutes_before_test"])
-        ax.set_title(f"{name}  {q['pass_time']} UTC, {int(gap // 60)} h {int(gap % 60):02d} min before the test")
-        ax.text(0.02, 0.03, f"{100 * q['seen']:.0f} % of the outlined area seen", transform=ax.transAxes, fontsize=7.5, path_effects=style.halo())
-    axs[0].annotate("search area", (86.3, 42.75), xytext=(-2, 14), textcoords="offset points", fontsize=7.5, ha="center", path_effects=style.halo())
-    axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(12, -24), textcoords="offset points", fontsize=7, path_effects=style.halo(),
-                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.7))
-    axs[1].annotate("not in the\nfile for\nthis pass", (92.6, 42.6), fontsize=7, color=SOFT, ha="center", va="center")
-    axs[0].annotate("not in the\nfile for\nthis pass", (86.0, 39.6), fontsize=7, color=SOFT, ha="center", va="center")
+        gap = round(q["minutes_before_test"])
+        ax.set_title(f"{name}  {q['pass_time']} UTC, {gap // 60} h {gap % 60:02d} min before the test")
+        ax.text(0.016, 0.03, f"AVHRR shows {100 * q['seen']:.0f} % of the outlined area", transform=ax.transAxes, fontsize=7, zorder=8,
+                bbox=dict(boxstyle="round,pad=0.25", facecolor=PAPER, edgecolor="none", alpha=0.92))
+    # the second instrument: every HIRS view of the same pass is a circle
+    z = np.load(DER / "noaa6_hirs_19801016.npz")
+    for ax, k in zip(axs, (0, 1)):
+        la, lo, t = z[f"lat_{k}"], z[f"lon_{k}"], z[f"t_{k}"]
+        m = np.isfinite(t) & (la > 38.6) & (la < 44.0) & (lo > 84.5) & (lo < 94.5)
+        ax.scatter(lo[m], la[m], c=t[m], s=17, cmap=COLD, vmin=228, vmax=304, edgecolor=INK, linewidth=0.5, zorder=4)
+    axs[0].text(87.4, 42.25, "search area", fontsize=7.5, ha="center")
+    axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(92.75, 39.35), textcoords="data", fontsize=7, ha="center", va="center",
+                    path_effects=style.halo(), arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkB=3))
+    axs[1].annotate("not in the AVHRR\nfile for this pass", (92.85, 41.15), fontsize=7, color=SOFT, ha="center", va="center")
+    axs[0].annotate("not in the AVHRR\nfile for this pass", (86.3, 40.2), fontsize=7, color=SOFT, ha="center", va="center")
+    axs[1].annotate("views of HIRS", (92.02, 42.55), xytext=(93.25, 42.0), textcoords="data", fontsize=7, ha="center", va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=3.5))
     bar = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.012, aspect=28)
     bar.set_label("temperature at 11 µm (K)")
     bar.outline.set_visible(False)
