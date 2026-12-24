@@ -265,9 +265,9 @@ def fig_before():
     axs[0].text(87.4, 42.25, "search area", fontsize=7.5, ha="center")
     axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(92.75, 39.35), textcoords="data", fontsize=7, ha="center", va="center",
                     path_effects=style.halo(), arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkB=3))
-    axs[1].annotate("not in the AVHRR\nfile for this pass", (92.85, 41.15), fontsize=7, color=SOFT, ha="center", va="center")
+    axs[1].annotate("not in the AVHRR\nfile for this pass", (92.9, 41.42), fontsize=7, color=SOFT, ha="center", va="center")
     axs[0].annotate("not in the AVHRR\nfile for this pass", (86.3, 40.2), fontsize=7, color=SOFT, ha="center", va="center")
-    axs[1].annotate("views of HIRS", (92.02, 42.55), xytext=(93.25, 42.0), textcoords="data", fontsize=7, ha="center", va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=3.5))
+    axs[1].annotate("views\nof HIRS", (92.43, 43.25), xytext=(93.6, 43.12), textcoords="data", fontsize=7, ha="center", va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=3.5))
     bar = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.012, aspect=28)
     bar.set_label("temperature at 11 µm (K)")
     bar.outline.set_visible(False)

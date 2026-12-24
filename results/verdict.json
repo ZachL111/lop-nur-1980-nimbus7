@@ -176,18 +176,36 @@
    }
   },
   "range": {
-   "low": 0.35887913507191843,
-   "low_is": "four_tests_looked_at, least",
-   "high": 0.9891926942613206,
-   "high_is": "air dry, central",
-   "choices": 24
+   "central": {
+    "low": 0.8234028344587074,
+    "low_is": "loose_isolation",
+    "high": 0.9891926942613206,
+    "high_is": "air dry",
+    "choices": 14
+   },
+   "least": {
+    "low": 0.35887913507191843,
+    "low_is": "four_tests_looked_at",
+    "high": 0.8286776753341283,
+    "high_is": "air dry",
+    "choices": 8
+   }
   },
   "two_at_once": {
-   "low": 0.12482924676066792,
-   "low_is": "four_tests_looked_at and rate_scaled_at_equal_sharpness, least",
-   "high": 0.9974298820418662,
-   "high_is": "air dry and depth_counted, central",
-   "pairs": 58
+   "central": {
+    "low": 0.5382451375078817,
+    "low_is": "loose_isolation and four_tests_looked_at",
+    "high": 0.9974298820418662,
+    "high_is": "air dry and depth_counted",
+    "choices": 41
+   },
+   "least": {
+    "low": 0.12482924676066792,
+    "low_is": "four_tests_looked_at and rate_scaled_at_equal_sharpness",
+    "high": 0.8825955359942967,
+    "high_is": "air dry and place_at_the_height_of_its_temperature",
+    "choices": 17
+   }
   },
   "hirs_rule_as_written": {
    "central": 0.2817492484018921,

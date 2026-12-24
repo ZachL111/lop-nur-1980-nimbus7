@@ -175,32 +175,40 @@ def side_views(f, hit, loose, depths, wind, density=None, blurred=None):
     return out
 
 
-def range_of(p):
-    """Lowest and highest probability among the choices that can be defended: every row of the odds, one input at a time, and the views beside them."""
-    v = {"central": p["central"], "least favourable": p["least"]}
-    v.update({f"air {r['air']}, {k}": r[k] for r in p["rows"] for k in ("central", "least")})
-    v.update({f"{k} at its least favourable": q["probability"] for k, q in p["one_at_a_time"].items()})
-    v.update({f"{k}, {a}": q[a] for k, q in p["reported_only"].items() for a in ("central", "least") if a in q})
+def lowest_and_highest(v):
     a, b = min(v, key=v.get), max(v, key=v.get)
     return dict(low=v[a], low_is=a, high=v[b], high_is=b, choices=len(v))
 
 
+def range_of(p):
+    """Lowest and highest probability if one of the choices that can be defended is changed: the moisture of the air, one input of the odds,
+    or one of the views beside them. Once from the central value and once from the least favourable one."""
+    out = {}
+    for k in ("central", "least"):
+        v = {"nothing changed": p[k], **{f"air {r['air']}": r[k] for r in p["rows"] if r["air"] != "not counted"}}
+        v.update({a: q[k] for a, q in p["reported_only"].items() if k in q})
+        if k == "central":
+            v.update({f"{a}, at its least favourable": q["probability"] for a, q in p["one_at_a_time"].items()})
+        out[k] = lowest_and_highest(v)
+    return out
+
+
 def two_choices_at_once(p):
-    """Lowest and highest probability if two of the choices beside the odds hold together. Each of them multiplies the odds. Two choices
-    about the same input are never combined."""
+    """The same if two of the choices hold together. Each of them multiplies the odds. Two choices about the same input are never combined."""
     def odds(x):
         return x / (1 - x)
     views = {f"air {r['air']}": ("air", r) for r in p["rows"] if r["air"] != "not counted"}
     views.update({k: ("rate" if "rate" in k or "isolation" in k else k, q) for k, q in p["reported_only"].items()})
     views["chance to be seen 0.1"] = ("seen", dict(central=p["one_at_a_time"]["chance that such a cloud still shows after two hours"]["probability"]))   # the other column has it anyway
-    v = {}
-    for (a, (i, q)), (b, (j, r)) in itertools.combinations(views.items(), 2):
-        for k in ("central", "least"):
+    out = {}
+    for k in ("central", "least"):
+        v = {}
+        for (a, (i, q)), (b, (j, r)) in itertools.combinations(views.items(), 2):
             if i != j and k in q and k in r:
                 o = odds(q[k]) * odds(r[k]) / odds(p[k])
-                v[f"{a} and {b}, {k}"] = o / (1 + o)
-    a, b = min(v, key=v.get), max(v, key=v.get)
-    return dict(low=v[a], low_is=a, high=v[b], high_is=b, pairs=len(v))
+                v[f"{a} and {b}"] = o / (1 + o)
+        out[k] = lowest_and_highest(v)
+    return out
 
 
 def main():

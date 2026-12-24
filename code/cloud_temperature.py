@@ -176,14 +176,17 @@ def artificial(o, planck, cover, line, sample, w_of, planned):
 
 
 def crossing(level, curve):
-    """True temperature at which a percentile of the readings passes the reading of the real cloud."""
+    """True temperature at which a percentile of the readings passes the reading of the real cloud. None if it does not do so among the
+    artificial clouds that were tried: then the method finds no limit on that side."""
     k = np.arange(TRUE_K[0], TRUE_K[-1] + 0.05, 0.1)
     d = np.interp(k, TRUE_K, curve) - level
     i = np.where(d >= 0)[0]
-    return float(k[i[0]]) if len(i) else float(k[-1])
+    return float(k[i[0]]) if len(i) and i[0] > 0 else None
 
 
 def measure(o, scan, sample):
+    """The temperature of the top and how sure it is. low and high hold two thirds of the cases. With 97.5 % confidence the top is no warmer
+    than high95: of artificial clouds that warm, only one in forty reads as cold as the real one. low95 would be the same on the cold side."""
     planck = Planck(o)
     cost, windows = measure_spot(o, planck)
     best = min(cost, key=cost.get)

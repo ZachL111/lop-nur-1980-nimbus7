@@ -1,4 +1,4 @@
-"""Compare every number in the paper and the README with the computed results, and with tables that say what it means.
+"""Compare the numbers in the paper and the README with the computed results, and with tables that say what they mean.
 
     python tools/check_numbers.py        exit code 0 only if there is nothing wrong
 
@@ -11,21 +11,29 @@ and a number that no program computed                #f("200", "upi17")      fro
                                                      #f("0.04", "code")      fixed in a program
 In the README the same marks are comments behind the number: <!--v test1_wind/best/miss_km digits=0 scale=1--> and <!--f rules-->.
 
-Three tables hold what the text says. A row that the text does not use is an error too.
+Four tables hold what the running text says. A row that the text does not use is an error too.
     paper/computed_numbers.csv    every use of a computed number: the result it stands for, how it is rounded, and the words on both sides
                                   of it, with {} for the number. So a wrong unit, or a right number in the place of another, is noticed.
     paper/stated_numbers.csv      every number that we did not compute: its source, the words on both sides, what it is and where it stands.
                                   For our own files that place is a sentence, which must be there word for word and hold the number. For a
                                   source from outside it is the page or table where a person can look it up.
-    paper/stated_words.csv        every number word (two to twelve, half, twice, third and so on), every month with its year and every test
-                                  number: the words around it, how often they stand in the text, and where they come from. Results and
-                                  sentences of our own files are looked up.
-Any other digit or number word in the paper or the README is reported as unmarked. In REVIEW.md, which also quotes numbers of others, only
-our own present results are marked, and only their values are compared. The finished PDF must contain every marked number.
+    paper/stated_words.csv        every number word (two to twelve, half, twice, third and so on), every month with its year, every test
+                                  number and the verdict: the words around it, how often they stand in the text, and where they come from.
+                                  Results and sentences of our own files are looked up.
+    paper/stated_names.csv        names that hold a digit, such as NOAA-6, and how often each stands in the text.
+Any other digit or number word in the running text is reported as unmarked. Beyond the running text:
+    the title in the paper must be the one in CITATION.cff,
+    every reference must be, letter by letter, the one that tools/check_refs.py has checked and found good,
+    the results in the README's table of tests must be those of results/scorecard.csv,
+    every file named in the documents must exist, and the finished PDF must contain every marked number.
+In REVIEW.md, which also quotes numbers of others, only our own present results are marked, and only their values are compared.
 
-What this program cannot do: read the sources from outside, or tell whether the words in the tables are the right ones. People have to read
-those. tools/test_checker.py plants errors in a copy of the text and looks whether they are noticed.
+What this program cannot do: read the sources from outside; tell whether the words in the tables are the right ones; judge whether a sentence
+is true ("could" for "could not" goes through, and so does a sentence that is taken out); see whether a sentence points to the right source,
+table or figure, or whether the heads of a table fit. People have to read for that. tools/test_checker.py plants errors in a copy of the
+text and shows which of them are noticed, and some that are not.
 """
+import collections
 import csv
 import json
 import pathlib
@@ -47,6 +55,8 @@ SPOKEN = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|t
                     r"|one (?:hour|day|month|year|minute|second|half|third|quarter|tenth))\b"
                     r"|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:19|20)\d\d\b"
                     r"|\bTests? \d(?:(?:, \d)* (?:and|to) \d)?", re.I)
+NAMED = re.compile(r"Nimbus \d|NOAA-\d+|GMS-\d|Vela \d{4}|Apollo \d|ERA5|Opus \d(?:\.\d)?|CC BY \d\.\d|AVHRR/\d|HIRS/\d|Python \d\.\d+(?:\.\d+)?|Addendum \d|CO2")
+FILES = re.compile(r"(?<![\w/.])(?:code|tools|paper|results|data|review|figures)/[\w./-]*\w|\b[A-Z][A-Z]+\.md\b|\b(?:rebuild\.sh|LICENSE-text\.txt|LICENSE|CITATION\.cff|requirements[\w-]*\.txt)\b")
 SIDE = 60                                                   # characters of the text that are looked at on each side of a number
 cache = {}
 
@@ -161,7 +171,9 @@ def check_words(where, text, rows, used):
         if head.startswith("results/"):
             v = lookup(head[len("results/"):])
             v = len(v) if isinstance(v, (list, dict)) else v
-            if v not in [VALUE[w] for w in re.findall(r"[a-z]+", r["phrase"].lower()) if w in VALUE]:
+            if isinstance(v, str) and not r["phrase"].lower().endswith(" " + v.lower()):
+                wrong.append(f"{name}: the result is {v}")
+            elif not isinstance(v, str) and v not in [VALUE[w] for w in re.findall(r"[a-z]+", r["phrase"].lower()) if w in VALUE]:
                 wrong.append(f"{name}: the result is {v}")
         elif head.endswith((".md", ".py")):
             if not stands_in(rest, head):
@@ -175,6 +187,41 @@ def check_words(where, text, rows, used):
         if not any(a <= m.start() and m.end() <= b for a, b in covered):
             free.append(f"{where}, unmarked word {m.group()!r} in: ...{text[max(0, m.start() - 45):m.end() + 45]}...")
     return wrong, free, n
+
+
+def check_names(where, text, rows, used):
+    """Names that hold a digit: each must stand in the text as often as the table says."""
+    wrong, there = [], collections.Counter(NAMED.findall(text))
+    for i, r in enumerate(rows):
+        if r["text"] == where:
+            used.add(i)
+            n = there.pop(r["name"], 0)
+            if n != int(r["times"]):
+                wrong.append(f"stated_names.csv, {where}, {r['name']}: stands in the text {n} times, not {r['times']}")
+    return wrong + [f"{where}: {n} is not in stated_names.csv" for n in there]
+
+
+def check_the_rest(readme):
+    """What lies outside the running text: the title, the reference list, the README's table of tests, and the names of files."""
+    wrong = []
+    title = json.load(open(ROOT / "paper" / "meta.json"))["title"]
+    if f'title: "{title}"' not in (ROOT / "CITATION.cff").read_text():
+        wrong.append(f"the title of the paper is not the one in CITATION.cff: {title}")
+    seen = {r["key"]: r for r in read("references_checked")}
+    for key, text, url in re.findall(r'\(key: "([^"]+)", text: \[(.*?)\], url: "([^"]+)"\)', (ROOT / "paper" / "refs.typ").read_text()):
+        r = seen.get(key)
+        if r is None or (r["our_text"], r["link"]) != (text, url):
+            wrong.append(f"reference {key} is not the one that was checked: run tools/check_refs.py {key}")
+        elif r["result"] != "good":
+            wrong.append(f"reference {key}: {r['result']}")
+    for r in csv.DictReader(open(ROOT / "results" / "scorecard.csv", newline="")):
+        m, first = re.search(rf"(?m)^\| {r['test']}\. [^|]*\| ([^|]*) \|", readme), r["result with the rule exactly as first written, if it differs"]
+        if not m or not re.match(re.escape(r["result"]) + (rf", or {first}\b" if first else r"$"), m[1]):
+            wrong.append(f"README, test {r['test']}: the table says {m and m[1]!r}, the scorecard {r['result']!r}" + (f" and {first!r} as first written" if first else ""))
+    for f in ("README.md", "REVIEW.md", "DECISIONS.md", "PREDICTIONS.md", "data/README.md", "paper/paper.typ"):
+        text = re.sub(r'<!--.*?-->|#[vf]\([^)]*\)', "", (ROOT / f).read_text())
+        wrong += [f"{f} names a file that does not exist: {n}" for n in sorted(set(FILES.findall(text))) if not (ROOT / n).exists() and not (ROOT / "data" / n).exists()]
+    return wrong
 
 
 def texts():
@@ -195,8 +242,8 @@ def marks(where, text):
 
 def main():
     pdf, review = ROOT / "paper" / "paper.pdf", ROOT / "REVIEW.md"
-    computed_rows, stated_rows, word_rows = read("computed_numbers"), read("stated_numbers"), read("stated_words")
-    used_c, used_s, used_w = set(), set(), set()
+    computed_rows, stated_rows, word_rows, name_rows = (read(n) for n in ("computed_numbers", "stated_numbers", "stated_words", "stated_names"))
+    used_c, used_s, used_w, used_n = set(), set(), set(), set()
     wrong, loose, computed, cited, spoken = check_stated(stated_rows), [], [], [], 0
     body, readme = texts()
 
@@ -216,13 +263,14 @@ def main():
             if not good:
                 wrong.append(f"{where}: {kind}_numbers.csv has no row for {shown} from {source} {rounding(opt, sep)} in: ...{a}{shown}{b}...")
         e, free, n = check_words(where, flat(text), word_rows, used_w)
-        wrong, loose, spoken = wrong + e, loose + free, spoken + n
+        wrong, loose, spoken = wrong + e + check_names(where, flat(text), name_rows, used_n), loose + free, spoken + n
+    wrong += check_the_rest(readme)
     for t, path, opt in R.findall(review.read_text()) if review.exists() else []:      # our own present results in REVIEW.md
         computed.append(("REVIEW", t))
         e = compare(t, path, **options(opt, "="))
         if e:
             wrong.append(f"REVIEW: {e}")
-    for name, rows, used in (("computed_numbers", computed_rows, used_c), ("stated_numbers", stated_rows, used_s), ("stated_words", word_rows, used_w)):
+    for name, rows, used in (("computed_numbers", computed_rows, used_c), ("stated_numbers", stated_rows, used_s), ("stated_words", word_rows, used_w), ("stated_names", name_rows, used_n)):
         wrong += [f"{name}.csv: the text does not use the row {' | '.join(list(r.values())[:4])}" for i, r in enumerate(rows) if i not in used]
 
     # references

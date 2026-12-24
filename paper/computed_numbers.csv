@@ -12,9 +12,10 @@ paper,verdict/provisional/central,scale 100," we had seen its data, it is {} % (
 paper,verdict/provisional/least,scale 100, % ({} %). This looks more certain than 
 paper,verdict/provisional/central,scale 100, the {} % becomes 
 paper,summary/if_the_main_assumption_is_worse,scale 100, % becomes {} %. Other choices that can be 
-paper,verdict/provisional/range/low,scale 100," made one at a time, give {} to "
-paper,verdict/provisional/range/high,scale 100," to {} %, two at a time as little as "
-paper,verdict/provisional/two_at_once/low,scale 100," %, two at a time as little as {} %. Our verdict is: undetermined. "
+paper,verdict/provisional/range/central/low,scale 100," can be defended take it down to {} %, two of them together to "
+paper,verdict/provisional/two_at_once/central/low,scale 100," %, two of them together to {} % ("
+paper,verdict/provisional/range/least/low,scale 100, % ({} and 
+paper,verdict/provisional/two_at_once/least/low,scale 100, and {} % with the least favourable 
 paper,"test5_records/km_from_the_place_used/ISC Bulletin, event 637150",," readings, lies {} km to the north-east of it, and "
 paper,test5_records/other_air_bursts/count,," of it, and none of the {} other air bursts in Gupta's list "
 paper,test5_records/other_air_bursts/nearest_to_the_isc_place_km,, in Gupta's list is closer than {} km to that point. The Los Alamos 
@@ -41,9 +42,8 @@ paper,observation/corrected/parallax_km_per_km,, the satellite. Here the shift i
 paper,observation/as_filed/t_min,," so even the coldest reading, {} K, is warmer than the cloud. The "
 paper,observation/two_channel/kelvin,," of known temperature. It gives {} K for our cloud, with a wide "
 paper,observation/two_channel/low,," our cloud, with a wide range: {} to "
-paper,observation/two_channel/high,," to {} K holds two thirds of the cases, "
-paper,observation/two_channel/low95,," two thirds of the cases, and {} to "
-paper,observation/two_channel/high95,, to {} K holds 
+paper,observation/two_channel/high,, to {} K holds two thirds of the cases. 
+paper,observation/two_channel/high95,, the top was no warmer than {} K. At the same confidence the 
 paper,summary/spot_of_the_guide_reads_warmer_by_k,," less well, the method would read {} K more. In ERA"
 paper,observation/two_channel/kelvin,, the air above that place has {} K at 
 paper,test1_wind/height_from_temperature/km,, K at {} km. From there up to about 
@@ -167,10 +167,15 @@ paper,verdict/provisional/hirs_rule_as_written/least,scale 100, % with the centr
 paper,verdict/provisional/central,scale 100, limit the probability is {} % and 
 paper,verdict/provisional/least,scale 100, % and {} %. The second pair looks more 
 paper,verdict/provisional/central,scale 100,", the {} % becomes "
-paper,summary/if_the_main_assumption_is_worse,scale 100," % becomes {} %. Apart from the rule for HIRS, "
-paper,verdict/provisional/range/low,scale 100," one at a time, they reach from {} to "
-paper,verdict/provisional/range/high,scale 100, to {} %. The two worst at once give 
-paper,verdict/provisional/two_at_once/low,scale 100, %. The two worst at once give {} %. The likeliest change may be 
+paper,summary/if_the_main_assumption_is_worse,scale 100, % becomes {} %. The table gives other choices 
+paper,verdict/provisional/central,scale 100," one at a time, they move the {} % to between "
+paper,verdict/provisional/range/central/low,scale 100, % to between {} and 
+paper,verdict/provisional/range/central/high,scale 100," and {} %, and the "
+paper,verdict/provisional/least,scale 100," %, and the {} % to between "
+paper,verdict/provisional/range/least/low,scale 100, % to between {} and 
+paper,verdict/provisional/range/least/high,scale 100, and {} %. The two worst together give 
+paper,verdict/provisional/two_at_once/central/low,scale 100, %. The two worst together give {} and 
+paper,verdict/provisional/two_at_once/least/low,scale 100, and {} %. The likeliest change may be 
 paper,verdict/provisional/rows/1/central,scale 100, and then the pair would be {} % and 
 paper,verdict/provisional/rows/1/least,scale 100, % and {} %. #figure( table(columns: (
 paper,verdict/provisional/hirs_rule_as_written/central,scale 100," fails by the rule for HIRS) , {} % , "
@@ -212,10 +217,15 @@ README,verdict/provisional/least,scale 100, % {} % The faulty rule is for a
 README,verdict/visible/central,scale 100, has measured it. We assume {} %. With 
 README,verdict/visible/least,scale 100," %. With {} % instead, "
 README,verdict/provisional/central,scale 100," % instead, {} % becomes "
-README,summary/if_the_main_assumption_is_worse,scale 100," % becomes {} %. Apart from the faulty rule, "
-README,verdict/provisional/range/low,scale 100," at a time, give anything from {} to "
-README,verdict/provisional/range/high,scale 100, to {} %. The two worst together give 
-README,verdict/provisional/two_at_once/low,scale 100, %. The two worst together give {} %. - It uses a stand-in for Test 
+README,summary/if_the_main_assumption_is_worse,scale 100, % becomes {} %. - Other choices that a 
+README,verdict/provisional/central,scale 100, reader could defend move the {} % to between 
+README,verdict/provisional/range/central/low,scale 100, % to between {} and 
+README,verdict/provisional/range/central/high,scale 100, and {} % if they are made one at a 
+README,verdict/provisional/least,scale 100," are made one at a time, and the {} % to between "
+README,verdict/provisional/range/least/low,scale 100, % to between {} and 
+README,verdict/provisional/range/least/high,scale 100, and {} %. The two worst together give 
+README,verdict/provisional/two_at_once/central/low,scale 100, %. The two worst together give {} and 
+README,verdict/provisional/two_at_once/least/low,scale 100, and {} %. Test Result In short --- --- 
 README,test1_wind/best/release_km,," where our rule looks, air from {} km comes closest. It ends "
 README,test1_wind/best/miss_km,," km comes closest. It ends {} km from the cloud, which fits. "
 README,test2_version7/passes/1/areas/corrected/visible,scale 100, rule Another satellite saw {} % of the area where a natural 

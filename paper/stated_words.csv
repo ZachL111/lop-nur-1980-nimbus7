@@ -6,8 +6,8 @@ paper,km two days later. Ozone,1,upi18: the story is of 18 October
 paper,a natural cloud half as deep passed,1,other numbers: 35 K against 73 K
 paper,an estimate from two other satellites,1,"PREDICTIONS.md: TIROS-N in October 1979 (the archive starts on the 8th), NOAA-7 in October 1981, NOAA-6 in October 1980"
 paper,can still be seen after two hours. We assume,1,other numbers: 2 h 04 min from the explosion to the image
-paper,"made one at a time, give",1,other numbers: range in results/verdict.json
-paper,"%, two at a time as little as",1,other numbers: two_at_once in results/verdict.json
+paper,"%, two of them together to",1,other numbers: two_at_once in results/verdict.json
+paper,Our verdict is: undetermined,1,results/verdict/verdict
 paper,"UTC, half past noon in Beijing",1,"upi17: 12:30 a.m. EDT in the story is 04:30 UTC, and Beijing is 8 hours ahead of UTC"
 paper,"about two hours later, when the cloud had slowly",1,wang: description of the hours after the explosion
 paper,"noon in Beijing, is half an hour too early",1,"other numbers: noon in Beijing is 04:00 UTC, the explosion was at 04:30"
@@ -61,9 +61,9 @@ paper,A story printed two days after the test,1,upi18: the story is of 18 Octobe
 paper,"half an hour off, counted as a record",1,"other numbers: noon in Beijing is 04:00 UTC, the explosion was at 04:30"
 paper,the moisture half of Test 1,1,"the tests: Test 1 has two halves, the wind and the moisture"
 paper,only if two things arrive,1,this text: the two things named in the sentence
-paper,can still be seen after two hours is,1,other numbers: 2 h 04 min from the explosion to the image
-paper,"Made one at a time, they reach from",1,other numbers: range in results/verdict.json
-paper,The two worst at once give,1,other numbers: two_at_once in results/verdict.json
+paper,our rules allow only one verdict for now: undetermined,1,results/verdict/verdict
+paper,can still be seen after two hours. If it is,1,other numbers: 2 h 04 min from the explosion to the image
+paper,The two worst together give,1,other numbers: two_at_once in results/verdict.json
 paper,"Odds divided by four, for the four Chinese tests",1,"PREDICTIONS.md: the central odds divided by four, for the four tests whose images were looked at before this one was picked"
 paper,Chance to be seen after two hours,1,other numbers: 2 h 04 min from the explosion to the image
 paper,Two rows of the table need a word,1,this text: the two rows named in the paragraph
@@ -76,10 +76,12 @@ paper,That the other three showed nothing clear,1,"PREDICTIONS.md: Claude looked
 paper,of its whole side of the Earth every three hours,1,msc53: table on page 48
 paper,scanned the films from April 1978 to March 1981,1,"msc53: table on page 48, 1 April 1978 to 1 March 1981"
 paper,from about two hours before the test and one hour after it,1,"PREDICTIONS.md: The picture of 06 UTC shows Lop Nur at about 05:38 UTC, 68 minutes after the test"
-paper,four minutes before it came by the cloud,1,"czcs: 06:30:06 in the catalogue entry, against 06:34:15 for the cloud"
+paper,Two others cannot help,1,this text: the two sources named in the next sentences
+paper,had no working weather satellite between August 1980 and December 1982,1,"day: the fifth satellite was lost in July 1980, the fourth failed a month later, and the gap lasted until December 1982"
 paper,"two wrong positions, a wrong temperature",1,this text: the section “What other sessions found”
 paper,a seam between two passes that we overlooked,1,DECISIONS.md: The daily file joins two passes and the program counted all of it as one
 paper,Two others were told to find what is wrong,1,REVIEW.md: Two more sessions received a clone of the repository
+paper,Two more checked our answers and the new text,1,"REVIEW.md: one checked our answers to the first three, and the last one checked everything that was new after that"
 paper,The tests took less than two hours,1,other numbers: 08:04 to 09:47 UTC in Table 2
 paper," of the PATMOS-x record , Test 2 , NOAA-",1,the tests: the image before the test
 paper," width of each pass , Test 2 , AVHRR on other ",1,the tests: the image before the test
@@ -119,7 +121,8 @@ README,A candidate nuclear test cloud in a weather satellite image of 16 October
 README,On 16 October 1980 China exploded,1,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,About two hours later the American weather satellite,1,other numbers: 2 h 04 min from the explosion to the image
 README,can still be seen after two hours. Nobody,1,other numbers: 2 h 04 min from the explosion to the image
-README,"made one at a time, give anything",1,other numbers: range in results/verdict.json
+README,Verdict: undetermined,1,results/verdict/verdict
+README,no verdict other than undetermined,1,results/verdict/verdict
 README,The two worst together give,1,other numbers: two_at_once in results/verdict.json
 README,images of two other satellites,1,"PREDICTIONS.md: TIROS-N in October 1979 (the archive starts on the 8th), NOAA-7 in October 1981, NOAA-6 in October 1980"
 README,A news story two days later put the main cloud,1,upi18: the story is of 18 October
@@ -131,10 +134,10 @@ README,photographed this side of the Earth every three hours,1,msc53: table on p
 README,from about two hours before the test and one hour after it,1,"PREDICTIONS.md: The picture of 06 UTC shows Lop Nur at about 05:38 UTC, 68 minutes after the test"
 README,Our rules for all three were fixed,1,this text: the list above
 README,"our two earlier, wrong positions of the cloud",1,this text: results/first and results/second
-README,The points of four sessions of Claude,1,REVIEW.md: Four sessions of Claude that had not seen the work checked it
+README,The points of five sessions of Claude,1,REVIEW.md: Five sessions of Claude that had not seen the work checked it
 README, a second instrument in Test 2. It took warm desert for ,1,the tests: the image before the test
-README, - It uses a stand-in for Test 3 and leaves out the ,1,the tests: how often nature makes such a patch
-README, is possible until Test 3 has its data. Test ,1,the tests: how often nature makes such a patch
+README, rows use a stand-in for Test 3 and leave out the ,1,the tests: how often nature makes such a patch
+README, is possible until Test 3 has its data. The second ,1,the tests: how often nature makes such a patch
 README, not downloaded them yet. Test 3 and the moisture in Test ,1,the tests: how often nature makes such a patch
-README, and the moisture in Test 1 wait for them. `python ,1,the tests: wind and moisture of the air
+README, and the moisture in Test 1 wait for them. ,1,the tests: wind and moisture of the air
 README, the whole search area of Test 2. We have not seen it. ,1,the tests: the image before the test

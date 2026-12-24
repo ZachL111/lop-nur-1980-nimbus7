@@ -51,7 +51,7 @@ paper,code,92," Stored positions. The file gives {} positions per line, but only
 paper,rules,32," positions per line, but only {} of them were computed. The ",positions per scan line that were computed,PREDICTIONS.md: but only 32 of them were computed
 paper,log,10," the place to be good to about {} km. - Slant. Seen from the side, ","error of the place, km",DECISIONS.md: The place of the cloud is called good to about 10 km
 paper,thirguide,6.7," cloud. The second channel, at {} µm, lets us separate cloud from ","wavelength, micrometres","section 2.1, page 20"
-paper,code,95, K holds {} %. Two errors would make the ,"share of the cases, percent","code/observe.py: low95=float(np.percentile(bs, 2.5)), high95=float(np.percentile(bs, 97.5))"
+paper,code,97.5, two thirds of the cases. At {} % confidence the top was no ,"how sure the upper end of the temperature is, %",code/cloud_temperature.py: With 97.5 % confidence the top is no warmer than high95
 paper,code,2," the water vapour above it, about {} K, and with the spot size of ","how much warmer the cloud is than it looks, K","code/cloud_temperature.py: It makes the top look colder than it is, by about 2 K"
 paper,rules,20, km. From there up to about {} km it stays between ,"height up to which the air has this temperature, km",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
 paper,rules,219, km it stays between {} and ,"highest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
@@ -128,7 +128,7 @@ paper,rules,17, over the region downwind on the {}th. Before opening any ozone m
 paper,rules,1, for a strength of up to {} megaton at most ,"largest strength in the prediction, megatons",PREDICTIONS.md: 0.2 to 1 Mt
 paper,unscear,0.39, test would fail. UNSCEAR puts {} of the ,"fission debris put into the stratosphere, megatons","Table 1, page 195, last column of that line"
 paper,unscear,0.5, of the {} megatons of fission into the ,"fission yield, megatons","Table 1, page 195, same line"
-paper,rules,0.1, still be seen after two hours is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1, seen after two hours. If it is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1, to be seen after two hours {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, nothing else changed , ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
@@ -140,7 +140,6 @@ paper,log,10, the place may be off by about {} km. - The cloud is fainter than ,
 paper,code,12, A thick cloud top above {} km would look as cold as the air ,"lowest height counted, km",code/summary.py: up = [k for k in h if 12 <= k <= 18]
 paper,msc53,1978, has scanned the films from April {} to March ,first month of the scanned infrared films,"table on page 48: 1 April 1978 to 1 March 1981, every three hours"
 paper,msc53,1981, to March {} . There should be pictures of ,last month of the scanned infrared films,table on page 48
-paper,czcs,06:30," itself was switched off at {} UTC, four minutes before it came ","end of the recording, UTC",end time in the catalogue entry of the file: 06:30:06 UTC
 paper,log,20, image that lay about {} km too far west. Checks found ,"error of the image before it was corrected, km",DECISIONS.md: the NOAA-6 image was placed about 20 km too far west
 README,rules,16, in a weather satellite image of {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,rules,16, On {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980

@@ -1,10 +1,14 @@
 """Does the number checker notice errors? Plant them one at a time in a copy of the text and look.
 
-    python tools/test_checker.py        exit code 0 only if every error is noticed and the unchanged copy is clean
+    python tools/test_checker.py        exit code 0 only if every error of the first list is noticed and the unchanged copy is clean
+
+The second list holds errors that the checker cannot see. They are planted too, and shown to pass, so that nobody takes the checker for more
+than it is. People have to read for errors like these.
 
 The copy is made in a temporary folder, so nothing in the repository changes. The PDF in the copy is not built again. That the PDF does not
 show a changed number would give every error away, so these messages do not count here.
-Most of the errors below are the ones that two reviewers planted (review/hostile/ and review/answers/). Some went unnoticed at that time.
+Most of the errors below are the ones that three reviewers planted (review/hostile/, review/answers/ and review/new_text/). Many went
+unnoticed at that time.
 """
 import pathlib
 import shutil
@@ -13,7 +17,7 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-P, M, N, W = "paper/paper.typ", "README.md", "paper/stated_numbers.csv", "paper/stated_words.csv"
+P, M, N, W, L = "paper/paper.typ", "README.md", "paper/stated_numbers.csv", "paper/stated_words.csv", "paper/refs.typ"
 CASES = [
     # name of the error, then file, what stands there, what is planted
     ("computed number wrong", (P, '#v("154", "summary/cloud_km")', '#v("164", "summary/cloud_km")')),
@@ -47,6 +51,32 @@ CASES = [
     ("source that is not in the list", (P, '#f("0.6", "unscear")', '#f("0.6", "nobody")')),
     ("result that does not exist", (P, '"summary/cloud_km")', '"summary/cloud_kilometres")')),
     ("sentence deleted, row left behind", (P, "We fixed five tests, with their rules and odds, before", "We fixed them before")),
+    ("year in the title", ("paper/meta.json", "16 October 1980", "16 October 1981")),
+    ("year of a reference", (L, "The Space Review, 27 June 2022", "The Space Review, 27 June 2012")),
+    ("link of a reference", (L, "thespacereview.com/article/4412/2", "thespacereview.com/article/4411/2")),
+    ("name of another satellite", (P, "Studies with Nimbus 4", "Studies with Nimbus 5")),
+    ("name of another satellite in the abstract", (P, "NOAA-6, another satellite", "NOAA-7, another satellite")),
+    ("version of the AI", (P, "Claude Opus 5.6, so", "Claude Opus 4.6, so")),
+    ("licence", (P, "the text under CC BY 4.0", "the text under CC BY 3.0")),
+    ("version of Python in the README", (M, "Python 3.12 or newer", "Python 3.8 or newer")),
+    ("addendum in the README", (M, "Addendum 6", "Addendum 5")),
+    ("name of a program in the README", (M, "tools/test_checker.py", "tools/check_tests.py")),
+    ("verdict in the abstract", (P, "Our verdict is: undetermined", "Our verdict is: supported")),
+    ("verdict in the README", (M, "Verdict: undetermined", "Verdict: supported")),
+    ("result of a test in the README", (M, "| 1. The air | UNCLEAR", "| 1. The air | PASS")),
+    ("result by the rule as first written left out", (M, "UNCLEAR, or FAIL", "UNCLEAR, or PASS")),
+    ("twice in place of half", (P, "a natural cloud half as deep", "a natural cloud twice as deep")),
+    ("a cold cloud in place of none", (P, "shows no cold cloud upwind", "shows a cold cloud upwind")),
+]
+UNSEEN = [
+    # errors that pass: none of them touches a number, a name or a phrase of the tables
+    ("could not in place of could", (P, "The wind could have carried air", "The wind could not have carried air")),
+    ("the wrong picture", (P, "fig5_placebo.png", "fig4_before.png")),
+    ("after in place of before", (P, "before we opened the data for them", "after we opened the data for them")),
+    ("a sentence left out", (P, " Nobody has measured the chance that such a cloud can still be seen", " The chance that such a cloud can still be seen")),
+    ("the wrong table named", (P, "@tab-odds shows where the odds stand", "@tab-score shows where the odds stand")),
+    ("heads of a table exchanged", (M, "| Central assumptions | Least favourable assumptions |", "| Least favourable assumptions | Central assumptions |")),
+    ("a number of a source changed in the text and in the table", (P, '#f("30,000", "upi18") to', '#f("20,000", "upi18") to'), (N, 'upi18,"30,000"', 'upi18,"20,000"')),
 ]
 
 
@@ -59,36 +89,42 @@ def run(folder):
 
 
 def main():
-    gone = [f"{name}: no longer in {f}: {old}" for name, *edits in CASES for f, old, _ in edits if old not in (ROOT / f).read_text()]
+    gone = [f"{name}: no longer in {f}: {old}" for name, *edits in CASES + UNSEEN for f, old, _ in edits if old not in (ROOT / f).read_text()]
     if gone:
         raise SystemExit("The text has changed. Bring these planted errors up to date:\n" + "\n".join(gone))
-    missed = 0
+    missed = seen = 0
     with tempfile.TemporaryDirectory() as t:
         copy = pathlib.Path(t) / "copy"
         copy.mkdir()
         for name in ("paper", "results", "code", "tools"):
             shutil.copytree(ROOT / name, copy / name, ignore=shutil.ignore_patterns("__pycache__"))
-        (copy / "review" / "blind").mkdir(parents=True)
-        for name in ("README.md", "REVIEW.md", "PREDICTIONS.md", "DECISIONS.md", "requirements.txt", "review/blind/report.md"):
+        for f in ROOT.rglob("*"):                           # every other file only by its name, because the checker asks whether it is there
+            name = f.relative_to(ROOT)
+            if f.is_file() and name.parts[0][0] != "." and name.parts[:2] != ("data", "external") and not (copy / name).exists():
+                (copy / name).parent.mkdir(parents=True, exist_ok=True)
+                (copy / name).touch()
+        for name in ("README.md", "REVIEW.md", "PREDICTIONS.md", "DECISIONS.md", "CITATION.cff", "requirements.txt", "data/README.md", "review/blind/report.md"):
             shutil.copy(ROOT / name, copy / name)
         code, found = run(copy)
         print(f"unchanged copy: exit code {code}, {len(found)} problems")
         missed += code != 0 or bool(found)
-        for name, *edits in CASES:
+        for name, *edits in CASES + UNSEEN:
+            expected = (name, *edits) in CASES
             before = {f: (copy / f).read_text() for f, _, _ in edits}
             for f, old, new in edits:
                 text = (copy / f).read_text()
                 (copy / f).write_text(text.replace(old, new, 1))
             code, found = run(copy)
             ok = code == 1 and bool(found)
-            missed += not ok
-            print(f"{'noticed' if ok else 'MISSED '}  {name}" + (f": {found[0][:150]}" if found else ""))
+            missed += expected and not ok
+            seen += ok and not expected
+            print(f"{'noticed' if ok else 'MISSED ' if expected else 'passes '}  {name}" + (f": {found[0][:150]}" if found else ""))
             for f, text in before.items():
                 (copy / f).write_text(text)
         code, found = run(copy)
         print(f"copy put back: exit code {code}, {len(found)} problems")
         missed += code != 0 or bool(found)
-    print(f"{len(CASES)} errors planted, {len(CASES) - missed} noticed" if missed <= len(CASES) else "the unchanged copy is not clean")
+    print(f"{len(CASES)} errors planted, {len(CASES) - missed} noticed; {len(UNSEEN)} errors that it cannot see planted, {len(UNSEEN) - seen} passed" if missed <= len(CASES) else "the unchanged copy is not clean")
     return 1 if missed else 0
 
 

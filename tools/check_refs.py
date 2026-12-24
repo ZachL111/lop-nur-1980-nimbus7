@@ -1,6 +1,7 @@
 """Open every reference of the paper, and compare our words with what the DOI registry or the page itself says.
 
     python tools/check_refs.py         needs the internet -> paper/references_checked.csv, exit code 1 if a reference fails
+    python tools/check_refs.py KEY     only this one, and every reference whose text or link has changed since it was checked
 
 For a DOI: the registry's own record is asked through doi.org. Title, year, first author, volume and first page must fit our text.
 For every link: the page must open. A web page is checked for words that must stand in it, the page behind a DOI for the title.
@@ -28,23 +29,25 @@ WORDS = {"upi17": ["atmospheric nuclear", "peking"], "aecjp": ["第26回中国�
          "miller": ["Nuclear weapons tests and short-term effects on atmospheric ozone"], "apollo": ["Apollo 8", "H-bomb"], "hirsdata": ["HIRS", "FIDUCEO"],
          "tiles": ["Terrain Tiles", "Mapzen"], "tomsguide": ["Total Ozone Mapping Spectrometer (TOMS)", "User's Guide"], "wang": ["马兰基地", "1980"],
          "panda": ["Apollo 8", "Nuclear Test"], "eumetsat": ["PyGAC", "NOAA-6"], "msc53": ["GMS", "赤外画像"],
-         "dmsp": ["Defense Meteorological Satellite Program", "DMSP", "1972"], "czcs": ["CZCS", "Nimbus-7"]}
+         "day": ["Dark Clouds", "no operational weather satellites in orbit", "December 1982"], "czcs": ["CZCS", "Nimbus-7"]}
 # pages that refuse programs: opened by hand in a browser on 24 December 2026, and what was seen there
 BY_HAND = {"upi17": "the story is there and says what we cite", "upi18": "the story is there and says what we cite",
            "thirdata": "the page describes the data that we used", "tomsdata": "the page describes the data that we used",
            "era5data": "the page describes the data that we used",
-           "czcs": "the page describes the data; the times come from NASA's open catalogue, cmr.earthdata.nasa.gov, collection CZCS_L1"}
-# journals that show a check against robots: where the work, or its abstract, can be read instead
+           "czcs": "the page describes the data; the times and the outline of the strip come from NASA's open catalogue, cmr.earthdata.nasa.gov, collection CZCS_L1"}
+# journals that show a check against robots, and a server out of order: where the work, its abstract or its record can be read instead
 INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "wright": "https://scienceandglobalsecurity.org/archive/sgs25wright.pdf",
            "lipikhina": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11753833/fullTextXML", "sadasivan": "https://www.osti.gov/biblio/6716897",
            "momoshima": "https://www.osti.gov/etdeweb/biblio/6195081",
            "christie": "https://www.osti.gov/biblio/7272651", "bauer": "https://www.osti.gov/biblio/7217664", "gilmore": "https://www.osti.gov/biblio/4107239",
            "johnston": "https://www.osti.gov/biblio/7142396", "era5": "https://api.crossref.org/works/10.1002/qj.3803",
-           "patmosx": "https://api.openalex.org/works/doi:10.1175/BAMS-D-12-00246.1", "murphy": "https://api.openalex.org/works/doi:10.1256/qj.04.94"}
+           "patmosx": "https://api.openalex.org/works/doi:10.1175/BAMS-D-12-00246.1", "murphy": "https://api.openalex.org/works/doi:10.1256/qj.04.94",
+           "patmosxdata": "https://catalog.data.gov/dataset/noaa-climate-data-record-cdr-of-reflectance-and-brightness-temperatures-from-avhrr-pathfin",
+           "patmosx7": "https://catalog.data.gov/dataset/noaa-climate-data-record-cdr-of-pathfinder-atmospheres-extended-patmos-x-fundamental-clima"}
 NOTE = {"murphy": "; the article itself was opened in a browser at https://zenodo.org/records/1236243",
         "johnston": "; the preprint of 1976 was opened in a browser at https://escholarship.org/uc/item/7hn2v2k4",
-        "patmosxdata": "NOAA's server was out of order (503) for programs and browser alike; the data files themselves were opened, they name the record C00837 and version v05r03",
-        "patmosx7": "NOAA's server was out of order (503) for programs and browser alike; the data files themselves were opened, they name version v07r00"}
+        "patmosxdata": "; NOAA's own server was out of order (503); the data files themselves were opened too, they name the record C00837 and version v05r03",
+        "patmosx7": "; NOAA's own server was out of order (503); the data files themselves were opened too, they name version v07r00"}
 # scans without a text layer: number of pages, and what was read by eye
 SCANS = {"thirguide": (268, "a scan without text; title page and the pages used were read by eye on 24 December 2026")}
 SMALL = set("a an the of on in at to for from and with by or its as is no de".split())
@@ -114,7 +117,7 @@ def title_in(r, title):
 
 def check(key, text, url):
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    row = dict(key=key, link=url, checked_utc=now, registry_title="", registry_says="", fits="", page_status="", page_address="", page_opened="", read_instead="", result="")
+    row = dict(key=key, our_text=text, link=url, checked_utc=now, registry_title="", registry_says="", fits="", page_status="", page_address="", page_opened="", read_instead="", result="")
     ours, problems = set(words(text)), []
     m = re.match(r"https://doi\.org/(.+)", url)
     if m:
@@ -183,7 +186,7 @@ def main():
     old = {r["key"]: r for r in csv.DictReader(open(OUT))} if OUT.exists() else {}
     rows = []
     for key, text, url in references():
-        row = check(key, text, url) if not want or key in want or key not in old else old[key]
+        row = check(key, text, url) if not want or key in want or key not in old or (old[key]["our_text"], old[key]["link"]) != (text, url) else old[key]
         rows.append(row)
         print(f"{key:12} {str(row['page_status'])[:3]:>4}  {row['result']}", flush=True)
         with open(OUT, "w", newline="") as f:
