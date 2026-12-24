@@ -151,6 +151,11 @@
    "four_tests_looked_at": {
     "central": 0.830605886445446
    },
+   "place_at_the_height_of_its_temperature": {
+    "ratio": 0.31409199269617877,
+    "central": 0.8603442796650461,
+    "least": 0.41289573120103906
+   },
    "strip_left_out": {
     "central": 0.9703169723311778
    }
