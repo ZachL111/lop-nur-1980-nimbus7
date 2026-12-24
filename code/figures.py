@@ -1,0 +1,222 @@
+"""All figures of the paper, from the raw file of 16 October 1980, the results and the small derived files.
+
+    python code/figures.py            all of them
+    python code/figures.py map wind   only these
+"""
+import csv
+import json
+import pathlib
+import sys
+import warnings
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+import patches
+import scene
+import style
+import thir
+import winds
+from style import AQUA, BLUE, COLD, HAIR, INK, ORANGE, PAPER, SOFT
+
+warnings.filterwarnings("ignore")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT, RES, DER = ROOT / "figures", ROOT / "results", ROOT / "data" / "derived"
+GZ = (40.719, 89.651)
+TOWNS = {"Hami": (42.82, 93.52), "Dunhuang": (40.15, 94.68), "Ruoqiang": (39.03, 88.17), "Korla": (41.75, 86.13), "Urumqi": (43.80, 87.62)}
+load = lambda name: json.load(open(RES / name))
+
+
+def geo_axes(ax, west, east, south, north, step=(4, 2)):
+    ax.set_xlim(west, east)
+    ax.set_ylim(south, north)
+    ax.set_aspect(1 / np.cos(np.radians((south + north) / 2)))
+    ax.set_xticks(np.arange(np.ceil(west / step[0]) * step[0], east + 0.01, step[0]))
+    ax.set_yticks(np.arange(np.ceil(south / step[1]) * step[1], north + 0.01, step[1]))
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}°E")
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}°N")
+    for s in ax.spines.values():
+        s.set_visible(True)
+
+
+def samples(o, reg, box, pad=1.0):
+    """Corner mesh and temperatures of the samples inside a box, at their corrected positions."""
+    rows = scene.daytime(o)
+    la, lo, vz, _, _ = scene.positions(o, rows, offset=reg["offset"], north_km=reg["north_km"])
+    ok = (la > box[2] - pad) & (la < box[3] + pad) & (lo > box[0] - pad) & (lo < box[1] + pad) & (vz < 78)
+    r, c = np.where(ok)
+    sl = slice(r.min(), r.max() + 1), slice(c.min(), c.max() + 1)
+    return la[sl], lo[sl], np.where(ok[sl], o.t115[rows][sl], np.nan)
+
+
+def paint(ax, la, lo, t, **kw):
+    """Draw every sample as its own cell."""
+    good = np.isfinite(la) & np.isfinite(lo)
+    la, lo = np.where(good, la, 0), np.where(good, lo, 0)
+    return ax.pcolormesh(lo, la, np.ma.masked_invalid(np.where(good, t, np.nan)), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True, linewidth=0, **kw)
+
+
+def mark_zero(ax, label=True, **kw):
+    ax.plot(GZ[1], GZ[0], marker="+", ms=9, mew=1.8, color=ORANGE, zorder=6)
+    if label:
+        ax.annotate("ground zero", (GZ[1], GZ[0]), xytext=kw.get("xy", (-6, 6)), textcoords="offset points", ha=kw.get("ha", "right"), va="bottom",
+                    fontsize=7.5, color=INK, path_effects=style.halo(), zorder=7)
+
+
+def fig_map():
+    obs = load("observation.json")
+    o = thir.read(ROOT / "data" / "raw" / obs["file"])
+    fig, axs = plt.subplots(1, 2, figsize=(7.1, 3.1), width_ratios=[1.06, 1], layout="constrained")
+    boxes = (82, 97.4, 35, 46), (88, 94, 38.6, 42.2)
+    c = obs["corrected"]
+    for ax, box, title in zip(axs, boxes, ("a  The scene, 06:34 UTC", "b  Close-up: each cell is one sample")):
+        la, lo, t = samples(o, obs["registration"], box)
+        im = paint(ax, la, lo, t)
+        geo_axes(ax, *box, step=(4, 2) if ax is axs[0] else (2, 1))
+        ax.set_title(title)
+    a, b = axs
+    mark_zero(a)
+    mark_zero(b, xy=(0, 8), ha="center")
+    a.annotate("the cloud", (c["centre_lon"], c["centre_lat"]), xytext=(4, -34), textcoords="offset points", fontsize=7.5, weight="bold",
+               arrowprops=dict(arrowstyle="-", color=INK, lw=0.8, shrinkB=7), path_effects=style.halo(), zorder=7)
+    for name, (y, x) in TOWNS.items():
+        a.plot(x, y, "o", ms=2.6, color=SOFT, mec=PAPER, mew=0.5, zorder=5)
+        a.annotate(name, (x, y), xytext=(4, 2), textcoords="offset points", fontsize=6.5, color=SOFT, path_effects=style.halo(1.6), zorder=5)
+    a.text(94.4, 37.15, "natural cloud", fontsize=7, ha="center", path_effects=style.halo(), zorder=7)
+    top = obs["true_position"]["9.5"]
+    b.plot([c["centre_lon"], top["lon"]], [c["centre_lat"], top["lat"]], color=ORANGE, lw=1.2, zorder=6)
+    b.plot(top["lon"], top["lat"], "o", ms=5, color=ORANGE, mec=PAPER, mew=1, zorder=7)
+    b.annotate("true place if the\ntop is at 9.5 km", (top["lon"], top["lat"]), xytext=(-8, -34), textcoords="offset points", ha="right", fontsize=7,
+               arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=4), path_effects=style.halo(), zorder=7)
+    km = 100 / (111.2 * np.cos(np.radians(38.85)))
+    b.plot([92.5, 92.5 + km], [38.85, 38.85], color=INK, lw=1.4, solid_capstyle="butt", zorder=6)
+    b.text(92.5 + km / 2, 38.9, "100 km", ha="center", va="bottom", fontsize=7, path_effects=style.halo(), zorder=6)
+    bar = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.015, aspect=28)
+    bar.set_label("temperature at 11.5 µm (K)")
+    bar.outline.set_visible(False)
+    style.save(fig, OUT / "fig1_cloud.png")
+
+
+def fig_wind():
+    obs, w = load("observation.json"), load("test1_wind.json")
+    o = thir.read(ROOT / "data" / "raw" / obs["file"])
+    fig, axs = plt.subplots(1, 2, figsize=(7.1, 3.3), width_ratios=[1.45, 1], layout="constrained")
+    a, b = axs
+    H = np.array([[q["release_km"], q["km"] * np.sin(np.radians(q["bearing"])), q["km"] * np.cos(np.radians(q["bearing"])), q["sigma"]] for q in w["heights"]])
+    c, p = obs["corrected"], obs["corrected"]["parallax_km_per_km"]
+    ex, ny = c["centre_km"] * np.sin(np.radians(c["centre_bearing"])), c["centre_km"] * np.cos(np.radians(c["centre_bearing"]))
+    back = np.radians(c["bearing_to_satellite"])
+    place = lambda h: (ex + h * p * np.sin(back), ny + h * p * np.cos(back))
+    # one and two sigma around the place for a 9.5 km top
+    x0, y0 = place(9.5)
+    th = np.linspace(0, 2 * np.pi, 200)
+    for k, alpha in ((2, 0.10), (1, 0.18)):
+        a.fill(x0 + k * w["sigma_km"][0] * np.cos(th), y0 + k * w["sigma_km"][1] * np.sin(th), color=ORANGE, alpha=alpha, lw=0, zorder=1)
+    a.plot(H[:, 1], H[:, 2], color=BLUE, lw=1.6, zorder=3)
+    whole = np.isclose(H[:, 0] % 1, 0)
+    a.scatter(H[whole, 1], H[whole, 2], s=20, color=BLUE, edgecolor=PAPER, linewidth=1, zorder=4)
+    shift = {3: (0, 7), 5: (8, 3), 7: (-9, -3), 8: (-7, -6), 9: (-6, -8), 10: (-5, -9), 11: (0, -10), 12: (-2, -10), 13: (2, -9), 14: (9, 1), 16: (4, 8)}
+    for h, x, y, _ in H[whole]:
+        if h in shift:
+            a.annotate(f"{h:g}", (x, y), xytext=shift[h], textcoords="offset points", ha="center", va="center", fontsize=7, color=INK, path_effects=style.halo(1.6), zorder=5)
+    a.plot(x0, y0, "o", ms=8, color=ORANGE, mec=PAPER, mew=1.2, zorder=6)
+    a.annotate("18", (H[-1, 1], H[-1, 2]), xytext=(4, 9), textcoords="offset points", ha="center", va="center", fontsize=7, path_effects=style.halo(1.6), zorder=7)
+    a.annotate("the cloud (9.5 km top),\nwith 1 and 2 sigma", (x0, y0), xytext=(30, 52), textcoords="offset points", ha="center", fontsize=7.5,
+               arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=5), path_effects=style.halo(), zorder=7)
+    a.annotate("where ERA5 carries air from ground\nzero, by release height (km)", (-48, -108), ha="left", fontsize=7.5,
+               color=INK, path_effects=style.halo(), zorder=7)
+    a.plot(0, 0, "+", ms=9, mew=1.8, color=INK, zorder=6)
+    a.annotate("ground zero", (0, 0), xytext=(-5, 6), textcoords="offset points", ha="right", fontsize=7.5)
+    a.set_xlim(-55, 215)
+    a.set_ylim(-125, 60)
+    a.set_aspect("equal")
+    a.set_xlabel("km east of ground zero")
+    a.set_ylabel("km north")
+    a.set_title("a  Drift from the test to the image")
+    b.axvspan(0, 2, color=ORANGE, alpha=0.10, lw=0)
+    b.axhspan(8, 11, color=HAIR, alpha=0.45, lw=0, zorder=0)
+    b.plot(H[:, 3], H[:, 0], color=BLUE, lw=1.6)
+    b.set_xlim(0, 5.5)
+    b.set_ylim(3, 18)
+    b.set_yticks([3, 5, 8, 11, 14, 18])
+    b.set_xlabel("distance from the cloud (sigma)")
+    b.set_ylabel("release height (km)")
+    b.text(5.4, 9.5, "8 to 11 km", ha="right", va="center", fontsize=7, color=SOFT)
+    b.text(1.0, 3.4, "within 2 sigma", ha="center", fontsize=7, color=SOFT)
+    b.set_title("b  Misfit at each height")
+    style.save(fig, OUT / "fig3_wind.png")
+
+
+def fig_days():
+    """The same place at about the same hour on other days (small derived grids, see views.py)."""
+    v = np.load(DER / "site_views.npz")
+    n = len(v["orbit"])
+    obs = load("observation.json")["corrected"]
+    cols = 4
+    fig, axs = plt.subplots(int(np.ceil(n / cols)), cols, figsize=(7.1, 1.62 * np.ceil(n / cols)), layout="constrained", sharex=True, sharey=True)
+    for ax in axs.flat[n:]:
+        ax.set_visible(False)
+    for ax, k in zip(axs.flat, range(n)):
+        t = np.where(v["t"][k] > 0, v["t"][k] / 10.0, np.nan)
+        im = ax.pcolormesh(v["lon"], v["lat"], np.ma.masked_invalid(t), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
+        geo_axes(ax, 87, 94, 38.5, 42.5, step=(2, 1))
+        mark_zero(ax, label=False)
+        real = int(v["orbit"][k]) == 9992
+        ax.set_title(str(v["label"][k]), weight="bold" if real else "normal", fontsize=7.5)
+        th = np.linspace(0, 2 * np.pi, 80)
+        ax.plot(obs["centre_lon"] + 1.35 * np.cos(th), obs["centre_lat"] + 0.52 * np.sin(th), color=ORANGE, lw=0.9, ls=(0, (3, 2)) if not real else "-")
+    bar = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.012, aspect=28)
+    bar.set_label("temperature at 11.5 µm (K)")
+    bar.outline.set_visible(False)
+    style.save(fig, OUT / "fig2_days.png")
+
+
+def fig_placebo():
+    r = load("test3_placebo.json")
+    real = load("observation.json")["patch"]
+    P = [q for q in csv.DictReader(open(DER / "patches.csv")) if q["start"][:10] != "1980-10-16"]
+    f = lambda q, k: float(q[k])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 2.9), width_ratios=[1, 1.25], layout="constrained")
+    rows = [("strict isolation, clear scene\n(the rule)", r["primary"]), ("  1979", r["by_year"].get("1979")), ("  1980", r["by_year"].get("1980")), ("  1981", r["by_year"].get("1981")),
+            ("loose isolation, clear scene", r["loose"]), ("strict isolation, any sky", r["any_sky"])]
+    rows = [q for q in rows if q[1]]
+    for y, (name, q) in enumerate(rows[::-1]):
+        main = name.startswith("strict isolation, clear")
+        col = BLUE if main else "#84b9f3"
+        a.plot([100 * q["rate"], 100 * q["upper95"]], [y, y], color=col, lw=2 if main else 1.4)
+        a.plot(100 * q["rate"], y, "o", ms=7 if main else 5.5, color=col, mec=PAPER, mew=1)
+        a.plot(100 * q["upper95"], y, "|", ms=7, mew=1.5, color=col)
+        a.annotate(f"{q['hits']} of {q['trials']}", (100 * q["upper95"], y), xytext=(6, 0), textcoords="offset points", va="center", fontsize=6.8, color=SOFT)
+    a.set_yticks(range(len(rows)), [q[0] for q in rows[::-1]])
+    a.tick_params(axis="y", length=0, labelcolor=INK)
+    a.axvline(3, color=SOFT, lw=0.8)
+    a.axvline(10, color=SOFT, lw=0.8)
+    a.set_ylim(-0.6, len(rows) - 0.1)
+    a.text(3, len(rows) - 0.3, "pass", ha="right", va="center", fontsize=6.8, color=SOFT)
+    a.text(10, len(rows) - 0.3, "fail", ha="left", va="center", fontsize=6.8, color=SOFT)
+    a.set_xlim(0, max(16, 118 * max(q[1]["upper95"] for q in rows)))
+    a.set_xlabel("imagined tests that a natural patch would fake (%)")
+    a.set_title("a  Hit rate, with its 95 % upper limit")
+    for strict, col, size, lab in ((False, "#b6d5f8", 9, "loosely isolated"), (True, BLUE, 13, "strictly isolated")):
+        Q = [q for q in P if (q["isolated"] == "True") == strict and q["isolated_loose"] == "True"]
+        b.scatter([f(q, "area_km2") / 1000 for q in Q], [f(q, "depth_k") for q in Q], s=size, color=col, edgecolor=PAPER, linewidth=0.4, label=f"{lab} ({len(Q)})")
+    b.plot(real["area_km2"] / 1000, real["depth_k"], "o", ms=8, color=ORANGE, mec=PAPER, mew=1.2)
+    b.annotate("the cloud of\n16 October 1980", (real["area_km2"] / 1000, real["depth_k"]), xytext=(9, 0), textcoords="offset points", va="center", fontsize=7.5, weight="bold", path_effects=style.halo())
+    b.set_xscale("log")
+    b.set_xticks([0.5, 1, 2, 5, 10, 30], ["0.5", "1", "2", "5", "10", "30"])
+    b.minorticks_off()
+    b.set_xlabel("area (thousand km²)")
+    b.set_ylabel("colder than surroundings (K)")
+    b.legend(loc="lower right", handletextpad=0.2, borderaxespad=0.1)
+    b.set_ylim(28, 80)
+    b.set_title("b  Natural patches of three Octobers")
+    style.save(fig, OUT / "fig5_placebo.png")
+
+
+ALL = {"map": fig_map, "days": fig_days, "wind": fig_wind, "placebo": fig_placebo}
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    for name in sys.argv[1:] or ALL:
+        ALL[name]()
+        print("drew", name)
