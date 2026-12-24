@@ -116,6 +116,8 @@ def passes(folder=PARTS, out=DER / "avhrr_passes", table=DER / "avhrr_patches.cs
     with cf.ProcessPoolExecutor(8) as ex:
         grids = list(ex.map(_grid, files))
     out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.npz"):
+        old.unlink()
     sets, jobs, k = {}, [], 0
     for name, g in grids:
         sat, node = name.split("_")[2:4]

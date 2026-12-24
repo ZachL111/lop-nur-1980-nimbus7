@@ -231,8 +231,8 @@ def run():
         hour = float(p["hour"][near.argmin()])
         keep = np.abs(p["hour"] - hour) < 0.12
         q = views({key: (v[keep] if key != "edge" else v[keep]) for key, v in p.items()})
-        j = np.clip(np.round((q["lat"] - s["lat"][0]) / (s["lat"][1] - s["lat"][0])).astype(int), 0, len(s["lat"]) - 1)
-        i = np.clip(np.round((q["lon"] - s["lon"][0]) / (s["lon"][1] - s["lon"][0])).astype(int), 0, len(s["lon"]) - 1)
+        j = np.clip(t2.nearest(s["lat"], q["lat"]), 0, len(s["lat"]) - 1)
+        i = np.clip(t2.nearest(s["lon"], q["lon"]), 0, len(s["lon"]) - 1)
         r, cx, cy, sig = judge(q, steps, hour, pat, clear=s["clear"][j, i])
         a = avhrr_shows(s, hour, cx, cy, pat)
         h = sig >= MARGIN * PATCH * U_BEFORE

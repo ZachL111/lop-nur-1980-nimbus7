@@ -25,6 +25,7 @@ BOX = (28.0, 54.0, 66.0, 126.0)
 HIDDEN = 15.0                          # K
 SIMILAR_K, SIMILAR_T, WEAK_K = 45.0, 245.0, 30.0
 SIZE = (0.5, 2.0)                      # times the area of the candidate
+CANDIDATE_KM2 = 5800.0                 # its area as written in the rule
 LEAST = 500.0                          # km2 inside the area
 SAME_PASS = 0.2                        # hours; the daily file joins several passes, a cell counts only for the pass that took it
 LAST = 4.5 + 29.67 / 3600              # hours UTC, the time of the test
@@ -79,6 +80,12 @@ def read(day, node):
     return dict(lat=f["lat"], lon=f["lon"], t=g("t", 100.0), clear=g("clear", 100.0), vza=g("vza", 100.0), hour=g("hour", 2500.0), line=f["line"], cloudy=f["cloudy"])
 
 
+def nearest(axis, x):
+    """Number of the nearest grid line, -1 or len(axis) outside. The file stores its coordinates rounded to 0.003 degrees,
+    so the step must not be taken from the first two values."""
+    return np.round(np.interp(x, axis, np.arange(len(axis)), left=-1, right=len(axis))).astype(int)
+
+
 def bearing_to_track(s):
     """Direction from each cell to the satellite: along the scan, toward the side where the view angle falls."""
     lat, lon, v = s["lat"], s["lon"], s["vza"]
@@ -102,8 +109,7 @@ def bearing_to_track(s):
 def to_grid(s):
     """The image on the 10 km grid of the patch finder (nearest sample)."""
     terrain = scene.Terrain()
-    j = np.round((patches.GLAT - s["lat"][0]) / (s["lat"][1] - s["lat"][0])).astype(int)
-    i = np.round((patches.GLON - s["lon"][0]) / (s["lon"][1] - s["lon"][0])).astype(int)
+    j, i = nearest(s["lat"], patches.GLAT), nearest(s["lon"], patches.GLON)
     ok = (j >= 0) & (j < len(s["lat"])) & (i >= 0) & (i < len(s["lon"]))
     pick = lambda a, bad=np.nan: np.where(ok, a[np.clip(j, 0, len(s["lat"]) - 1), np.clip(i, 0, len(s["lon"]) - 1)], bad)
     az, _ = bearing_to_track(s)
@@ -131,7 +137,7 @@ def cell(la, lo):
 
 def groups(g, area, own):
     """Connected cold groups with at least 500 km2 in the seen part of the area: 15 K below the surroundings, coldest cell 30 K or more."""
-    con = patches.surroundings(g["tz"]) - g["tz"]
+    con = (g["around"] if "around" in g else patches.surroundings(g["tz"])) - g["tz"]
     lab, _ = label((np.nan_to_num(con, nan=-99) >= patches.EDGE) & own, structure=np.ones((3, 3)))
     out = []
     for k in np.unique(lab[area]):
@@ -186,7 +192,7 @@ def run(day):
     out = dict(day=day, scan_bearing=bearing_to_track(s)[1], passes=[])
     seen = np.zeros(len(steps[0][1]), bool)
     for h in times:
-        q, clear = one_pass(g, steps, h, obs["patch"]["area_km2"])
+        q, clear = one_pass(g, steps, h, CANDIDATE_KM2)
         out["passes"].append(q)
         seen |= clear
     out["paths_seen_clear"] = float(seen.mean())

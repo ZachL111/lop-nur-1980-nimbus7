@@ -207,5 +207,22 @@ The blind re-analysis placed the cloud 27 km farther east and 7 km farther north
 
 - Tests 1, 2 and 4 were run again. Both versions are kept: `results/` holds the corrected one, `results/first/` the first one, made with `LOPNUR_FIRST=1`. No test changes its result.
 - The wind fit gets worse. The best height is still 11 km, now 1.2 sigma from the cloud instead of 0.7. At 9.5 km, the height that the temperature of the cloud suggests, it is 2.5 sigma instead of 1.6. This is a point against the claim and will be reported as one.
+- While this was done, a second mistake was found and corrected. The PATMOS-x file stores its coordinates rounded, and our program took the grid step from the first two of them. At Lop Nur this put the NOAA-6 image about 20 km too far west and 15 km too far south. With the right step, version 5.3 shows 49 % of the search area at 02:57 UTC (corrected position; 43 % before the repair) and still no cold patch.
 - Test 3 uses the corrected geometry for every pass, the real one included. Apart from the passes known from the start, none of its images has been opened.
+
+## Addendum 5, 24 December 2026: version 7 of the NOAA record, fixed before its file of 16 October is opened
+
+What was known: everything above. Test 2 is unclear because the daily file of PATMOS-x version 5.3 shows the 02:57 pass only up to a seam near 89.4 E, about half of the search area. Version 7 of the same record is public as well. For 1 October 1980, a day that plays no part here, the scan times and view angles of the two versions were compared. Where two passes overlap, version 7 changes from one to the other where both see the ground at the same angle, which is farther east. If it does the same on 16 October, it shows about 88 % of the search area at 02:57 UTC. The file (`patmosx_v07r00_NOAA-06_des_d19801016_c20260902.nc`, 236,235,303 bytes) has been downloaded and not opened. The program (`code/test2_version7.py`) was tried on 10 November 1980 only. There more than a third of the cells hold the very same sample in both versions, means over 3 by 3 cells follow each other with a correlation of 0.99, and the test ends in FAIL, because that day was cloudy.
+
+- It is the same measurement by the same instrument, NOAA-6 AVHRR at 11 um. It counts as NOAA-6 data, and the limit to SUPPORTED does not apply.
+- Both versions are used together. A cell counts as seen in a pass if either version holds a sample of it with the scan time of that pass. Where both do, version 7 is taken.
+- Version 7 is used only if it agrees with version 5.3 where both show the same pass (33 to 49 N, 74 to 104 E, means over 3 by 3 cells): correlation at least 0.9, median difference at most 3 K.
+- The rules and limits of Test 2 and Addendum 1 stay as they are: patch finder, 30 K, 45 K, 245 K, 2,900 to 11,600 km2, 500 km2, hidden cells.
+- The search area follows from the corrected position. The area for the first position is reported as well, and a cold patch in either area counts.
+- PASS: the 02:57 pass shows at least 80 % of its area, not hidden, and neither pass has a patch 30 K or more colder than its surroundings in its area.
+- FAIL: a similar patch in either pass. UNCLEAR: anything else.
+- The result then replaces the one from version 5.3. Both are reported.
+- HIRS was brought in only to fill the gap in AVHRR. If AVHRR itself shows 80 % of the area, HIRS no longer decides, as Addendum 3 already says for the original orbit files. If not, the rule of Addendum 3 stays. The HIRS results are reported in both cases.
+- The original orbit files would replace this result, if they arrive.
+- Before the result is written down, the scan times and the image are drawn and looked at, because a seam was overlooked once.
 
