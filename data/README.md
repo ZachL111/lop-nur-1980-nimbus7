@@ -4,7 +4,7 @@ Everything that the one-command build needs is in this folder. The larger origin
 
 | Place | What it is |
 |---|---|
-| `raw/` | The two Nimbus 7 THIR orbit files of the morning of 16 October 1980, unchanged and set to read-only. `raw/other_days/` holds the 500 scan lines around Lop Nur from six more files |
+| `raw/` | The two Nimbus 7 THIR orbit files of 16 October 1980 around the time of the test, unchanged and set to read-only. `raw/other_days/` holds the 500 scan lines around Lop Nur from six more files |
 | `derived/` | Small files cut from the originals by the scripts named below |
 | `records/` | Facts taken from documents, with the source of each: records of the test, places of other air bursts, the list of literature searches |
 | `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit |

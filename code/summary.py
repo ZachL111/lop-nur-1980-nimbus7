@@ -1,4 +1,5 @@
 """Numbers that the text needs in another form than the tests write them -> results/summary.json. Nothing new is decided here."""
+import csv
 import datetime as dt
 import json
 import math
@@ -6,11 +7,14 @@ import pathlib
 
 import numpy as np
 
+import patches
+import placebo
 import test1_wind as t1
 import test2_before
 import test2_version7
 import thir
 import thir_files
+import winds
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
@@ -28,6 +32,25 @@ def load(name):
 def words(minutes):
     m = int(round(minutes))
     return f"{m // 60} h {m % 60:02d} min" if m >= 60 else f"{m} min"
+
+
+def view_of_the_trials():
+    """How slanted was the view in the second estimate for Test 3? View angle in the middle of the area where each imagined test puts its cloud."""
+    sites = {s: (la, lo) for s, _, la, lo in placebo.SITES}
+    ends = {(int(r[0]), r[1]): [float(v) for v in r[3:]] for r in list(csv.reader(open(ROOT / "data" / "derived" / "avhrr_endpoints.csv")))[1:]}
+    n, passes, angle, hit = len(winds.HEIGHTS), {}, [], []
+    for r in csv.DictReader(open(RES / "extra_avhrr.csv")):
+        if r["set"] not in ("TIROS-N_asc", "NOAA-07_asc") or float(r["seen"]) < placebo.SEEN or float(r["clear"]) < placebo.CLEAR:
+            continue
+        k = int(r["orbit"])
+        if k not in passes:
+            passes[k] = placebo.load_pass(ROOT / "data" / "derived" / "avhrr_passes" / f"{k:05d}.npz")
+        p, e = passes[k], ends[(k, r["site"])]
+        mask, _ = winds.predicted_area(np.array(e[:n]), np.array(e[n:]), *sites[r["site"]], p["vza"], p["az"])
+        angle.append(float(np.nanmean(p["vza"][mask])))
+        hit.append(float(r["strict"]) >= patches.PEAK)
+    angle, hit = np.array(angle), np.array(hit)
+    return dict(trials=len(angle), hits=int(hit.sum()), beyond_60=int((angle > 60).sum()), beyond_65=int((angle > 65).sum()), hits_beyond_60=int(hit[angle > 60].sum()), largest=float(angle.max()), largest_of_a_hit=float(angle[hit].max()))
 
 
 def main():
@@ -52,7 +75,6 @@ def main():
     out["gap_covers_minutes_after"] = (dt.datetime.fromisoformat(g["end"]) - SHOT).total_seconds() / 60
     out["jitter_samples"] = max(abs(k) for k in o["jitter"]["pattern"])
     out["scan_lines"] = o["as_filed"]["last_scan"] - o["as_filed"]["first_scan"] + 1
-    import csv
     out["balloon_stations"] = len({r["station"] for r in csv.DictReader(open(ROOT / "data" / "derived" / "balloons.csv"))})
     # wind
     h = {q["release_km"]: q for q in w["heights"]}
@@ -126,11 +148,14 @@ def main():
     q = [p for p in e["passes"] if p["seen"] > 0.8][0]
     out["evening"] = dict(time=q["pass_time"], hours_after=q["hours_after_image"], km_from_ground_zero=float(thir.distance_bearing(40.719, 89.651, q["centre_lat"], q["centre_lon"])[0]))
     n, whole, part, unseen = thir_files.counts()
-    out["thir_files"] = dict(wanted=n, whole=whole, part=part, never_opened=unseen)
+    out["thir_files"] = dict(wanted=n, whole=whole, part=part, known=whole + part, never_opened=unseen)
     # the second estimate for Test 3: are its predicted areas as large as the real one?
     areas = [float(r["area_km2"]) for r in csv.DictReader(open(RES / "extra_avhrr.csv"))
              if r["set"] in ("TIROS-N_asc", "NOAA-07_asc") and float(r["seen"]) >= 0.90 and float(r["clear"]) >= 0.80]
     out["trials_in_clear_scenes"], out["trial_area_km2"] = len(areas), float(np.mean(areas))
+    out["view_of_the_trials"] = view_of_the_trials()
+    s = o["two_channel"]
+    out["spot_of_the_guide_reads_warmer_by_k"] = s["reading_with_the_spot_of_the_guide"] - s["reading"]
     out["real_area_km2"] = next(a["area_km2"] for a in load("real_case")["areas"] if a["share"] == 0.9)
     v = load("verdict")
     out["if_the_main_assumption_is_worse"] = (v.get("provisional") or v)["one_at_a_time"]["chance that such a cloud still shows after two hours"]["probability"]

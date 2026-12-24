@@ -6,6 +6,7 @@ The rules are those of PREDICTIONS.md. As long as Test 3 has no data the odds ca
 UNDETERMINED, and the odds with the look-alike rate of other satellites (Addendum 4) are shown as provisional.
 """
 import csv
+import itertools
 import json
 import math
 import pathlib
@@ -147,15 +148,16 @@ def place_at_the_height_of_its_temperature(wind, cloud, area_km2):
     return place / total / (2 * math.pi * wind["sigma_km"][0] * wind["sigma_km"][1]) * area_km2 / INSIDE
 
 
-def side_views(f, hit, loose, depths, wind, density=None):
+def side_views(f, hit, loose, depths, wind, density=None, blurred=None):
     """Reported next to the verdict, but not able to change it (PREDICTIONS.md). depths: K below the surroundings, isolated natural patches.
-    density: natural patches per area in the passes of Nimbus 7 itself, against the satellites that stand in for it (other_days.py)."""
-    co = verdict.step(VISIBLE["central"], INSIDE, hit["central"], list(f.items()))[1]
+    density: natural patches per area in the passes of Nimbus 7 itself, against the satellites that stand in for it (other_days.py).
+    blurred: hit rate of the stand-in after its images were blurred to the sharpness of Nimbus 7."""
+    (_, co), (_, wo) = both(f, hit["central"], hit["least"])
     out = dict(loose_isolation=dict(central=both(f, rate(loose), loose["upper95"])[0][0], least=both(f, rate(loose), loose["upper95"])[1][0]))
     k = sum(x >= 60 for x in depths)
     ratio = DEEP_IF_TEST / ((k + 1) / (len(depths) + 1))
     out["depth_counted"] = dict(natural_patches=len(depths), as_deep_as_60K=k, ratio=ratio, central=co * ratio / (1 + co * ratio))
-    out["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4))
+    out["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4), least=wo / 4 / (1 + wo / 4))
     area = next(a["area_km2"] for a in json.load(open(RES / "real_case.json"))["areas"] if a["share"] == INSIDE)
     seen = json.load(open(RES / "observation.json"))
     q = place_at_the_height_of_its_temperature(wind, {**seen["two_channel"], "coldest_sample": seen["as_filed"]["t_min"]}, area)
@@ -167,6 +169,9 @@ def side_views(f, hit, loose, depths, wind, density=None):
         k = density["nimbus_7"]["strict_per_million_km2"] / density["second_estimate"]["strict_per_million_km2"]
         (c, _), (w, _) = both(f, k * hit["central"], k * hit["least"])
         out["rate_scaled_to_nimbus_7"] = dict(times=k, rate=k * hit["central"], central=c, least=w)
+        k = density["nimbus_7"]["strict_per_million_km2"] / density["second_estimate_blurred"]["strict_per_million_km2"]      # the same at equal sharpness
+        (c, _), (w, _) = both(f, k * rate(blurred), k * blurred["upper95"])
+        out["rate_scaled_at_equal_sharpness"] = dict(times=k, rate=k * rate(blurred), upper95=k * blurred["upper95"], central=c, least=w)
     return out
 
 
@@ -178,6 +183,24 @@ def range_of(p):
     v.update({f"{k}, {a}": q[a] for k, q in p["reported_only"].items() for a in ("central", "least") if a in q})
     a, b = min(v, key=v.get), max(v, key=v.get)
     return dict(low=v[a], low_is=a, high=v[b], high_is=b, choices=len(v))
+
+
+def two_choices_at_once(p):
+    """Lowest and highest probability if two of the choices beside the odds hold together. Each of them multiplies the odds. Two choices
+    about the same input are never combined."""
+    def odds(x):
+        return x / (1 - x)
+    views = {f"air {r['air']}": ("air", r) for r in p["rows"] if r["air"] != "not counted"}
+    views.update({k: ("rate" if "rate" in k or "isolation" in k else k, q) for k, q in p["reported_only"].items()})
+    views["chance to be seen 0.1"] = ("seen", dict(central=p["one_at_a_time"]["chance that such a cloud still shows after two hours"]["probability"]))   # the other column has it anyway
+    v = {}
+    for (a, (i, q)), (b, (j, r)) in itertools.combinations(views.items(), 2):
+        for k in ("central", "least"):
+            if i != j and k in q and k in r:
+                o = odds(q[k]) * odds(r[k]) / odds(p[k])
+                v[f"{a} and {b}, {k}"] = o / (1 + o)
+    a, b = min(v, key=v.get), max(v, key=v.get)
+    return dict(low=v[a], low_is=a, high=v[b], high_is=b, pairs=len(v))
 
 
 def main():
@@ -211,8 +234,8 @@ def main():
             hit, f = dict(central=rate(q), least=q["upper95"]), ratios(res, d)
             depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "avhrr_patches.csv")) if x["isolated"] == "True" and x["blurred"] == "0" and x["set"] in ("TIROS-N_asc", "NOAA-07_asc")]
             out["provisional"] = dict(hit_rate=hit, factors=f, central=rows[2]["central"], least=rows[2]["least"], rows=rows, **one_at_a_time(f, hit),
-                                      reported_only=side_views(f, hit, d["other"]["sharp"]["afternoon_loose"], depths, d["wind"], load("other_days.json")["density"]))
-            out["provisional"]["range"] = range_of(out["provisional"])
+                                      reported_only=side_views(f, hit, d["other"]["sharp"]["afternoon_loose"], depths, d["wind"], load("other_days.json")["density"], d["other"]["blurred"]["afternoon"]))
+            out["provisional"]["range"], out["provisional"]["two_at_once"] = range_of(out["provisional"]), two_choices_at_once(out["provisional"])
             if d["hirs"] and d["hirs"]["result_as_written"] == "FAIL":
                 alt = {**res, 2: {**res[2], "result": "FAIL"}}
                 (c, _), (w, _) = both(ratios(alt, d), rate(q), q["upper95"])
@@ -242,7 +265,7 @@ def main():
         out.update(one_at_a_time(f, hit))
         depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
         out["reported_only"] = side_views(f, hit, d["placebo"]["loose"], depths, d["wind"])
-        out["range"] = range_of({**out, "rows": []})                    # reported wherever the central value is given (Addendum 7)
+        out["range"], out["two_at_once"] = (g({**out, "rows": []}) for g in (range_of, two_choices_at_once))      # reported wherever the central value is given (Addendum 7)
     json.dump(out, open(RES / "verdict.json", "w"), indent=1)
     names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}
     with open(RES / "scorecard.csv", "w", newline="") as fh:

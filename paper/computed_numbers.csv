@@ -1,0 +1,231 @@
+text,result,rounding,phrase
+paper,summary/image_after_test,, passed {} later. Its infrared image shows 
+paper,summary/cloud_km,digits -1," image shows a cold cloud about {} km from ground zero, with clear "
+paper,observation/patch/depth_k,," zero, with clear sky around it, {} K colder than the desert. Is it "
+paper,summary/noaa6_second/before,,", another satellite, passed {} before the test and shows no "
+paper,test2_version7/passes/1/areas/corrected/visible,scale 100," cloud upwind, but it shows only {} % of the area, and our rule asks "
+paper,test5_records/main_layer_km/0,, report put the main cloud at {} to 
+paper,test5_records/main_layer_km/1,, to {} km two days later. Ozone data 
+paper,verdict/provisional/hirs_rule_as_written/central,scale 100, as fixed give a probability of {} % that this is the cloud of the 
+paper,verdict/provisional/hirs_rule_as_written/least,scale 100, this is the cloud of the test ({} % with the least favourable 
+paper,verdict/provisional/central,scale 100," we had seen its data, it is {} % ("
+paper,verdict/provisional/least,scale 100, % ({} %). This looks more certain than 
+paper,verdict/provisional/central,scale 100, the {} % becomes 
+paper,summary/if_the_main_assumption_is_worse,scale 100, % becomes {} %. Other choices that can be 
+paper,verdict/provisional/range/low,scale 100," made one at a time, give {} to "
+paper,verdict/provisional/range/high,scale 100," to {} %, two at a time as little as "
+paper,verdict/provisional/two_at_once/low,scale 100," %, two at a time as little as {} %. Our verdict is: undetermined. "
+paper,"test5_records/km_from_the_place_used/ISC Bulletin, event 637150",," readings, lies {} km to the north-east of it, and "
+paper,test5_records/other_air_bursts/count,," of it, and none of the {} other air bursts in Gupta's list "
+paper,test5_records/other_air_bursts/nearest_to_the_isc_place_km,, in Gupta's list is closer than {} km to that point. The Los Alamos 
+paper,"test5_records/km_from_the_place_used/Carmichael and Williams 2026, Table 1",, The Los Alamos list has a place {} km from Gupta's. We found no 
+paper,test5_records/main_layer_km/0,," feet, which is {} to "
+paper,test5_records/main_layer_km/1,," to {} km, with other debris lower and "
+paper,test5_records/lowest_sampled_km,," America took no samples below {} km, so they say nothing about "
+paper,summary/pass_before_minutes_after_test,," first pass would have reached it {} minutes after the explosion, but "
+paper,summary/gap_start,, but the file has a gap from {} to 
+paper,summary/gap_end,, to {} UTC. The second pass came at 
+paper,test5_records/searches,digits -2," this cloud before. In about {} searches, most of them in "
+paper,summary/balloon_stations,," , Weather balloons , {} stations around Lop Nur , Check "
+paper,observation/corrected/view_zenith,," lies near the edge of the view, {} degrees away from the vertical. "
+paper,summary/sample_km_along_track,," There, one sample covers about {} by "
+paper,summary/sample_km_along_scan,, by {} km. We wrote a new decoder from 
+paper,observation/jitter/largest,," in step. Each line starts up to {} samples off, in a pattern that "
+paper,observation/jitter/edge_scatter_as_stored,, it. There the scatter falls from {} to 
+paper,observation/jitter/edge_scatter_with_rule,, to {} samples. - Stored positions. The 
+paper,observation/registration/samples,," warmth of sunlit slopes. With {} clear samples, all corrections "
+paper,observation/corrected/east_of_file_km,, move the middle of the cloud {} km east and 
+paper,observation/corrected/north_of_file_km,, km east and {} km north of the place in the 
+paper,summary/largest_other_fit_km,, in the fit move it by up to {} km more. We take the place to be 
+paper,observation/corrected/parallax_km_per_km,, the satellite. Here the shift is {} km to the east for each km of 
+paper,observation/as_filed/t_min,," so even the coldest reading, {} K, is warmer than the cloud. The "
+paper,observation/two_channel/kelvin,," of known temperature. It gives {} K for our cloud, with a wide "
+paper,observation/two_channel/low,," our cloud, with a wide range: {} to "
+paper,observation/two_channel/high,," to {} K holds two thirds of the cases, "
+paper,observation/two_channel/low95,," two thirds of the cases, and {} to "
+paper,observation/two_channel/high95,, to {} K holds 
+paper,summary/spot_of_the_guide_reads_warmer_by_k,," less well, the method would read {} K more. In ERA"
+paper,observation/two_channel/kelvin,, the air above that place has {} K at 
+paper,test1_wind/height_from_temperature/km,, K at {} km. From there up to about 
+paper,test1_wind/height_from_temperature/low_km,," lowest height for the top, about {} km, but no highest one. For a "
+paper,summary/height_km,, but no highest one. For a top at {} km the middle of the cloud was 
+paper,summary/cloud_lat,," the middle of the cloud was at {} N, "
+paper,summary/cloud_lon,digits 2," N, {} E, which is "
+paper,summary/cloud_km,," E, which is {} km from ground zero toward the "
+paper,summary/height_km,," place of the cloud for a top at {} km, and the short line shows how "
+paper,other_days/day_before/clock/0,,th natural clouds crossed it. At {} UTC one lay 
+paper,other_days/day_before/first/true_km,, UTC one lay {} km from ground zero. At 
+paper,other_days/day_before/clock/1,, km from ground zero. At {} one lay 
+paper,other_days/day_before/second/true_km,," one lay {} km from it, only "
+paper,other_days/day_before/second/km_from_the_place_of_the_cloud,," km from it, only {} km from where our cloud was a "
+paper,other_days/day_before/second/depth_k,," cloud was a day later. It was {} K colder than its surroundings, "
+paper,other_days/day_before/second/area_km2,," half as much as ours, it covered {} km², and "
+paper,other_days/day_before/second/ring_clear,scale 100," km², and {} % of the ring around it was "
+paper,other_days/day_before/most_isolated/ring_clear,scale 100," isolated like ours, with {} % of its ring clear. It was "
+paper,other_days/day_before/most_isolated/depth_k,, % of its ring clear. It was {} K colder than its surroundings 
+paper,other_days/day_before/most_isolated/area_km2,," its surroundings and covered {} km², but it lay "
+paper,other_days/day_before/most_isolated/true_km,," km², but it lay {} km north-north-east of ground "
+paper,summary/first_version_off_km,, three positions differ by up to {} km. Each time we ran every test 
+paper,summary/blind_centre_off_km,, place for the cloud now lies {} km from ours. Its cloud 
+paper,blind_reanalysis/top_temperature_k,," ours. Its cloud temperature, {} K, is within our wide range. It "
+paper,blind_reanalysis/top_km,," it used, this means a height of {} km, and in the air of that day "
+paper,summary/blind_top_in_air_of_the_day_km,," km, and in the air of that day {} km. Among "
+paper,blind_reanalysis/patches_found,, km. Among {} isolated cold patches over clear 
+paper,observation/patch/area_km2,," By this measure our cloud covers {} km², its core is "
+paper,observation/patch/depth_k,," km², its core is {} K colder than its surroundings, "
+paper,observation/patch/ring_clear,scale 100," than its surroundings, and {} % of the ring is clear. == From "
+paper,real_case/smallest_share_that_holds_it,scale 100," in the smallest area that holds {} % of them. - If it did not, "
+paper,test1_wind/best/release_km,," Of these heights the highest, {} km, fits best. It ends "
+paper,test1_wind/best/miss_km,," km, fits best. It ends {} km from the cloud, or "
+paper,test1_wind/best/sigma,," km from the cloud, or {} sigma. So by our rule the wind "
+paper,summary/heights_within_2_sigma/0/0,, the best fit of all. Air from {} to 
+paper,summary/heights_within_2_sigma/0/1,, to {} km and from 
+paper,summary/heights_within_2_sigma/1/0,, km and from {} to 
+paper,summary/heights_within_2_sigma/1/1,," to {} km fits, and "
+paper,summary/wind_best_of_all/release_km,," km fits, and {} km fits best, with "
+paper,summary/wind_best_of_all/sigma,," km fits best, with {} sigma. Air from "
+paper,summary/wind_9.5/release_km,, sigma. Air from {} km misses by 
+paper,summary/wind_9.5/sigma,, km misses by {} sigma. If this is the cloud of 
+paper,summary/heights_within_2_sigma/0/0,," test, we see debris from about {} km and above. The temperature "
+paper,summary/average_cloud/0.6_mt/from_km,," megatons, {} to "
+paper,summary/average_cloud/0.6_mt/to_km,," to {} km, its middle would lie "
+paper,summary/average_cloud/0.6_mt/miss_km,," km, its middle would lie {} km from our cloud, in air of "
+paper,summary/average_cloud/0.6_mt/air_k,," km from our cloud, in air of {} K on average. We worked this out "
+paper,blind_reanalysis/length_km,, The other session finds a streak {} km long and 
+paper,blind_reanalysis/width_km,," km long and {} km wide, drawn out toward "
+paper,blind_reanalysis/bearing_deg,," km wide, drawn out toward {} degrees. Debris from "
+paper,summary/debris_line_8_to_12_km/bearing,," of nearly the same direction, {} degrees, but the same winds draw "
+paper,check_balloons/layer_200_400/winds,, that day. Its winds differ from {} balloon winds between 
+paper,check_balloons/layer_200_400/rms_u,, hPa by {} m/s per component. We had 
+paper,summary/height_km,, dot is the cloud for a top at {} km. For a higher top it lies 
+paper,observation/corrected/parallax_km_per_km,, km. For a higher top it lies {} km farther west per km. b: 
+paper,blind_reanalysis/vapour_times,, a standard October atmosphere by {}. So the air may have been moist 
+paper,summary/strip_kelvin,, the height of the cloud. It is {} K cooler than its sides (
+paper,summary/lowest_air_km,," the lowest air does move {} km toward the west-northwest, "
+paper,test1_wind/strip/share_upwind,scale 100, is. But in our calculation only {} % of the low debris would appear 
+paper,test1_wind/strip/ratio,, odds are therefore multiplied by {}. == Test 
+paper,test2_version7/passes/0/pass_time,, passed at {} and 
+paper,test2_version7/passes/1/pass_time,, and {} UTC. We followed the cloud 
+paper,test2_version7/passes/1/areas/corrected/area_km2,digits -2, the second pass the area covers {} km². 
+paper,test2_version7/passes/0/areas/corrected/greatest_contrast,, The greatest contrast is {} K in the first pass and 
+paper,test2_version7/passes/1/areas/corrected/greatest_contrast,," K in the first pass and {} K in the second, against "
+paper,observation/patch/depth_k,," K in the second, against {} K for our cloud. But the public "
+paper,test2_version7/passes/0/areas/corrected/visible,scale 100, places. Together they show {} % of the area of the first pass 
+paper,test2_version7/passes/1/areas/corrected/visible,scale 100, the area of the first pass and {} % of the second. The rule asks 
+paper,test2_version7/passes/1/areas/first/visible,scale 100, the same rule would have given {} % and a pass. This is the one 
+paper,test2_version7/paths_seen_clear/corrected,scale 100," lets a natural cloud arrive, {} % were seen clear in at least "
+paper,summary/noaa6_at_the_place_of_the_cloud/0/pass_time,, was clear at {} but was not seen at 
+paper,summary/noaa6_at_the_place_of_the_cloud/1/pass_time,, but was not seen at {}. We have no image from the hours 
+paper,test2_hirs/passes/1/coldest_k,," did look, the ground was warm, {} to "
+paper,test2_hirs/passes/1/warmest_k,, to {} K. The rule we had written for 
+paper,test2_hirs/passes/1/rules/as_written/patch_from_k,," limit for a cold patch shrank to {} K, and warm desert counted as "
+paper,test2_hirs/passes/1/rules/corrected/patch_from_k,," we had written down beforehand, {} K, there is no cold patch, and "
+paper,summary/evening/time,," this result. In the evening, at {} UTC, NOAA-"
+paper,summary/evening/km_from_ground_zero,digits -1," have carried the cloud, about {} km from ground zero. No separate "
+paper,summary/thir_files/wanted,, test has no data yet. It needs {} Nimbus 
+paper,summary/thir_files/whole,, not downloaded them yet. We knew {} of them as a whole and 
+paper,summary/thir_files/part,, of them as a whole and {} in part before we wrote the 
+paper,summary/thir_files/never_opened,, we wrote the rules. The other {} have never been opened. Without 
+paper,extra_avhrr/sharp/afternoon/trials,," (@fig-placebo). In {} imagined tests in clear scenes, "
+paper,extra_avhrr/sharp/afternoon/hits,, patch lay in the predicted area {} times. That is 
+paper,extra_avhrr/sharp/afternoon/rate,scale 100," times. That is {} %, with an upper limit of "
+paper,extra_avhrr/sharp/afternoon/upper95,scale 100," %, with an upper limit of {} % at "
+paper,extra_avhrr/sharp/afternoon/deepest,,". One of the eight is {} K colder than its surroundings, "
+paper,extra_avhrr/sharp/by_set/TIROS-N_asc/hits,, care. - The two years differ: {} hits in 
+paper,extra_avhrr/sharp/by_set/TIROS-N_asc/trials,, hits in {} trials in 
+paper,extra_avhrr/sharp/by_set/NOAA-07_asc/hits,,", {} in "
+paper,extra_avhrr/sharp/by_set/NOAA-07_asc/trials,, in {} in 
+paper,extra_avhrr/sharp/afternoon_loose/rate,scale 100," With loose isolation the rate is {} %, and the deepest hit, "
+paper,extra_avhrr/sharp/afternoon_loose/deepest,," %, and the deepest hit, {} K, is deeper than our cloud. - "
+paper,other_days/density/nimbus_7/passes,, more natural patches. In the {} passes that we know we now count 
+paper,other_days/density/nimbus_7/strict,," passes that we know we now count {} strictly isolated ones, or "
+paper,other_days/density/nimbus_7/strict_per_million_km2,," strictly isolated ones, or {} per million km², against "
+paper,other_days/density/second_estimate/strict_per_million_km2,," per million km², against {} in the second estimate. Scaled "
+paper,verdict/provisional/reported_only/rate_scaled_to_nimbus_7/rate,scale 100," up by this, the rate would be {} %. At equal sharpness the gap is "
+paper,other_days/density/second_estimate_blurred/strict_per_million_km2,, of the second estimate show only {} patches per million km². Their 
+paper,extra_avhrr/blurred/afternoon/rate,scale 100," per million km². Their rate, {} %, then scales up to "
+paper,verdict/provisional/reported_only/rate_scaled_at_equal_sharpness/rate,scale 100," %, then scales up to {} %. - The view. We see our cloud "
+paper,observation/corrected/view_zenith,, %. - The view. We see our cloud {} degrees away from the vertical. 
+paper,summary/view_of_the_trials/beyond_60,, away from the vertical. Only {} of the 
+paper,extra_avhrr/sharp/afternoon/trials,, of the {} imagined tests put their cloud 
+paper,summary/view_of_the_trials/largest,," degrees, the farthest at {}, and none of them is a hit. So "
+paper,other_days/day_before/clock/1,, two hours before the image of {} UTC on the 
+paper,other_days/passes/3/test_imagined_at_ground_zero/clear,scale 100," does not count, because only {} % of the area was clear. "
+paper,test4_prediction/cloud_8_12_km/area_km2,digits -3," would be by then, an area of {} km² around "
+paper,test4_prediction/cloud_8_12_km/centre_lat,," km² around {} N, "
+paper,test4_prediction/cloud_8_12_km/centre_lon,," N, {} E, and how strong the signal "
+paper,test4_ozone/cloud_8_12_km/largest_expected,, megaton at most {} Dobson units averaged over the 
+paper,test4_ozone/higher_12_18_km/largest_expected,," units averaged over the area, or {} if the debris is higher up, "
+paper,test4_ozone/cloud_8_12_km/noise,," up, against a natural noise of {} units. So this test could hardly "
+paper,test4_ozone/cloud_8_12_km/difference_17,, not. The measured difference is {} units. The other days of the 
+paper,test4_ozone/cloud_8_12_km/usual_difference,," The other days of the month have {} on average, so it stands out by "
+paper,test4_ozone/cloud_8_12_km/sigma_17,," on average, so it stands out by {} times the noise. == Test "
+paper,test5_records/main_layer_km/0,, the test puts the main cloud at {} to 
+paper,test5_records/main_layer_km/1,," to {} km, the records of the time "
+paper,verdict/provisional/hirs_rule_as_written/central,scale 100," a fail, and the probability is {} % with the central values and "
+paper,verdict/provisional/hirs_rule_as_written/least,scale 100, % with the central values and {} % with the least favourable 
+paper,verdict/provisional/central,scale 100, limit the probability is {} % and 
+paper,verdict/provisional/least,scale 100, % and {} %. The second pair looks more 
+paper,verdict/provisional/central,scale 100,", the {} % becomes "
+paper,summary/if_the_main_assumption_is_worse,scale 100," % becomes {} %. Apart from the rule for HIRS, "
+paper,verdict/provisional/range/low,scale 100," one at a time, they reach from {} to "
+paper,verdict/provisional/range/high,scale 100, to {} %. The two worst at once give 
+paper,verdict/provisional/two_at_once/low,scale 100, %. The two worst at once give {} %. The likeliest change may be 
+paper,verdict/provisional/rows/1/central,scale 100, and then the pair would be {} % and 
+paper,verdict/provisional/rows/1/least,scale 100, % and {} %. #figure( table(columns: (
+paper,verdict/provisional/hirs_rule_as_written/central,scale 100," fails by the rule for HIRS) , {} % , "
+paper,verdict/provisional/hirs_rule_as_written/least,scale 100," % , {} % , table.hline(stroke: "
+paper,verdict/provisional/rows/2/central,scale 100," its data, moisture left out , {} % , "
+paper,verdict/provisional/rows/2/least,scale 100," % , {} % , The same if the air turns "
+paper,verdict/provisional/rows/0/central,scale 100," have been too dry for cirrus , {} % , "
+paper,verdict/provisional/rows/0/least,scale 100," % , {} % , The same if the air turns "
+paper,verdict/provisional/rows/1/central,scale 100," out to have been moist enough , {} % , "
+paper,verdict/provisional/rows/1/least,scale 100," % , {} % , Loose isolation instead of "
+paper,verdict/provisional/reported_only/loose_isolation/central,scale 100," isolation instead of strict , {} % , "
+paper,verdict/provisional/reported_only/loose_isolation/least,scale 100," % , {} % , Hit rate scaled up to the "
+paper,verdict/provisional/reported_only/rate_scaled_to_nimbus_7/central,scale 100," shows , {} % , "
+paper,verdict/provisional/reported_only/rate_scaled_to_nimbus_7/least,scale 100," % , {} % , The same, compared at equal "
+paper,verdict/provisional/reported_only/rate_scaled_at_equal_sharpness/central,scale 100," compared at equal sharpness , {} % , "
+paper,verdict/provisional/reported_only/rate_scaled_at_equal_sharpness/least,scale 100," % , {} % , Odds divided by four, for "
+paper,verdict/provisional/reported_only/four_tests_looked_at/central,scale 100," tests that we looked at , {} % , "
+paper,verdict/provisional/reported_only/four_tests_looked_at/least,scale 100," % , {} % , Chance to be seen after two "
+paper,verdict/provisional/one_at_a_time/chance that such a cloud still shows after two hours/probability,scale 100,", nothing else changed , {} % , , Place of the cloud weighed "
+paper,verdict/provisional/reported_only/place_at_the_height_of_its_temperature/central,scale 100," that its temperature allows , {} % , "
+paper,verdict/provisional/reported_only/place_at_the_height_of_its_temperature/least,scale 100," % , {} % , Depth of the cloud counted , "
+paper,verdict/provisional/reported_only/depth_counted/central,scale 100," % , Depth of the cloud counted , {} % , , table.hline(stroke: "
+paper,verdict/provisional/reported_only/depth_counted/as_deep_as_60K,," help the claim, because only {} of the "
+paper,verdict/provisional/reported_only/depth_counted/natural_patches,, of the {} strictly isolated natural 
+paper,other_days/same_image/at_or_below_285/km,digits -1," cloud. The next colder spots lie {} km away, a large natural cloud "
+paper,other_days/same_image/at_or_below_270/km,digits -1," large natural cloud begins about {} km to the south, and "
+paper,other_days/same_image/as_cold_as_the_cloud/km,digits -1," km to the south, and {} km to the east-southeast it is "
+paper,summary/scan_lines,, be ruled out. The cloud spans {} scan lines and 
+paper,observation/as_filed/samples_below_285,," scan lines and {} samples, and it shows in both "
+paper,extra_avhrr/sharp/afternoon/rate,scale 100, On two other satellites it was {} %. - Records that put all debris 
+paper,summary/debris_12_to_18_km/coldest_air_k,," look as cold as the air there, {} to "
+paper,summary/debris_12_to_18_km/warmest_air_k,," to {} K, and fill many samples. The "
+paper,observation/as_filed/t_min,, The coldest sample reads {} K. So if this is the cloud of 
+README,summary/cloud_km,digits -1," with clear sky around it, about {} km from the place of the "
+README,verdict/provisional/hirs_rule_as_written/central,scale 100, as we fixed them in advance {} % 
+README,verdict/provisional/hirs_rule_as_written/least,scale 100, % {} % With one faulty rule 
+README,verdict/provisional/central,scale 100, after we had seen its data {} % 
+README,verdict/provisional/least,scale 100, % {} % The faulty rule is for a 
+README,verdict/visible/central,scale 100, has measured it. We assume {} %. With 
+README,verdict/visible/least,scale 100," %. With {} % instead, "
+README,verdict/provisional/central,scale 100," % instead, {} % becomes "
+README,summary/if_the_main_assumption_is_worse,scale 100," % becomes {} %. Apart from the faulty rule, "
+README,verdict/provisional/range/low,scale 100," at a time, give anything from {} to "
+README,verdict/provisional/range/high,scale 100, to {} %. The two worst together give 
+README,verdict/provisional/two_at_once/low,scale 100, %. The two worst together give {} %. - It uses a stand-in for Test 
+README,test1_wind/best/release_km,," where our rule looks, air from {} km comes closest. It ends "
+README,test1_wind/best/miss_km,," km comes closest. It ends {} km from the cloud, which fits. "
+README,test2_version7/passes/1/areas/corrected/visible,scale 100, rule Another satellite saw {} % of the area where a natural 
+README,summary/thir_files/wanted,, such a cloud there NO DATA Needs {} files from NASA. We have never 
+README,summary/thir_files/never_opened,, from NASA. We have never opened {} of them. The stand-in: we 
+README,extra_avhrr/sharp/afternoon/trials,, them. The stand-in: we imagined {} tests on other days in the 
+README,extra_avhrr/sharp/afternoon/rate,digits 1 scale 100, the test cloud. That happened in {} % of them. By our own rule even 
+README,test5_records/main_layer_km/0,digits 1, days later put the main cloud at {} to 
+README,test5_records/main_layer_km/1,digits 1, to {} km. It does not name its source 
+README,summary/thir_files/known,, from three Octobers. We knew {} of the 
+README,summary/thir_files/wanted,," of the {} files, whole or in part, before "
+README,summary/thir_files/never_opened,, we wrote the rules. The other {} have never been opened. They are 
+README,summary/thir_files/known,," were opened, apart from the {} files that we knew. They are in "

@@ -124,10 +124,21 @@
   "wanted": 155,
   "whole": 2,
   "part": 6,
+  "known": 8,
   "never_opened": 147
  },
  "trials_in_clear_scenes": 678,
  "trial_area_km2": 20022.566371681416,
+ "view_of_the_trials": {
+  "trials": 678,
+  "hits": 8,
+  "beyond_60": 9,
+  "beyond_65": 0,
+  "hits_beyond_60": 0,
+  "largest": 64.0228855721393,
+  "largest_of_a_hit": 55.98655462184875
+ },
+ "spot_of_the_guide_reads_warmer_by_k": 7.645119825682286,
  "real_area_km2": 21600.0,
  "if_the_main_assumption_is_worse": 0.8356614626129828
 }

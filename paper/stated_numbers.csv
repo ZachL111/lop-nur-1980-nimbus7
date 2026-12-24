@@ -1,138 +1,147 @@
-source,number,next_to,meaning,place
-upi17,04:30,"UTC, half past noon in Beijing",time of the explosion,"12:30 a.m. EDT in the story, which is 04:30 UTC"
-upi17,200,kilotons and 1 megaton,lower end of the US estimate,paragraph on the US Energy Department
-upi17,1,megaton,"upper end of the US estimate, megatons",paragraph on the US Energy Department
-unscear,0.6,Later sources say,"total yield, megatons","Table 1, page 195, line of 16 October 1980"
-unscear,0.39,UNSCEAR puts,"fission debris put into the stratosphere, megatons","Table 1, page 195, last column of that line"
-unscear,0.5,megatons of fission,"fission yield, megatons","Table 1, page 195, same line"
-reed,0.7,megatons,"yield, megatons","the article says 700 kilotons; Wright and De Geer, page 103, say 0.7 megatons"
-carmichael,2026,A report of,year of the report,title page and the record at OSTI
-carmichael,0.73,from Los Alamos lists,"yield taken from the literature, megatons","Table 1, page 8 of the file, event CHIC 26"
-carmichael,1.15,and finds,"the authors' own estimate, megatons","Table 2, page 8 of the file, period 20.5 s"
-carmichael,0.58,with a range from,lower end of that estimate,"Table 2, same line"
-carmichael,2.31,with a range from 0.58 to,upper end of that estimate,"Table 2, same line"
-carmichael,0.8,Lists say,"height of the burst, km","Table 1, column HoB"
-gupta,04:30:29.67,seismic waves,"time of the explosion, UTC","Table 2, page 216"
-gupta,40.719,UTC at,latitude,"Table 2, page 216"
-gupta,89.651,E,longitude,"Table 2, page 216"
-isc,7,from only,readings used for the Centre's own solution,"event 637150, column Ndef"
-lipikhina,8,and 8 km,"height of the burst, km","Table 1, with a note that names Gusev and others as the origin"
-wang,80,A soldier who watched from,"distance of the writer from ground zero, km",description of the day of the test
-wang,2020,away wrote in,year of the article,"date at the top of the page, 30 July 2020"
-wang,2,the bomb went off about,"height of the burst, km",description of the explosion
-upi18,"30,000",main cloud was at,"lower edge of the main cloud, feet",paragraph on the main cloud
-upi18,"40,000","to 40,000 feet","upper edge of the main cloud, feet",paragraph on the main cloud
-kownacka,9,over Poland on the,days after the explosion,"page 7 of the file, paragraph on caesium in the stratosphere"
-roberts,11.3,over Michigan in December at,"lowest level flown, km",page I-237: four levels from 11.28 to 13.1 km
-roberts,13.1,to 13.1 km,"highest level flown, km",page I-237
-leifer,19.2,in April at up to,"highest level with fresh debris, km","tables of the mission of April 1981, pages II-219 and II-220"
-telegadas,8.5,of such a cloud near,"average base for 0.6 megatons, km","Figure 3, page I-58, curve for the middle latitudes, read by us"
-telegadas,15.5,near 8.5 and,"average top for 0.6 megatons, km","Figure 3, page I-58, read by us (15.4)"
-telegadas,0.6,15.5 km for,"yield at which the curve is read, megatons",UNSCEAR's yield
-telegadas,0.6,average cloud of,"yield at which the curve is read, megatons",UNSCEAR's yield
-telegadas,10,and near,"average base for 1.15 megatons, km","Figure 3, page I-58, read by us (10.2)"
-telegadas,18,and near 10 and,"average top for 1.15 megatons, km","Figure 3, page I-58, read by us"
-telegadas,1.15,18 km for,"yield at which the curve is read, megatons",the estimate from Los Alamos
-wright,14,December 1978,day of the test that the satellite Vela 6911 must have seen,"pages 102 and 103, and note 21"
-apollo,27,December 1968,day of the test in the photographs,section on the test
-thirguide,11.5,Infrared scans at,"wavelength, micrometres","section 2.1, page 20"
-thirguide,6.7,"and 6.7 µm, orbit by orbit","wavelength, micrometres","section 2.1, page 20"
-thirguide,955,Nimbus 7 flew about,"height of the orbit, km","section 1.1, page 1"
-thirguide,11.5,it measured the temperature of the ground,"wavelength, micrometres","section 2.1, page 20"
-thirguide,6.7,lets us separate cloud from ground,"wavelength, micrometres","section 2.1, page 20"
-thirguide,6.7,clear sky around the cloud at,"wavelength, micrometres","section 2.1, page 20"
-thirdata,06:34,The second pass came at,"time of the image, UTC",time stored in the file for scan 3048
-thirdata,06:34,"16 October 1980,","time of the image, UTC",time stored in the file for scan 3048
-thirdata,06:34,the place where the cloud was at,"time of the image, UTC",time stored in the file for scan 3048
-patmosxdata,11,Infrared image at,"wavelength, micrometres",description of the variable temp_11_0um_nom in the file
-patmosxdata,0.1,on a grid of,"size of a cell, degrees",spatial_resolution in the file
-patmosxdata,5.3,versions,version,title of the record
-patmosx7,7,versions 5.3 and,version,title of the record
-tomsguide,51,because it scanned only to,"largest scan angle, degrees","section 2, pages 7 and 13 of the file"
-gilmore,0.8,"nitrogen oxides, about","molecules per megaton, factor",abstract
-gilmore,10,about 0.8 times,"molecules per megaton, base of the power",abstract
-gilmore,32,molecules per megaton,"molecules per megaton, exponent",abstract
-msc53,1978,scanned the films from April,first month of the scanned infrared films,"table on page 48: 1 April 1978 to 1 March 1981, every three hours"
-msc53,1981,to March,last month of the scanned infrared films,table on page 48
-rules,16,October 1980,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-rules,16,appeared on the 16th,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-rules,16,of the 16th itself,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-rules,16,see our cloud on the 16th,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-rules,16,October 1980 China exploded,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-rules,16,a weather satellite image of,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-rules,14,On the 14th and the 17th it was clear,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,17,On the 14th and the 17th it was clear,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,15,On the 15th natural clouds crossed it,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,14,in all passes from,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,17,to 17 October,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,15,On the 15th natural clouds passed there,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,15,UTC on the 15th,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
-rules,17,region downwind on the,day of the ozone map,PREDICTIONS.md: when TOMS passes on 17 October
-rules,0.3,We assume,"chance that such a cloud is still visible after two hours, central","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-rules,0.3,a chance of,the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-rules,0.3,instead of,the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-rules,0.1,nobody has measured it. With,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-rules,0.1,in the least favourable case,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-rules,0.1,after two hours,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-rules,24,December 2026,day of the work,"PREDICTIONS.md: Addendum 1, 24 December 2026"
-rules,32,"positions per line, but only",positions per scan line that were computed,PREDICTIONS.md: but only 32 of them were computed
-rules,20,From there up to about,"height up to which the air has this temperature, km",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
-rules,219,it stays between,"highest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
-rules,210,between 219 and,"lowest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
-rules,9.3,had already carried air from,"height of the balloon winds used earlier, km",PREDICTIONS.md: carry air at 9.3 km from ground zero
-rules,12,with our strict definition of isolation,"natural patches in the seven known passes, strict",PREDICTIONS.md: 12 with our strict definition of isolation
-rules,79,with the loose one,"natural patches in the seven known passes, loose",PREDICTIONS.md: 79 with our loose one
-rules,7,of the record in Test 2,version of the NOAA record,PREDICTIONS.md: version 7 of the NOAA record
-rules,10,It puts the image on a,"grid, km",PREDICTIONS.md: put on a 10 km equal-area grid
-rules,150,with the clear surroundings within,"radius of the comparison, km",PREDICTIONS.md: compared with the 80th percentile within 150 km
-rules,15,connected group of cells at least,"limit of a patch, K",PREDICTIONS.md: connected group of cells at least 15 K colder than that
-rules,30,with a core at least,"limit of its core, K",PREDICTIONS.md: a coldest cell at least 30 K colder than its surroundings
-rules,500,colder and an area of,"smallest area, square km","PREDICTIONS.md: an area of 500 to 30,000 km2"
-rules,"30,000",an area of 500 to,"largest area, square km","PREDICTIONS.md: an area of 500 to 30,000 km2"
-rules,95,It is strictly isolated if at least,"clear share of the ring, percent",PREDICTIONS.md: at least 95 % of the ring 20 to 60 km outside it is clear
-rules,20,of a ring,"inner edge of the ring, km",PREDICTIONS.md: at least 95 % of the ring 20 to 60 km outside it is clear
-rules,60,of a ring 20 to,"outer edge of the ring, km",PREDICTIONS.md: at least 95 % of the ring 20 to 60 km outside it is clear
-rules,80,and loosely isolated from,"clear share of the ring, loose, percent",PREDICTIONS.md: The loose version asks for 80 %
-rules,90,"where the wind takes it, which holds","share of the parcels in the predicted area, percent",PREDICTIONS.md: The area is the smallest one that holds 90 % of the parcels
-rules,99,Confirmed needs,"mark for CONFIRMED, central, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
-rules,90,with the least favourable ones,"mark for CONFIRMED, least favourable, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
-rules,90,Supported needs,"mark for SUPPORTED, percent","PREDICTIONS.md: at least 90 % central, and no test failed"
-rules,10,Refuted means,"mark for REFUTED, percent","PREDICTIONS.md: 10 % or less, central"
-rules,3,at every half kilometre from,"lowest height, km",PREDICTIONS.md: Air is released at ground zero at every half kilometre from 3 to 18 km
-rules,18,at every half kilometre from 3 to,"highest height, km",PREDICTIONS.md: Air is released at ground zero at every half kilometre from 3 to 18 km
-rules,8,Our rule looks at the heights from,"lower edge of the window of Test 1, km",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
-rules,11,Our rule looks at the heights from 8 to,"upper edge of the window of Test 1, km",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
-rules,2,One of them must end within,"limit of Test 1, sigma",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
-rules,22.6,the start and the image:,"one sigma east to west, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
-rules,21.7,km east to west and,"one sigma north to south, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
-rules,2.5,We had assumed,"error of the wind, m/s",PREDICTIONS.md: 2.5 m/s for the wind
-rules,20,runs from the cloud over ground zero and,"how far the strip reaches, km","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
-rules,40,over ground zero and 20 to,"how far the strip reaches, km","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
-rules,4,with our first position,"coolness of the strip as first measured, K","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
-rules,10,just short of the,"share of debris that would explain the strip, percent",PREDICTIONS.md: 10 % or more: debris could explain the strip
-rules,80,our rule asks for,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
-rules,80,Our rule asks for,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
-rules,80,The rule asks for,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
-rules,20,at ground zero and at,other places where a test is imagined,PREDICTIONS.md: 20 other points over desert or dry steppe
-rules,95,with an upper limit of,"confidence of the upper limit, percent","PREDICTIONS.md: Upper limit, 95 %, one-sided"
-rules,60,and a pass allows none from,"depth that forbids a pass of Test 3, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
-rules,1979,trials in,year,PREDICTIONS.md: TIROS-N in October 1979
-rules,1981,trials in 1979,year,PREDICTIONS.md: NOAA-7 in October 1981
-rules,3,a pass needs at most,"highest hit rate for a pass, percent","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
-rules,60,and no hit from,"depth that forbids a pass, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
-rules,10,is a fail,"hit rate for a fail, percent","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
-rules,60,strictly isolated natural patches are,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings
-rules,10,Nature making such patches in such places in,"hit rate that would prove us wrong, percent",PREDICTIONS.md: Nature putting such patches in such places in 10 % or more of the trials
-log,10,We take the place to be good to about,"error of the place, km",DECISIONS.md: The place of the cloud is called good to about 10 km
-log,10,the place may be off by about,"error of the place, km",DECISIONS.md: The place of the cloud is called good to about 10 km
-log,225,and that our first cloud temperature,"our first, wrong temperature, K","DECISIONS.md: We had 225 K, with 223 to 227 K as the range"
-log,8,Debris from,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
-log,12,Debris from 8 to,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
-log,200,balloon winds between,"layer compared, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
-log,400,balloon winds between 200 and,"layer compared, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
-log,20,and a NOAA-6 image that lay about,"error of the image before it was corrected, km",DECISIONS.md: the NOAA-6 image was placed about 20 km too far west
-code,11.1,"on the same satellite, at","wavelength, micrometres",code/hirs.py: 900.64 per cm is a wavelength of 11.1 um
-code,0.04,Elevation on a grid of,"size of a cell, degrees",code/make_terrain.py: Ground height and lakes on a grid of 0.04 degree
-code,92,The file gives,positions stored per scan line,"code/thir.py: N115, N67, NANCHOR = 368, 184, 92"
-code,95,K holds,"share of the cases, percent","code/observe.py: low95=float(np.percentile(bs, 2.5)), high95=float(np.percentile(bs, 97.5))"
-code,12,A thick cloud top above,"lowest height counted, km",code/summary.py: up = [k for k in h if 12 <= k <= 18]
+text,source,number,phrase,meaning,place
+paper,rules,16, half past noon Beijing time on {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,rules,80," the area, and our rule asks for {} %. Our rule for a second ","share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
+paper,rules,0.3," seen after two hours. We assume {}, and with ","chance that such a cloud is still visible after two hours, central","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1,", and with {} the ","the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,upi17,04:30," = What happened that day At {} UTC, half past noon in Beijing, ",time of the explosion,"12:30 a.m. EDT in the story, which is 04:30 UTC"
+paper,upi17,200, day and put its strength between {} kilotons and ,lower end of the US estimate,paragraph on the US Energy Department
+paper,upi17,1, kilotons and {} megaton . China confirmed it a ,"upper end of the US estimate, megatons",paragraph on the US Energy Department
+paper,unscear,0.6, in one line . Later sources say {} or ,"total yield, megatons","Table 1, page 195, line of 16 October 1980"
+paper,reed,0.7, or {} megatons . A report of ,"yield, megatons","the article says 700 kilotons; Wright and De Geer, page 103, say 0.7 megatons"
+paper,carmichael,2026, megatons . A report of {} from Los Alamos lists ,year of the report,title page and the record at OSTI
+paper,carmichael,0.73, from Los Alamos lists {} and finds ,"yield taken from the literature, megatons","Table 1, page 8 of the file, event CHIC 26"
+paper,carmichael,1.15," and finds {}, with a range from ","the authors' own estimate, megatons","Table 2, page 8 of the file, period 20.5 s"
+paper,carmichael,0.58,", with a range from {} to ",lower end of that estimate,"Table 2, same line"
+paper,carmichael,2.31," to {}, from the records of one seismic ",upper end of that estimate,"Table 2, same line"
+paper,gupta,04:30:29.67, computed from seismic waves: {} UTC at ,"time of the explosion, UTC","Table 2, page 216"
+paper,gupta,40.719," UTC at {} N, ",latitude,"Table 2, page 216"
+paper,gupta,89.651," N, {} E . He located this explosion ",longitude,"Table 2, page 216"
+paper,isc,7," . Its own solution, from only {} readings, lies ",readings used for the Centre's own solution,"event 637150, column Ndef"
+paper,carmichael,0.8, height of the burst. Lists say {} km and ,"height of the burst, km","Table 1, column HoB"
+paper,lipikhina,8," km and {} km , and a study of debris says ","height of the burst, km","Table 1, with a note that names Gusev and others as the origin"
+paper,wang,80, . A soldier who watched from {} km away wrote in ,"distance of the writer from ground zero, km",description of the day of the test
+paper,wang,2020, km away wrote in {} that the bomb went off about ,year of the article,"date at the top of the page, 30 July 2020"
+paper,wang,2, that the bomb went off about {} km above the ground. He also ,"height of the burst, km",description of the explosion
+paper,upi18,"30,000", wrote that the main cloud was at {} to ,"lower edge of the main cloud, feet",paragraph on the main cloud
+paper,upi18,"40,000"," to {} feet, which is ","upper edge of the main cloud, feet",paragraph on the main cloud
+paper,kownacka,9," fresh debris over Poland on the {}th day , over Michigan in ",days after the explosion,"page 7 of the file, paragraph on caesium in the stratosphere"
+paper,roberts,11.3," , over Michigan in December at {} to ","lowest level flown, km",page I-237: four levels from 11.28 to 13.1 km
+paper,roberts,13.1," to {} km , and over North America in ","highest level flown, km",page I-237
+paper,leifer,19.2, North America in April at up to {} km . The flights over America ,"highest level with fresh debris, km","tables of the mission of April 1981, pages II-219 and II-220"
+paper,telegadas,8.5, and the top of such a cloud near {} and ,"average base for 0.6 megatons, km","Figure 3, page I-58, curve for the middle latitudes, read by us"
+paper,telegadas,15.5, and {} km for ,"average top for 0.6 megatons, km","Figure 3, page I-58, read by us (15.4)"
+paper,telegadas,0.6," km for {} megatons, and near ","yield at which the curve is read, megatons",UNSCEAR's yield
+paper,telegadas,10," megatons, and near {} and ","average base for 1.15 megatons, km","Figure 3, page I-58, read by us (10.2)"
+paper,telegadas,18, and {} km for ,"average top for 1.15 megatons, km","Figure 3, page I-58, read by us"
+paper,telegadas,1.15, km for {} megatons . Nimbus ,"yield at which the curve is read, megatons",the estimate from Los Alamos
+paper,thirdata,06:34, UTC. The second pass came at {} UTC. This paper is about its ,"time of the image, UTC",time stored in the file for scan 3048
+paper,wright,14, have been the Chinese test of {} December ,day of the test that the satellite Vela 6911 must have seen,"pages 102 and 103, and note 21"
+paper,apollo,27, the flash of the Chinese test of {} December ,day of the test in the photographs,section on the test
+paper,thirguide,11.5," THIR , Infrared scans at {} and ","wavelength, micrometres","section 2.1, page 20"
+paper,thirguide,6.7," and {} µm, orbit by orbit , The cloud, ","wavelength, micrometres","section 2.1, page 20"
+paper,patmosxdata,11," AVHRR , Infrared image at {} µm on a grid of ","wavelength, micrometres",description of the variable temp_11_0um_nom in the file
+paper,patmosxdata,0.1," µm on a grid of {} degree, versions ","size of a cell, degrees",spatial_resolution in the file
+paper,patmosxdata,5.3," degree, versions {} and ",version,title of the record
+paper,patmosx7,7," and {} of the PATMOS-x record , Test ",version,title of the record
+paper,code,11.1," on the same satellite, at {} µm, coarser but with the full ","wavelength, micrometres",code/hirs.py: 900.64 per cm is a wavelength of 11.1 um
+paper,code,0.04," height , Elevation on a grid of {} degree , Reading the images , ","size of a cell, degrees",code/make_terrain.py: Ground height and lakes on a grid of 0.04 degree
+paper,thirguide,955, flew about {} km high and crossed the equator ,"height of the orbit, km","section 1.1, page 1"
+paper,thirguide,11.5, scanned from side to side. At {} µm it measured the temperature ,"wavelength, micrometres","section 2.1, page 20"
+paper,code,92," Stored positions. The file gives {} positions per line, but only ",positions stored per scan line,"code/thir.py: N115, N67, NANCHOR = 368, 184, 92"
+paper,rules,32," positions per line, but only {} of them were computed. The ",positions per scan line that were computed,PREDICTIONS.md: but only 32 of them were computed
+paper,log,10," the place to be good to about {} km. - Slant. Seen from the side, ","error of the place, km",DECISIONS.md: The place of the cloud is called good to about 10 km
+paper,thirguide,6.7," cloud. The second channel, at {} µm, lets us separate cloud from ","wavelength, micrometres","section 2.1, page 20"
+paper,code,95, K holds {} %. Two errors would make the ,"share of the cases, percent","code/observe.py: low95=float(np.percentile(bs, 2.5)), high95=float(np.percentile(bs, 97.5))"
+paper,code,2," the water vapour above it, about {} K, and with the spot size of ","how much warmer the cloud is than it looks, K","code/cloud_temperature.py: It makes the top look colder than it is, by about 2 K"
+paper,rules,20, km. From there up to about {} km it stays between ,"height up to which the air has this temperature, km",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
+paper,rules,219, km it stays between {} and ,"highest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
+paper,rules,210, and {} K. So the temperature gives a ,"lowest temperature of the air there, K",PREDICTIONS.md: stayed between 219 and 210 K from there to 20 km
+paper,rules,16, image of {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,thirdata,06:34,", {} UTC, after the corrections. Dark ","time of the image, UTC",time stored in the file for scan 3048
+paper,rules,14, days before and after. On the {}th and the ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,17,th and the {}th it was clear. On the ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,15,th it was clear. On the {}th natural clouds crossed it. At ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,14, same place in all passes from {} to ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,17, to {} October ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,16, where our cloud appeared on the {}th. On the ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,rules,15,th. On the {}th natural clouds passed there. ) ,day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,log,225," our first cloud temperature, {} K, came from a faulty method. ","our first, wrong temperature, K","DECISIONS.md: We had 225 K, with 223 to 227 K as the range"
+paper,rules,24," Order of events, in UTC on {} December ",day of the work,"PREDICTIONS.md: Addendum 1, 24 December 2026"
+paper,rules,9.3," had already carried air from {} km to a place near the cloud, so ","height of the balloon winds used earlier, km",PREDICTIONS.md: carry air at 9.3 km from ground zero
+paper,rules,12," in the seven passes at hand, {} with our strict definition of ","natural patches in the seven known passes, strict",PREDICTIONS.md: 12 with our strict definition of isolation
+paper,rules,79," definition of isolation and {} with the loose one, before we ","natural patches in the seven known passes, loose",PREDICTIONS.md: 79 with our loose one
+paper,rules,7, rules for HIRS and for version {} of the record in Test ,version of the NOAA record,PREDICTIONS.md: version 7 of the NOAA record
+paper,rules,10," others. It puts the image on a {} km grid, corrects for the height ","grid, km",PREDICTIONS.md: put on a 10 km equal-area grid
+paper,rules,150, the clear surroundings within {} km. A patch is a connected group ,"radius of the comparison, km",PREDICTIONS.md: compared with the 80th percentile within 150 km
+paper,rules,15," group of cells at least {} K colder than that, with a core ","limit of a patch, K",PREDICTIONS.md: connected group of cells at least 15 K colder than that
+paper,rules,30," than that, with a core at least {} K colder and an area of ","limit of its core, K",PREDICTIONS.md: a coldest cell at least 30 K colder than its surroundings
+paper,rules,500, K colder and an area of {} to ,"smallest area, square km","PREDICTIONS.md: an area of 500 to 30,000 km2"
+paper,rules,"30,000", to {} km². It is strictly isolated if ,"largest area, square km","PREDICTIONS.md: an area of 500 to 30,000 km2"
+paper,rules,95, is strictly isolated if at least {} % of a ring ,"clear share of the ring, percent",PREDICTIONS.md: at least 95 % of the ring 20 to 60 km outside it is clear
+paper,rules,20, % of a ring {} to ,"inner edge of the ring, km",PREDICTIONS.md: at least 95 % of the ring 20 to 60 km outside it is clear
+paper,rules,60," to {} km around it is clear, and ","outer edge of the ring, km",PREDICTIONS.md: at least 95 % of the ring 20 to 60 km outside it is clear
+paper,rules,80," clear, and loosely isolated from {} % on. By this measure our cloud ","clear share of the ring, loose, percent",PREDICTIONS.md: The loose version asks for 80 %
+paper,rules,0.3," two hours. We assume a chance of {}, and ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1,", and {} in the least favourable case. It ","the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,90," the wind takes it, which holds {} % of the predictions. Our cloud ","share of the parcels in the predicted area, percent",PREDICTIONS.md: The area is the smallest one that holds 90 % of the parcels
+paper,rules,99," from a scale. Confirmed needs {} % with the central values, ","mark for CONFIRMED, central, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+paper,rules,90," % with the central values, {} % with the least favourable ","mark for CONFIRMED, least favourable, percent","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+paper,rules,90, passed. Supported needs {} % with the central values and no ,"mark for SUPPORTED, percent","PREDICTIONS.md: at least 90 % central, and no test failed"
+paper,rules,10, no failed test. Refuted means {} % or less. Everything else is ,"mark for REFUTED, percent","PREDICTIONS.md: 10 % or less, central"
+paper,rules,3, at every half kilometre from {} to ,"lowest height, km",PREDICTIONS.md: Air is released at ground zero at every half kilometre from 3 to 18 km
+paper,rules,18, to {} km and followed it in the ERA,"highest height, km",PREDICTIONS.md: Air is released at ground zero at every half kilometre from 3 to 18 km
+paper,rules,8, rule looks at the heights from {} to ,"lower edge of the window of Test 1, km",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
+paper,rules,11, to {} km. One of them must end within ,"upper edge of the window of Test 1, km",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
+paper,rules,2," km. One of them must end within {} sigma of the cloud, where one ","limit of Test 1, sigma",PREDICTIONS.md: some height from 8 to 11 km is within 2 sigma
+paper,rules,22.6," winds, the start and the image: {} km east to west and ","one sigma east to west, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
+paper,rules,21.7, km east to west and {} km north to south. Of these ,"one sigma north to south, km",PREDICTIONS.md: One sigma is 22.6 km east-west and 21.7 km north-south
+paper,telegadas,0.6," height of an average cloud of {} megatons, ","yield at which the curve is read, megatons",UNSCEAR's yield
+paper,log,8, degrees. Debris from {} to ,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
+paper,log,12, to {} km would lie along a line of ,"heights for which the line is drawn, km",DECISIONS.md: Debris from 8 to 12 km would lie along a line of the same direction
+paper,log,200, balloon winds between {} and ,"layer compared, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
+paper,log,400, and {} hPa by ,"layer compared, hPa",DECISIONS.md: The difference is 2.1 m/s per component between 200 and 400 hPa
+paper,rules,2.5, per component. We had assumed {} m/s. ,"error of the wind, m/s",PREDICTIONS.md: 2.5 m/s for the wind
+paper,thirguide,6.7," clear sky around the cloud at {} µm, the other session had to ","wavelength, micrometres","section 2.1, page 20"
+paper,rules,20, the cloud over ground zero and {} to ,"how far the strip reaches, km","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
+paper,rules,40," to {} km beyond it, against the wind ","how far the strip reaches, km","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
+paper,rules,4, K cooler than its sides ({} K with our first position). Low ,"coolness of the strip as first measured, K","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
+paper,rules,10," appear there, just short of the {} % that the rule asks for. The ","share of debris that would explain the strip, percent",PREDICTIONS.md: 10 % or more: debris could explain the strip
+paper,rules,80," of the second. The rule asks for {} %, so the result is unclear. ","share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
+paper,thirdata,06:34, the place where the cloud was at {} was clear at ,"time of the image, UTC",time stored in the file for scan 3048
+paper,rules,20," a test, at ground zero and at {} other places in the deserts of ",other places where a test is imagined,PREDICTIONS.md: 20 other points over desert or dry steppe
+paper,rules,95, % at {} % confidence. We looked at all ,"confidence of the upper limit, percent","PREDICTIONS.md: Upper limit, 95 %, one-sided"
+paper,rules,60, and a pass allows none from {} K on. So the category would be ,"depth that forbids a pass of Test 3, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
+paper,rules,1979," trials in {}, ",year,PREDICTIONS.md: TIROS-N in October 1979
+paper,rules,1981, in {}. - With loose isolation the rate ,year,PREDICTIONS.md: NOAA-7 in October 1981
+paper,code,60," tests put their cloud beyond {} degrees, the farthest at ","view angle, degrees",code/summary.py: beyond_60=int((angle > 60).sum())
+paper,rules,15," UTC on the {}th, the natural cloud of that day ",day,"PREDICTIONS.md: Six other passes from 14, 15 and 17 October 1980"
+paper,rules,3, a pass needs at most {} % and no hit from ,"highest hit rate for a pass, percent","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
+paper,rules,60," % and no hit from {} K on, and ","depth that forbids a pass, K","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
+paper,rules,10," K on, and {} % is a fail. b: all isolated ","hit rate for a fail, percent","PREDICTIONS.md: PASS: at most 3 % hit, and no hit is as deep as 60 K. FAIL: 10 % or more."
+paper,rules,16,", against the cloud of {} October ",day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,gilmore,0.8," air into nitrogen oxides, about {} times ","molecules per megaton, factor",abstract
+paper,gilmore,10, times {} ,"molecules per megaton, base of the power",abstract
+paper,gilmore,32," {} molecules per megaton , and its ","molecules per megaton, exponent",abstract
+paper,rules,16," It did not see our cloud on the {}th, because it scanned only to ",day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,tomsguide,51,"th, because it scanned only to {} degrees , but it passed over the ","largest scan angle, degrees","section 2, pages 7 and 13 of the file"
+paper,rules,17, over the region downwind on the {}th. Before opening any ozone map ,day of the ozone map,PREDICTIONS.md: when TOMS passes on 17 October
+paper,rules,1, for a strength of up to {} megaton at most ,"largest strength in the prediction, megatons",PREDICTIONS.md: 0.2 to 1 Mt
+paper,unscear,0.39, test would fail. UNSCEAR puts {} of the ,"fission debris put into the stratosphere, megatons","Table 1, page 195, last column of that line"
+paper,unscear,0.5, of the {} megatons of fission into the ,"fission yield, megatons","Table 1, page 195, same line"
+paper,rules,0.1, still be seen after two hours is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.1, to be seen after two hours {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,0.3," instead of {}, nothing else changed , ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
+paper,rules,40," finds {} natural patches or more. , ) ",natural patches needed for measured ratios,"PREDICTIONS.md: If there are fewer than 40 natural patches, the starting values apply instead"
+paper,rules,60, isolated natural patches are {} K or more colder than their ,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings
+paper,rules,16, was there. In the image of the {}th itself the sky was clear only ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+paper,rules,10, such patches in such places in {} % or more of the imagined tests. ,"hit rate that would prove us wrong, percent",PREDICTIONS.md: Nature putting such patches in such places in 10 % or more of the trials
+paper,log,10, the place may be off by about {} km. - The cloud is fainter than ,"error of the place, km",DECISIONS.md: The place of the cloud is called good to about 10 km
+paper,code,12, A thick cloud top above {} km would look as cold as the air ,"lowest height counted, km",code/summary.py: up = [k for k in h if 12 <= k <= 18]
+paper,msc53,1978, has scanned the films from April {} to March ,first month of the scanned infrared films,"table on page 48: 1 April 1978 to 1 March 1981, every three hours"
+paper,msc53,1981, to March {} . There should be pictures of ,last month of the scanned infrared films,table on page 48
+paper,czcs,06:30," itself was switched off at {} UTC, four minutes before it came ","end of the recording, UTC",end time in the catalogue entry of the file: 06:30:06 UTC
+paper,log,20, image that lay about {} km too far west. Checks found ,"error of the image before it was corrected, km",DECISIONS.md: the NOAA-6 image was placed about 20 km too far west
+README,rules,16, in a weather satellite image of {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+README,rules,16, On {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
+README,rules,80, cloud in it. Our rule asks for {} % ,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud

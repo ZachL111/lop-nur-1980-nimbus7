@@ -27,11 +27,13 @@ AGENT = {"User-Agent": "Mozilla/5.0"}
 WORDS = {"upi17": ["atmospheric nuclear", "peking"], "aecjp": ["第26回中国核実験", "ロプノール"], "unscear": ["Annex C", "man-made sources"], "upi18": ["radioactivity", "chinese nuclear"], "kownacka": ["CLOR", "stratosphere"],
          "miller": ["Nuclear weapons tests and short-term effects on atmospheric ozone"], "apollo": ["Apollo 8", "H-bomb"], "hirsdata": ["HIRS", "FIDUCEO"],
          "tiles": ["Terrain Tiles", "Mapzen"], "tomsguide": ["Total Ozone Mapping Spectrometer (TOMS)", "User's Guide"], "wang": ["马兰基地", "1980"],
-         "panda": ["Apollo 8", "Nuclear Test"], "eumetsat": ["PyGAC", "NOAA-6"], "msc53": ["GMS", "赤外画像"]}
+         "panda": ["Apollo 8", "Nuclear Test"], "eumetsat": ["PyGAC", "NOAA-6"], "msc53": ["GMS", "赤外画像"],
+         "dmsp": ["Defense Meteorological Satellite Program", "DMSP", "1972"], "czcs": ["CZCS", "Nimbus-7"]}
 # pages that refuse programs: opened by hand in a browser on 24 December 2026, and what was seen there
 BY_HAND = {"upi17": "the story is there and says what we cite", "upi18": "the story is there and says what we cite",
            "thirdata": "the page describes the data that we used", "tomsdata": "the page describes the data that we used",
-           "era5data": "the page describes the data that we used"}
+           "era5data": "the page describes the data that we used",
+           "czcs": "the page describes the data; the times come from NASA's open catalogue, cmr.earthdata.nasa.gov, collection CZCS_L1"}
 # journals that show a check against robots: where the work, or its abstract, can be read instead
 INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "wright": "https://scienceandglobalsecurity.org/archive/sgs25wright.pdf",
            "lipikhina": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11753833/fullTextXML", "sadasivan": "https://www.osti.gov/biblio/6716897",

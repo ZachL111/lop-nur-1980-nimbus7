@@ -150,7 +150,8 @@
     "central": 0.98811808854672
    },
    "four_tests_looked_at": {
-    "central": 0.830605886445446
+    "central": 0.830605886445446,
+    "least": 0.35887913507191843
    },
    "place_at_the_height_of_its_temperature": {
     "ratio": 2.4155213030944727,
@@ -165,14 +166,28 @@
     "rate": 0.026305139422935886,
     "central": 0.8979367528755618,
     "least": 0.501086804074661
+   },
+   "rate_scaled_at_equal_sharpness": {
+    "times": 4.637069977475139,
+    "rate": 0.0409755815388083,
+    "upper95": 0.10516414733927806,
+    "central": 0.849577985164877,
+    "least": 0.36327496594493225
    }
   },
   "range": {
-   "low": 0.44142226766875886,
-   "low_is": "air moist, least",
+   "low": 0.35887913507191843,
+   "low_is": "four_tests_looked_at, least",
    "high": 0.9891926942613206,
    "high_is": "air dry, central",
-   "choices": 21
+   "choices": 24
+  },
+  "two_at_once": {
+   "low": 0.12482924676066792,
+   "low_is": "four_tests_looked_at and rate_scaled_at_equal_sharpness, least",
+   "high": 0.9974298820418662,
+   "high_is": "air dry and depth_counted, central",
+   "pairs": 58
   },
   "hirs_rule_as_written": {
    "central": 0.2817492484018921,
