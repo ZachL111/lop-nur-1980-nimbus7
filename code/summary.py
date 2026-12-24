@@ -134,7 +134,8 @@ def main():
     # NOAA-6
     for p, name in zip(t2["passes"], ("first", "second")):
         out[f"noaa6_{name}"] = dict(before=words(p["minutes_before_test"]), unseen=1 - p["seen"])
-    # what NOAA-6 saw at the place where the cloud was at 06:34 (within 25 km, both versions of the record)
+    out["noaa6_second"]["hours_before_our_image"] = (p["minutes_before_test"] + (image - SHOT).total_seconds() / 60) / 60
+    # what the public record of NOAA-6 shows at the place where the cloud was at 06:34 (within 25 km, both versions). For the original file see orbit_details.json
     spot = [[], []]
     for s in (test2_before.read("19801016", "des"), test2_version7.read("19801016")):
         la, lo = (s["lat"], s["lon"]) if np.ndim(s["lat"]) == 2 else np.meshgrid(s["lat"], s["lon"], indexing="ij")

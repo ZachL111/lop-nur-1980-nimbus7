@@ -107,6 +107,10 @@
   "air_moist_after_all": {
    "central": 0.9648451299035358,
    "least": 0.7417681156937067
+  },
+  "image_before_left_out": {
+   "central": 0.9830505424943413,
+   "least": 0.8410692081779101
   }
  },
  "range": {
@@ -115,14 +119,14 @@
    "low_is": "air_moist_after_all",
    "high": 0.9985583986291187,
    "high_is": "depth_counted",
-   "choices": 13
+   "choices": 14
   },
   "least": {
    "low": 0.6458479343321505,
    "low_is": "four_tests_looked_at",
    "high": 0.9189443506614039,
    "high_is": "place_at_the_height_of_its_temperature",
-   "choices": 6
+   "choices": 7
   }
  },
  "two_at_once": {
@@ -131,14 +135,65 @@
    "low_is": "four_tests_looked_at and air_moist_after_all",
    "high": 0.9994026878360963,
    "high_is": "depth_counted and place_at_the_height_of_its_temperature",
-   "choices": 27
+   "choices": 35
   },
   "least": {
    "low": 0.39668529905520034,
    "low_is": "loose_isolation and four_tests_looked_at",
-   "high": 0.8776077617358892,
-   "high_is": "place_at_the_height_of_its_temperature and moisture_left_out",
-   "choices": 9
+   "high": 0.8915974061966302,
+   "high_is": "place_at_the_height_of_its_temperature and image_before_left_out",
+   "choices": 14
+  }
+ },
+ "central_if_seen_less": 0.9661817666955687,
+ "before_the_orbit_file": {
+  "test_2": {
+   "result": "UNCLEAR",
+   "key": "74 % of the search area seen at 02:57 UTC, 0 cold patches; a second instrument could not decide",
+   "file": "results/test2_version7.json, results/test2_hirs.json",
+   "as_first_written": "FAIL"
+  },
+  "central": 0.9830505424943413,
+  "least": 0.8410692081779101,
+  "central_if_seen_less": 0.9376432716696785,
+  "verdict": "UNDETERMINED",
+  "hirs_rule_as_written": {
+   "test_2": "FAIL",
+   "central": 0.3169465559469561,
+   "least": 0.06274134130479878,
+   "central_if_seen_less": 0.10738195126305453,
+   "verdict": "UNDETERMINED"
+  },
+  "verdict_with_the_corrected_rule_alone": "SUPPORTED",
+  "if_the_noaa6_file_shows": {
+   "no_cold_cloud": {
+    "test_2": "PASS",
+    "central": 0.9910070311289393,
+    "least": 0.8794393924248566,
+    "central_if_seen_less": 0.9661817666955687,
+    "verdict": "SUPPORTED"
+   },
+   "a_weaker_cloud": {
+    "test_2": "UNCLEAR",
+    "central": 0.9586789055812993,
+    "least": 0.7699598112175574,
+    "central_if_seen_less": 0.857448325017819,
+    "verdict": "SUPPORTED"
+   },
+   "a_similar_cloud": {
+    "test_2": "FAIL",
+    "central": 0.3169465559469561,
+    "least": 0.06274134130479878,
+    "central_if_seen_less": 0.10738195126305453,
+    "verdict": "UNDETERMINED"
+   },
+   "a_cloud_that_closely_matches": {
+    "test_2": "FAIL",
+    "central": 0.12219431357476337,
+    "least": 0.019687036128554717,
+    "central_if_seen_less": 0.034832881313399414,
+    "verdict": "UNDETERMINED"
+   }
   }
  }
 }

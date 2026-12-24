@@ -18,7 +18,8 @@ Four tables hold what the running text says. A row that the text does not use is
                                   For our own files that place is a sentence, which must be there word for word and hold the number. For a
                                   source from outside it is the page or table where a person can look it up.
     paper/stated_words.csv        every number word (two to twelve, half, twice, third and so on), every month with its year, every test
-                                  number and the verdict: the words around it, how often they stand in the text, and where they come from.
+                                  number, the verdict and a few statements that carry it: the words around it, how often they stand in the
+                                  text, and where they come from.
                                   Results and sentences of our own files are looked up.
     paper/stated_names.csv        names that hold a digit, such as NOAA-6, and how often each stands in the text.
 Any other digit or number word in the running text is reported as unmarked. Beyond the running text:

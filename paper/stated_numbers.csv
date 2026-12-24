@@ -1,9 +1,8 @@
 text,source,number,phrase,meaning,place
 paper,rules,16, half past noon Beijing time on {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-paper,rules,80," the area, and our rule asks for {} %. Our rule for a second ","share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
 paper,rules,0.3, seen after two hours. We assume {}. With ,"chance that such a cloud is still visible after two hours, central","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1,. With {} the ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-paper,upi17,04:30," it. = What happened that day At {} UTC, half past noon in Beijing, ",time of the explosion,"12:30 a.m. EDT in the story, which is 04:30 UTC"
+paper,upi17,04:30," = What happened that day At {} UTC, half past noon in Beijing, ",time of the explosion,"12:30 a.m. EDT in the story, which is 04:30 UTC"
 paper,upi17,200, day and put its strength between {} kilotons and ,lower end of the US estimate,paragraph on the US Energy Department
 paper,upi17,1, kilotons and {} megaton . China confirmed it a ,"upper end of the US estimate, megatons",paragraph on the US Energy Department
 paper,unscear,0.6, in one line . Later sources say {} or ,"total yield, megatons","Table 1, page 195, line of 16 October 1980"
@@ -39,11 +38,11 @@ paper,wright,14, have been the Chinese test of {} December ,day of the test that
 paper,apollo,27, the flash of the Chinese test of {} December ,day of the test in the photographs,section on the test
 paper,thirguide,11.5," THIR , Infrared scans at {} and ","wavelength, micrometres","section 2.1, page 20"
 paper,thirguide,6.7," and {} µm, orbit by orbit , The cloud, ","wavelength, micrometres","section 2.1, page 20"
-paper,patmosxdata,11," AVHRR , Infrared image at {} µm on a grid of ","wavelength, micrometres",description of the variable temp_11_0um_nom in the file
-paper,patmosxdata,0.1," µm on a grid of {} degree, versions ","size of a cell, degrees",spatial_resolution in the file
-paper,patmosxdata,5.3," degree, versions {} and ",version,title of the record
+paper,rules,10.8," sample of its full width at {} µm , Test ","wavelength, micrometres",PREDICTIONS.md: The temperature is that of channel 4 (10.8 um)
+paper,patmosxdata,0.1," The same instrument on a grid of {} degree, passes joined, versions ","size of a cell, degrees",spatial_resolution in the file
+paper,patmosxdata,5.3," degree, passes joined, versions {} and ",version,title of the record
 paper,patmosx7,7," and {} of the PATMOS-x record , Test ",version,title of the record
-paper,code,11.1," on the same satellite, at {} µm, coarser but with the full ","wavelength, micrometres",code/hirs.py: 900.64 per cm is a wavelength of 11.1 um
+paper,code,11.1," on the same satellite, at {} µm, coarser, with the full width ","wavelength, micrometres",code/hirs.py: 900.64 per cm is a wavelength of 11.1 um
 paper,code,0.04," height , Elevation on a grid of {} degree , Reading the images , ","size of a cell, degrees",code/make_terrain.py: Ground height and lakes on a grid of 0.04 degree
 paper,thirguide,955, flew about {} km high and crossed the equator ,"height of the orbit, km","section 1.1, page 1"
 paper,thirguide,11.5, scanned from side to side. At {} µm it measured the temperature ,"wavelength, micrometres","section 2.1, page 20"
@@ -69,7 +68,7 @@ paper,rules,24," Order of events, in UTC on {} December ",day of the work,"PREDI
 paper,rules,9.3," had already carried air from {} km to a place near the cloud, so ","height of the balloon winds used earlier, km",PREDICTIONS.md: carry air at 9.3 km from ground zero
 paper,rules,12," in the seven passes at hand, {} with our strict definition of ","natural patches in the seven known passes, strict",PREDICTIONS.md: 12 with our strict definition of isolation
 paper,rules,79," definition of isolation and {} with the loose one, before we ","natural patches in the seven known passes, loose",PREDICTIONS.md: 79 with our loose one
-paper,rules,7, rules for HIRS and for version {} of the record in Test ,version of the NOAA record,PREDICTIONS.md: version 7 of the NOAA record
+paper,rules,7," the rules for HIRS, for version {} of the public record and for the ",version of the record,"PREDICTIONS.md: Addendum 5, 24 December 2026: version 7 of the NOAA record"
 paper,rules,10," others. It puts the image on a {} km grid, corrects for the height ","grid, km",PREDICTIONS.md: put on a 10 km equal-area grid
 paper,rules,150, the clear surroundings within {} km. A patch is a connected group ,"radius of the comparison, km",PREDICTIONS.md: compared with the 80th percentile within 150 km
 paper,rules,15," group of cells at least {} K colder than that, with a core ","limit of a patch, K",PREDICTIONS.md: connected group of cells at least 15 K colder than that
@@ -110,8 +109,12 @@ paper,rules,20, the cloud over ground zero and {} to ,"how far the strip reaches
 paper,rules,40," to {} km beyond it, against the wind ","how far the strip reaches, km","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
 paper,rules,4, K cooler than its sides ({} K with our first position). Low ,"coolness of the strip as first measured, K","PREDICTIONS.md: A faint strip, 4 K cooler than its sides, runs from the cloud over ground zero and on for 20 to 40 km"
 paper,rules,10," appear there, just short of the {} % that the rule asks for. The ","share of debris that would explain the strip, percent",PREDICTIONS.md: 10 % or more: debris could explain the strip
-paper,rules,80," of the second. The rule asks for {} %, so the result is unclear. ","share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
-paper,thirdata,06:34, the place where the cloud was at {} was clear at ,"time of the image, UTC",time stored in the file for scan 3048
+paper,rules,80, Our rule asks for at least {} % of the area and for no patch ,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
+paper,rules,30, % of the area and for no patch {} K or more colder than its ,"depth of a cold patch, K",PREDICTIONS.md: neither pass has a patch 30 K or more colder than its surroundings in its area
+paper,code,5," clear, also with heights from {} to ","lowest height of the wider range, km","code/orbit_details.py: ""5_to_18_km"": paths_seen"
+paper,code,18, to {} km instead of ,"highest height of the wider range, km","code/orbit_details.py: ""5_to_18_km"": paths_seen"
+paper,rules,7, km instead of {} to ,"lowest height of a natural cloud in Test 2, km",PREDICTIONS.md: for heights spread evenly from 7 to 12 km
+paper,rules,12, to {}. The place where the cloud stood ,"highest height of a natural cloud in Test 2, km",PREDICTIONS.md: for heights spread evenly from 7 to 12 km
 paper,rules,20," a test, at ground zero and at {} other places in the deserts of ",other places where a test is imagined,PREDICTIONS.md: 20 other points over desert or dry steppe
 paper,rules,80," scenes count, where at least {} % of the area outside cold ","share of the scene that must be clear, %","PREDICTIONS.md: at least 80 % of what was observed, outside any isolated patch, was clear"
 paper,log,12, cold patches is less than {} K colder than clear ground ,"how much colder than usual counts as cloudy, K",DECISIONS.md: a cell is clear if it is less than 12 K colder than usual for the place and the month
@@ -139,10 +142,9 @@ paper,rules,17, over the region downwind on the {}th. Before opening any ozone m
 paper,rules,1, gases . For a strength of up to {} megaton it is at most ,"largest strength in the prediction, megatons",PREDICTIONS.md: 0.2 to 1 Mt
 paper,unscear,0.39, test would fail. UNSCEAR puts {} of the ,"fission debris put into the stratosphere, megatons","Table 1, page 195, last column of that line"
 paper,unscear,0.5, of the {} megatons of fission into the ,"fission yield, megatons","Table 1, page 195, same line"
+paper,rules,90, value would have to reach {} %. Before the original recording ,"least favourable probability for confirmed, %","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
 paper,rules,0.1, seen after two hours. If it is {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, the ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
-paper,rules,80," the image. If it shows at least {} % of the area, HIRS no longer ","share of the area that must be seen, %",PREDICTIONS.md: at least 80 % of the area is seen and not hidden by other cloud
-paper,rules,0.1," %. If the chance to be seen is {}, the central values are ","the same chance, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.1, to be seen after two hours {} instead of ,"the same, least favourable","PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,0.3," instead of {}, nothing else changed , ",the same,"PREDICTIONS.md: 0.3 central, 0.1 least favourable"
 paper,rules,60, isolated natural patches are {} K or more colder than their ,"depth counted, K",PREDICTIONS.md: at least 60 K colder than their surroundings
@@ -155,4 +157,7 @@ paper,msc53,1981, to March {} . There should be pictures of ,last month of the s
 paper,log,20," image that lay about {} km too far west, a damaged image ","error of the image before it was corrected, km",DECISIONS.md: the NOAA-6 image was placed about 20 km too far west
 README,rules,16, in a weather satellite image of {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,rules,16, On {} October ,day of the test,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
-README,rules,80, cloud in it. Our rule asks for {} % ,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud
+README,rules,90," rules, supported means at least {} % with the central assumptions ","central probability for supported, %","PREDICTIONS.md: at least 90 % central, and no test failed"
+README,rules,99, test. Confirmed would need {} % and ,"central probability for confirmed, %","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+README,rules,90," % and {} %, and Tests ","least favourable probability for confirmed, %","PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+README,rules,80, cloud in it. Our rule asks for {} %. From the ,"share of the area to be seen, percent",PREDICTIONS.md: PASS: at least 80 % of the area is seen and not hidden by other cloud

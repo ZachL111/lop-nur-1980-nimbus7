@@ -52,7 +52,8 @@ STAGES = [
     + one("areas without the smoothing", "code/plain_areas.py", needs=DER / "patches.csv")
     + one("are the image files sound", "code/file_check.py", needs=DER / "file_check.csv")
     + one("Test 2, original files", "code/test2_orbits.py", "run", needs=next(DER.glob("noaa6_orbit_*.npz"), DER / "noaa6_orbit_0257.npz")),
-    one("odds and verdict", "code/scorecard.py"),
+    one("odds and verdict", "code/scorecard.py")
+    + one("details of the original file", "code/orbit_details.py", needs=next(DER.glob("noaa6_orbit_*.npz"), DER / "noaa6_orbit_0257.npz")),
     one("numbers for the text", "code/summary.py") + one("order of rules and data", "tools/timeline.py", needs="git"),
     one("figures", "code/figures.py"),
     one("paper", "code/paper.py"),

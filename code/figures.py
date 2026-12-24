@@ -265,16 +265,26 @@ def fig_placebo():
 def fig_before():
     """NOAA-6 on the morning of the test: what each pass showed of the place where a natural cloud would have been."""
     import test2_before as t2
+    import test2_orbits as orbits
     import test2_version7 as v7
-    r = dict(passes=[p["areas"]["corrected"] for p in load("test2_version7.json")["passes"]])
-    s5, s = t2.read("19801016", "des"), v7.read("19801016")
+    public = {p["pass_time"]: p["areas"]["corrected"] for p in load("test2_version7.json")["passes"]}
+    s5, s7 = t2.read("19801016", "des"), v7.read("19801016")
     obs = load("observation.json")["corrected"]
     fig, axs = plt.subplots(1, 2, figsize=(7.1, 3.0), layout="constrained", sharey=True)
-    for ax, q, name in zip(axs, r["passes"], "ab"):
-        h = int(q["pass_time"][:2]) + int(q["pass_time"][3:]) / 60
-        mine = lambda q: np.where(np.abs(q["hour"] - h) < t2.SAME_PASS, q["t"], np.nan)
-        t = np.where(np.isfinite(mine(s)), mine(s), mine(s5))                      # version 7 where it shows this pass, else version 5.3
-        im = ax.pcolormesh(s["lon"], s["lat"], np.ma.masked_invalid(t), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
+    for ax, q, name in zip(axs, load("test2_orbits.json")["passes"], "ab"):
+        if "areas" in q:                                                           # the original file: every sample of the full width
+            o = orbits.read(orbits.small(q["pass_time"].replace(":", "")))
+            rows = np.where(((o["lat"] > 37.5) & (o["lat"] < 45) & (o["lon"] > 84) & (o["lon"] < 95)).any(1))[0]
+            rows = slice(rows[0], rows[-1] + 1)
+            im = paint(ax, o["lat"][rows], o["lon"][rows], o["t"][rows])
+            q = q["areas"]["corrected"]
+        else:                                                                      # the public record: version 7 where it shows this pass, else version 5.3
+            h = int(q["pass_time"][:2]) + int(q["pass_time"][3:]) / 60
+            mine = lambda z: np.where(np.abs(z["hour"] - h) < t2.SAME_PASS, z["t"], np.nan)
+            t = np.where(np.isfinite(mine(s7)), mine(s7), mine(s5))
+            im = ax.pcolormesh(s7["lon"], s7["lat"], np.ma.masked_invalid(t), shading="nearest", cmap=COLD, vmin=228, vmax=304, rasterized=True)
+            ax.text(86.3, 40.2, "not in the public\nfile for this pass", fontsize=7, color=SOFT, ha="center", va="center")
+            q = public[q["pass_time"]]
         geo_axes(ax, 84.5, 94.5, 38.6, 44.0, step=(2, 1))
         ax.set_facecolor("#ececec")
         m = np.zeros(patches.GLAT.shape)
@@ -286,18 +296,9 @@ def fig_before():
         ax.set_title(f"{name}  {q['pass_time']} UTC, {gap // 60} h {gap % 60:02d} min before the test")
         ax.text(0.016, 0.03, f"{100 * q['seen']:.0f} % of the outlined area seen", transform=ax.transAxes, fontsize=7, zorder=8,
                 bbox=dict(boxstyle="round,pad=0.25", facecolor=PAPER, edgecolor="none", alpha=0.92))
-    # the second instrument: every HIRS view of the same pass is a circle
-    z = np.load(DER / "noaa6_hirs_19801016.npz")
-    for ax, k in zip(axs, (0, 1)):
-        la, lo, t = z[f"lat_{k}"], z[f"lon_{k}"], z[f"t_{k}"]
-        m = np.isfinite(t) & (la > 38.6) & (la < 44.0) & (lo > 84.5) & (lo < 94.5)
-        ax.scatter(lo[m], la[m], c=t[m], s=17, cmap=COLD, vmin=228, vmax=304, edgecolor=INK, linewidth=0.5, zorder=4)
     axs[0].text(87.4, 42.25, "search area", fontsize=7.5, ha="center")
-    axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(92.75, 39.35), textcoords="data", fontsize=7, ha="center", va="center",
+    axs[1].annotate("place of the cloud\nat 06:34 UTC", (obs["centre_lon"], obs["centre_lat"]), xytext=(92.45, 39.45), textcoords="data", fontsize=7, ha="center", va="center",
                     path_effects=style.halo(), arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkB=3))
-    axs[1].annotate("not in the AVHRR\nfile for this pass", (92.9, 41.42), fontsize=7, color=SOFT, ha="center", va="center")
-    axs[0].annotate("not in the AVHRR\nfile for this pass", (86.3, 40.2), fontsize=7, color=SOFT, ha="center", va="center")
-    axs[1].annotate("views\nof HIRS", (92.43, 43.25), xytext=(93.6, 43.12), textcoords="data", fontsize=7, ha="center", va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=3.5))
     bar = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.012, aspect=28)
     bar.set_label("temperature at 11 µm (K)")
     bar.outline.set_visible(False)

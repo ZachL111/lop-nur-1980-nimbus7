@@ -1,4 +1,4 @@
-"""What will the scorecard make of the original NOAA-6 file? All cases played through with made-up results, before the file is there.
+"""What does the scorecard make of the original NOAA-6 file? All cases played through with made-up results. Written before the file came.
 
     python tools/try_verdicts.py        -> prints one line per case, exit code 1 if one does not follow the rules
 

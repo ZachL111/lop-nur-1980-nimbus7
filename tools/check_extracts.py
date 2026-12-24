@@ -110,6 +110,32 @@ def noaa6():
                 note(f"derived/{name}.npz, {key}", path.split("/")[1], int(both.sum()), float(np.abs(mine - a)[both].max()) + 1000.0 * lost, step / 2 * 1.03, "h" if key == "hour" else "degrees" if key == "vza" else "K")
 
 
+def orbits():
+    """The original NOAA-6 orbits: every kept scan line is looked up by its time, and all its samples are compared. The zip is read as it was downloaded."""
+    import io
+    import zipfile
+
+    import h5py
+    for small in sorted(DER.glob("noaa6_orbit_*.npz")):
+        f = np.load(small)
+        name = str(f["origin"])
+        with zipfile.ZipFile(EXT / "noaa6_orbits" / name.replace(".nc", ".zip")) as z, h5py.File(io.BytesIO(z.read(name))) as d:
+            sec = d["acq_time"][()] - dt.datetime(1980, 10, 16, tzinfo=dt.timezone.utc).timestamp()
+            at = np.array([int(np.abs(sec - v).argmin()) for v in f["sec"]])
+            flagged = (d["qual_flags"][()][at][:, 1:4] != 0).any(1)
+            good = bool((np.diff(at) == 1).all()) and int(flagged.sum()) == int(f["dropped"])
+            note(f"derived/{small.name}, sec", name, len(at), float(np.abs(sec[at] - f["sec"]).max()) + (0.0 if good else 1000.0), 0.0005, "s")
+            for key, v, step, unit in (("lat", "latitude", 0.0, "degrees"), ("lon", "longitude", 0.0, "degrees"), ("t", "brightness_temperature_channel_4", 0.01, "K"), ("vza", "sensor_zenith_angle", 0.01, "degrees")):
+                a, mine = unpack(d[v])[at], f[key].astype(float)
+                if step:
+                    mine = np.where(f[key] == -32768, np.nan, mine * step)
+                if key == "t":
+                    a[flagged] = np.nan
+                both = np.isfinite(mine) & np.isfinite(a)
+                lost = int((np.isfinite(mine) != np.isfinite(a)).sum())
+                note(f"derived/{small.name}, {key}", name, int(both.sum()), float(np.abs(mine - a)[both].max()) + 1000.0 * lost, step / 2 * 1.03 or 0.00001, unit)
+
+
 def hirs():
     """Every line is looked up in the orbit file by its number and decoded byte by byte: place, time, and the counts turned into a temperature."""
     f = np.load(DER / "noaa6_hirs_19801016.npz")
@@ -167,7 +193,7 @@ def toms():
 
 
 def main():
-    for part in (tapes, era5, noaa6, hirs, toms):
+    for part in (tapes, era5, noaa6, orbits, hirs, toms):
         part()
     out = ROOT / "data" / "manifest" / "extracts_checked.csv"
     with open(out, "w", newline="") as f:

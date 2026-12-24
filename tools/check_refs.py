@@ -34,6 +34,7 @@ WORDS = {"upi17": ["atmospheric nuclear", "peking"], "aecjp": ["第26回中国�
 BY_HAND = {"upi17": "the story is there and says what we cite", "upi18": "the story is there and says what we cite",
            "thirdata": "the page describes the data that we used", "tomsdata": "the page describes the data that we used",
            "era5data": "the page describes the data that we used",
+           "eumetsatdata": "the page describes the record that we used and gives its terms: free and unrestricted, CC BY 4.0",
            "czcs": "the page describes the data; the times and the outline of the strip come from NASA's open catalogue, cmr.earthdata.nasa.gov, collection CZCS_L1"}
 # journals that show a check against robots, and a server out of order: where the work, its abstract or its record can be read instead
 INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "wright": "https://scienceandglobalsecurity.org/archive/sgs25wright.pdf",

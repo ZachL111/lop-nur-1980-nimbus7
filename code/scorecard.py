@@ -44,9 +44,9 @@ def version_7(v):
     return dict(result=v["result"], passes=[dict(p["areas"]["corrected"], groups=[g for a in p["areas"].values() for g in a["groups"]]) for p in v["passes"]])
 
 
-def tests():
-    """Result of every test: dict number -> dict(result, key, file, ratio parts)."""
-    wind, moist, daily, orbit = load("test1_wind.json"), load("test1_moisture.json"), load("test2_before.json"), load("test2_orbits.json")
+def tests(with_orbit=True):
+    """Result of every test: dict number -> dict(result, key, file, ratio parts). with_orbit=False: as if the original NOAA-6 file had not come."""
+    wind, moist, daily, orbit = load("test1_wind.json"), load("test1_moisture.json"), load("test2_before.json"), load("test2_orbits.json") if with_orbit else None
     placebo, ozone, records, hirs = load("test3_placebo.json"), load("test4_ozone.json"), load("test5_records.json"), load("test2_hirs.json")
     if orbit and orbit["result"] == "NOT USED":                 # the file does not agree with version 7 (Addendum 6): as if it were not there
         orbit = None
@@ -219,8 +219,7 @@ def two_choices_at_once(p):
     return out
 
 
-def main():
-    res, d = tests()
+def work_out(res, d):
     out = dict(tests={str(k): v for k, v in res.items()}, visible=VISIBLE, inside=INSIDE)
     waiting = [k for k, v in res.items() if v.get("waiting")]
     if waiting:
@@ -295,10 +294,25 @@ def main():
         depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "patches.csv")) if x["isolated"] == "True" and x["start"][:10] != "1980-10-16"]
         out["reported_only"] = side_views(f, hit, d["placebo"]["loose"], depths, d["wind"])
         air, rule = "moisture of the air (Test 1)", load("test1_moisture_rule.json")          # for readers who do not trust ERA5's humidity
-        for name, g in (("moisture_left_out", {k: r for k, r in f.items() if k != air}), ("air_moist_after_all", {**f, air: rule["moist"]["ratio"]})):
+        views = {"moisture_left_out": {k: r for k, r in f.items() if k != air}, "air_moist_after_all": {**f, air: rule["moist"]["ratio"]}}
+        before = "image before the test (Test 2)"
+        if f[before] > 1:                           # for readers who do not trust our guess that nature passes Test 2 in one case of two
+            views["image_before_left_out"] = {k: r for k, r in f.items() if k != before}
+        for name, g in views.items():
             (c4, _), (w4, _) = both(g, hit["central"], hit["least"])
             out["reported_only"][name] = dict(central=c4, least=w4)
         out["range"], out["two_at_once"] = (g({**out, "rows": []}) for g in (range_of, two_choices_at_once))      # reported wherever the central value is given (Addendum 7)
+        out["central_if_seen_less"] = seen_less(f, hit)
+    return out
+
+
+def main():
+    res, d = tests()
+    out = work_out(res, d)
+    if d["orbit"]:                                  # what we had to say before the original file came, with what it could have shown
+        old = work_out(*tests(with_orbit=False))
+        keep = ("central", "least", "central_if_seen_less", "verdict", "hirs_rule_as_written", "verdict_with_the_corrected_rule_alone", "if_the_noaa6_file_shows")
+        out["before_the_orbit_file"] = dict(test_2=old["tests"]["2"], **{k: old[k] for k in keep if k in old})
     json.dump(out, open(RES / "verdict.json", "w"), indent=1)
     names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}
     with open(RES / "scorecard.csv", "w", newline="") as fh:

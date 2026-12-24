@@ -4,7 +4,7 @@ paper,October 1980 China exploded a nuclear weapon,1,PREDICTIONS.md: is the cold
 paper,We fixed five tests,1,results/verdict/tests
 paper,km two days later. Ozone,1,upi18: the story is of 18 October
 paper,can still be seen after two hours. We assume,1,other numbers: 2 h 04 min from the explosion to the image
-paper,Our verdict is: undetermined,1,results/verdict/verdict
+paper,Our verdict is: supported,1,results/verdict/verdict
 paper,"UTC, half past noon in Beijing",1,"upi17: 12:30 a.m. EDT in the story is 04:30 UTC, and Beijing is 8 hours ahead of UTC"
 paper,"about two hours later, when the cloud had slowly",1,wang: description of the hours after the explosion
 paper,"noon in Beijing, is half an hour too early",1,"other numbers: noon in Beijing is 04:00 UTC, the explosion was at 04:30"
@@ -37,10 +37,6 @@ paper,"and Tests 1, 2 and 3 passed",1,"PREDICTIONS.md: at least 99 % central and
 paper,at every half kilometre from,1,PREDICTIONS.md: Air is released at ground zero at every half kilometre from 3 to 18 km
 paper,the more important half of this test,1,"the tests: Test 1 has two halves, the wind and the moisture"
 paper,puts the chance of that at one half,1,PREDICTIONS.md: Ratio 0.95 / 0.50
-paper,We used two versions of the record,1,other numbers: versions 5.3 and 7 in Table 1
-paper,Three facts help to judge it,1,this text: the three facts that follow
-paper,at least one of the two passes,1,results/test2_version7/passes
-paper,calibrating itself for three lines,1,PREDICTIONS.md: HIRS stops looking at the Earth for 3 of every 40 lines to calibrate itself
 paper,"in October 1979, October 1980 and October 1981 we imagine a test",1,"PREDICTIONS.md: every Nimbus 7 THIR orbit file that starts between 03:00 and 06:00 UTC in October 1979, 1980 and 1981"
 paper,China fired nothing into the air in October 1979 or October 1981,1,PREDICTIONS.md: China fired nothing in the atmosphere in October 1979 or October 1981
 paper,Had there been a test two hours before the image of,1,other numbers: 2 h 04 min from the explosion to the image
@@ -77,10 +73,6 @@ paper,images of TIROS-N from October 1979 and NOAA-7 from October 1981,1,"PREDIC
 paper,"in the Nimbus 7 images of October 1979, October 1980 and October 1981",1,"PREDICTIONS.md: every Nimbus 7 THIR orbit file that starts between 03:00 and 06:00 UTC in October 1979, 1980 and 1981"
 paper,"looks most like it, in two passes",1,results/lookalikes/twin
 paper,All three pictures have the same scale,1,"this text: panels c, d and e"
-paper,between the first two rows of the table,1,this text: the first two rows of Table 4
-paper,needs both of the first two rows,1,this text: the first two rows of Table 4
-paper,The last two rows would help the claim,1,this text: the last two rows of Table 4
-paper,Two clouds are the best arguments for it,1,this text: the two clouds named in the next sentences
 paper,The one of October 1979 looks much like ours,1,other numbers: the natural cloud of 28 October 1979 in results/lookalikes.json
 paper,But two of these clouds stood out from the ground almost as much as ours,1,results/lookalikes/deep_hits
 paper,a natural cloud that stood out half as much passed nearly the same place,1,other numbers: 35 K against 73 K
@@ -97,15 +89,25 @@ paper,in the morning and evening of October 1980,1,"PREDICTIONS.md: TIROS-N in O
 paper,A story printed two days later puts the main cloud at,1,upi18: the story is of 18 October
 paper,two places where our program does not do exactly what our rule says,1,this text: the smoothing and the clear scene in the section on Test 3
 paper,The other six looked for errors in the science,1,REVIEW.md: and the two last ones were told to find what is wrong with the new results and the new text
+paper,"AVHRR, three satellites",1,"PREDICTIONS.md: TIROS-N in October 1979 (the archive starts on the 8th), NOAA-7 in October 1981, NOAA-6 in October 1980"
+paper,the original after about three quarters,1,PREDICTIONS.md: 78 % of the search area seen at 02:57 UTC
+paper,hours between the two images,1,this text: the image of NOAA-6 and the one of Nimbus 7
+paper,had been there for six hours when we opened it,1,DECISIONS.md: The program that judged the file had last been changed at 11:28 UTC
+paper,The last two rows show what we had,1,this text: the last two rows of Table 4
+paper,The last two rows of the middle part,1,this text: the rows of Table 4 above its last line
+paper,Two clouds are the best arguments that this can happen,1,this text: the two clouds named in the next sentences
+paper,and that area was clear,1,other numbers: the share seen and the greatest contrast in results/test2_orbits.json
+paper,"shows the whole area, and it was clear",1,other numbers: the share seen and the greatest contrast in results/test2_orbits.json
+paper," µm , Test 2 , NOAA-",1,the tests: the image before the test
 paper," of the PATMOS-x record , Test 2 , NOAA-",1,the tests: the image before the test
-paper," width of each pass , Test 2 , AVHRR, three ",1,the tests: the image before the test
+paper," width of each pass , Test 2, until the original came ",1,the tests: the image before the test
 paper," , Second estimate for Test 3 , Nimbus ",1,the tests: how often nature makes such a patch
 paper," world maps of ozone , Test 4 , Records of the time , ",1,the tests: ozone on the next day
 paper," of the section above , Test 5 , Ground height , ",1,the tests: the records of the time
 paper, from the images of Test 3. It was sent to GitHub ,1,the tests: how often nature makes such a patch
 paper," cloud, so a good fit in Test 1 earns nothing. We had ",1,the tests: wind and moisture of the air
-paper, we set the window for Test 5. And the rules for HIRS ,1,the tests: the records of the time
-paper, of the record in Test 2 were written after about ,1,the tests: the image before the test
+paper, we set the window for Test 5. And in Test ,1,the tests: the records of the time
+paper,". And in Test 2 the rules for HIRS, for ",1,the tests: the image before the test
 paper, the same area by chance. Test 3 measures how often that ,1,the tests: how often nature makes such a patch
 paper," the moisture of the air (Test 1), for a faint cool strip ",1,the tests: wind and moisture of the air
 paper," cool strip in the image (Test 1), for the image before ",1,the tests: wind and moisture of the air
@@ -117,22 +119,21 @@ paper, with them as well. Test 3 measures how often a ,1,the tests: how often na
 paper, clouds in the images of Test 3 we took the highest ,1,the tests: how often nature makes such a patch
 paper," too dry for cirrus, and Test 1 is passed. Air below the ",1,the tests: wind and moisture of the air
 paper,. == Test 2: before the test A ,1,the tests: the image before the test
+paper, its surroundings. So Test 2 is passed. We looked for ,1,the tests: the image before the test
 paper, a larger cloud field. == Test 3: how often nature fools ,1,the tests: how often nature makes such a patch
 paper, neither here nor in Test 2. We looked at all ,1,the tests: the image before the test
 paper, ) <fig-placebo> == Test 4: ozone on the next day ,1,the tests: ozone on the next day
 paper, times the noise. == Test 5: the records of the time ,1,the tests: the records of the time
 paper, and they do not show it. Test 5 does not enter the odds. ,1,the tests: the records of the time
-paper," rules exactly as fixed, Test 2 is a fail, and the ",1,the tests: the image before the test
-paper, we opened the files of Test 3 we had promised to call ,1,the tests: how often nature makes such a patch
-paper," is out of reach, because Test 3 is not passed. #figure( ",1,the tests: how often nature makes such a patch
-paper, rules exactly as fixed (Test 2 fails by the rule for ,1,the tests: the image before the test
+paper," not confirmed. For that, Test 3 would have to be passed, ",1,the tests: how often nature makes such a patch
+paper," as they then stood, Test 2 was a fail, and the ",1,the tests: the image before the test
 paper, it is as cold as ours. Test 3 counts isolated cirrus ,1,the tests: how often nature makes such a patch
 paper," we overlooked, so that Test 2 first came out as a ",1,the tests: the image before the test
 README,A candidate nuclear test cloud in a weather satellite image of 16 October 1980,1,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,On 16 October 1980 China exploded,1,PREDICTIONS.md: is the cold cloud in the Nimbus 7 THIR image of 16 October 1980
 README,about two hours later the American weather satellite,1,other numbers: 2 h 04 min from the explosion to the image
 README,can still be seen after two hours. Nobody,1,other numbers: 2 h 04 min from the explosion to the image
-README,Verdict: undetermined,1,results/verdict/verdict
+README,Verdict: supported,1,results/verdict/verdict
 README,The two worst together give,1,other numbers: two_at_once in results/verdict.json
 README,A news story two days later put the main cloud,1,upi18: the story is of 18 October
 README,the internet for five Python packages,1,other numbers: the five lines of requirements.txt
@@ -145,9 +146,9 @@ README,"One, from October 1979, looks much like ours",1,other numbers: the natur
 README,it stood out half as much as ours,1,other numbers: 35 K against 73 K
 README,In the images of three Octobers,1,"PREDICTIONS.md: every Nimbus 7 THIR orbit file that starts between 03:00 and 06:00 UTC in October 1979, 1980 and 1981"
 README,But two of these natural clouds stood out from the ground almost as much as ours,1,results/lookalikes/deep_hits
-README,Two sources could change the answer,1,this text: the list that follows
-README,such a cloud can still be seen after two hours with a chance,1,other numbers: 2 h 04 min from the explosion to the image
-README, a second instrument in Test 2. It took warm desert for ,1,the tests: the image before the test
-README, we opened the files for Test 3 we promised to call the ,1,the tests: how often nature makes such a patch
+README,and that area was clear,1,other numbers: the share seen and the greatest contrast in results/test2_orbits.json
+README,and no cold cloud in it,1,other numbers: the share seen and the greatest contrast in results/test2_orbits.json
+README,"and Tests 1, 2 and 3 passed",1,"PREDICTIONS.md: at least 99 % central and 90 % least favourable, with Tests 1, 2 and 3 passed"
+README,more than three hours before the test,1,"other numbers: 3 h 13 min in results/summary.json, noaa6_first"
+README, passed. Test 3 is not passed. The ,1,the tests: how often nature makes such a patch
 README, original image files of Test 3 are too large for this ,1,the tests: how often nature makes such a patch
-README," the whole search area of Test 2, and then the faulty ",1,the tests: the image before the test

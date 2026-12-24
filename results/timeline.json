@@ -52,6 +52,16 @@
    "result_commit": "b47dbfb"
   },
   {
+   "test": "2d",
+   "name": "2. NOAA-6, original files",
+   "rules": "10:20:18",
+   "on_github": "10:20:20",
+   "opened": "17:39:37",
+   "result": "17:46:02",
+   "rule_commit": "27b6003",
+   "result_commit": "5ed896c"
+  },
+  {
    "test": "3",
    "name": "3. Look-alikes",
    "rules": "08:04:26",

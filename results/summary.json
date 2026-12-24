@@ -98,7 +98,8 @@
  },
  "noaa6_second": {
   "before": "1 h 33 min",
-  "unseen": 0.5542857142857143
+  "unseen": 0.5542857142857143,
+  "hours_before_our_image": 3.604836111111111
  },
  "noaa6_at_the_place_of_the_cloud": [
   {
@@ -198,5 +199,5 @@
    ]
   ]
  },
- "if_the_main_assumption_is_worse": 0.9376432716696785
+ "if_the_main_assumption_is_worse": 0.9661817666955687
 }
