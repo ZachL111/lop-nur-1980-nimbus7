@@ -149,6 +149,8 @@ def main():
         out["what_if"] = table
         if d["other"]:                              # Addendum 4: the look-alike rate of another instrument, as long as Test 3 has no data
             q = d["other"]["sharp"]["afternoon"]
+            if not json.load(open(RES / "real_case.json"))["hit"]:
+                raise SystemExit("the real cloud is not a hit by the rules of Test 3: PREDICTIONS.md asks for the 99 % area here")
             rows = []
             for name, moist in (("dry", 0.70 / 0.15), ("moist", 0.30 / 0.85), ("not counted", 1.0)):
                 (c, co), (w, wo) = both(ratios(res, d, moist), rate(q), q["upper95"])

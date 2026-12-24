@@ -41,7 +41,7 @@ STAGES = [
     both("observation", "code/observe.py"),
     both("winds", "code/test1_wind.py", "run") + both("ozone, prediction", "code/test4_ozone.py", "predict") + one("balloon check", "code/check_balloons.py", "run"),
     both("search areas", "code/test1_wind.py", "areas") + both("Test 2, version 5.3", "code/test2_before.py", "run") + both("Test 2, second instrument", "code/test2_hirs.py", "run")
-    + one("Test 2, version 7", "code/test2_version7.py", "run") + both("evening look", "code/extra_evening.py") + both("ozone, result", "code/test4_ozone.py", "run")
+    + one("Test 2, version 7", "code/test2_version7.py", "run") + both("evening look", "code/extra_evening.py") + both("the real cloud by the rules of Test 3", "code/placebo.py", "real") + both("ozone, result", "code/test4_ozone.py", "run")
     + one("look-alikes, second estimate", "code/extra_avhrr.py", "trials") + one("records of the time", "code/test5_records.py")
     + one("Test 3, trials", "code/placebo.py", "trials", needs=DER / "patches.csv")
     + one("moisture limit", "code/test1_moisture.py", "threshold", needs=DER / "moisture_samples.csv"),

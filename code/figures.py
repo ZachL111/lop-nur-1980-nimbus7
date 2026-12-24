@@ -81,7 +81,8 @@ def fig_map():
                arrowprops=dict(arrowstyle="-", color=INK, lw=0.8, shrinkB=7), path_effects=style.halo(), zorder=7)
     for name, (y, x) in TOWNS.items():
         a.plot(x, y, "o", ms=2.6, color=SOFT, mec=PAPER, mew=0.5, zorder=5)
-        a.annotate(name, (x, y), xytext=(4, 2), textcoords="offset points", fontsize=6.5, color=SOFT, path_effects=style.halo(1.6), zorder=5)
+        left = name == "Dunhuang"                      # its name would touch the frame on the right
+        a.annotate(name, (x, y), xytext=(4, 2) if not left else (-4, -6), ha="right" if left else "left", textcoords="offset points", fontsize=6.5, color=SOFT, path_effects=style.halo(1.6), zorder=5)
     a.text(94.4, 37.15, "natural cloud", fontsize=7, ha="center", path_effects=style.halo(), zorder=7)
     top = obs["true_position"]["9.5"]
     b.plot([c["centre_lon"], top["lon"]], [c["centre_lat"], top["lat"]], color=ORANGE, lw=1.2, zorder=6)

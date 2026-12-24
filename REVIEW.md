@@ -1,6 +1,6 @@
 # Review
 
-Two sessions of Claude that had not seen the work checked it. Both ran the same model as the work itself (Claude Opus 5.6), so they may share its blind spots. No outside expert has reviewed anything here. Every point they raised is listed below with our answer.
+Three sessions of Claude that had not seen the work checked it: one analysed the raw file again, two reviewed the finished repository. All ran the same model as the work itself (Claude Opus 5.6), so they may share its blind spots. No outside expert has reviewed anything here. Every point they raised is listed below with our answer.
 
 ## 1. Independent re-analysis of the raw file
 

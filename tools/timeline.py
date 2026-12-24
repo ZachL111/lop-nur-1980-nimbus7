@@ -45,8 +45,17 @@ def main():
         t = [a for a, _, c in pushes if c in order and order.index(c) >= i]
         return min(t) if t else None
 
+    def first(name):
+        """The commit that brought this file into the repository, if there is one."""
+        h = git("log", "--reverse", "--format=%h", "--diff-filter=A", "--", name).split()
+        return h[0] if h else None
+
     out, bad = [], []
     for key, name, rule, result in ROWS:
+        if key == "3":                                             # these two have commits only once their data have come
+            result = first("results/test3_placebo.json")
+        if key == "1b":
+            rule, result = first("results/test1_moisture_rule.json"), first("results/test1_moisture.json")
         a, p, o, z = commit_time(rule) if rule else None, pushed(rule) if rule else None, opened.get(key), commit_time(result) if result else None
         if o and not (a and p and a < o and p < o):
             bad.append(f"{name}: rules {a}, on GitHub {p}, data opened {o}")

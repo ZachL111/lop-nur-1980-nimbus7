@@ -41,7 +41,7 @@ It needs Python 3.12 or newer and, the first time, the internet for five Python 
 | [paper/](paper/) | The paper, its source, and a list of all references with the date on which each link was opened |
 | [PREDICTIONS.md](PREDICTIONS.md) | What each test should show, the pass and fail rules and the odds, all fixed before the data of that test were opened. Later additions carry their time |
 | [results/](results/) | Every computed number. `timeline.json` shows that the rules came before the data. `first/` holds the results with our first, wrong position of the cloud |
-| [REVIEW.md](REVIEW.md) | Two checks by sessions of Claude that had not seen the work, and our answer to every point |
+| [REVIEW.md](REVIEW.md) | Three checks by sessions of Claude that had not seen the work, and our answer to every point |
 | [DECISIONS.md](DECISIONS.md) | Choices we made and errors we found, with the reasons |
 | [code/](code/), [tools/](tools/) | The programs. Each says at its top what it does |
 | [data/](data/) | The two raw image files, small extracts of all other data, checksums, and where everything came from |
