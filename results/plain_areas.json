@@ -39,5 +39,19 @@
    "greatest_contrast": 7.94140625,
    "cold_patches": 0
   }
- ]
+ ],
+ "test2_second_instrument": {
+  "as_written": {
+   "seen_in_the_last_pass": 0.6246666666666667,
+   "cold_views": 5,
+   "as_cold_as_our_cloud": 4,
+   "result": "FAIL"
+  },
+  "corrected": {
+   "seen_in_the_last_pass": 0.21066666666666667,
+   "cold_views": 0,
+   "as_cold_as_our_cloud": 0,
+   "result": "UNCLEAR"
+  }
+ }
 }

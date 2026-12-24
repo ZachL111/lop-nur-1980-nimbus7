@@ -112,7 +112,7 @@ The first session's place for the cloud now lies #v("6", "summary/blind_centre_o
 
 == Rules first, data second
 
-For every test we wrote down what we expected if the cloud came from the test, what we expected if it was natural, the exact rules, and the odds that each result carries. This file, PREDICTIONS.md, was committed and sent to GitHub before the data were opened. Its later additions carry the time and say what was known. @tab-order shows the order of events.
+For every test we wrote down what we expected if the cloud came from the test, what we expected if it was natural, the exact rules, and the odds that each result carries. The file with all this, PREDICTIONS.md, was committed and sent to GitHub before the data were opened. Its later additions carry the time and say what was known. @tab-order shows the order of events.
 
 #figure(
   table(columns: (1fr, auto, auto, auto),
@@ -207,6 +207,7 @@ Some more points:
 
 - Depth. Our cloud is colder against its surroundings than all #v("109", "lookalikes/strict_natural_patches") strictly isolated natural patches of the three Octobers, but not by much. The deepest of them reaches #v("70", "lookalikes/deepest_natural_k") K. The separate count has #v("118", "recount/natural_patches") such patches and finds the same. The odds do not use this. With loose isolation the hit rate is #v("3.7", "test3_placebo/loose/rate", scale: 100) %, with a limit of #v("5.0", "test3_placebo/loose/upper95", scale: 100) %.
 - The view. We see our cloud #v("70", "observation/corrected/view_zenith") degrees away from the vertical. Of the imagined tests, #v("398", "lookalikes/slanted_views/trials") put their cloud beyond #f("60", "code") degrees. With #v("5", "lookalikes/slanted_views/hits") hits, or #v("1.3", "lookalikes/slanted_views/rate", scale: 100) %, their rate is about the same.
+- The place. Of the #v("103", "lookalikes/ground_zero_itself/trials") imagined tests at ground zero itself none was hit, and #v("4", "lookalikes/ground_zero_itself/loose_hits") with loose isolation. That is about what the other places give, and too few to say more.
 - The real scene only just counts as clear: #v("80.1", "lookalikes/real_scene/clear", scale: 100) %, where #f("80", "rules") % are needed (#v("85", "plain_areas/test3/real_scene/clear", scale: 100) % without the smoothing). Almost all of the rest is the blurred edge of the cloud itself.
 - The day before the test. Had there been a test two hours before the image of #v("06:15", "other_days/day_before/clock/1") UTC on the #f("15", "rules")th, the natural cloud of that day would have lain in the predicted area. It is no hit by our rule: it is only loosely isolated, and only #v("37", "lookalikes/day_before/clear", scale: 100) % of the area was clear.
 - Other satellites. Before the NASA files arrived we ran the same program on images of TIROS-N from October 1979 and NOAA-7 from October 1981, also with rules fixed beforehand. The result is much the same: #v("8", "extra_avhrr/sharp/afternoon/hits") hits in #v("678", "extra_avhrr/sharp/afternoon/trials") imagined tests, or #v("1.2", "extra_avhrr/sharp/afternoon/rate", scale: 100) %, with a limit of #v("2.7", "extra_avhrr/sharp/afternoon/upper95", scale: 100) %, and the deepest hit has #v("64", "extra_avhrr/sharp/afternoon/deepest") K. With these images blurred to the sharpness that Nimbus 7 has at our cloud the rate is #v("0.9", "extra_avhrr/blurred/afternoon/rate", scale: 100) %.
@@ -253,7 +254,7 @@ One file can decide between the first two rows of the table. The original record
   caption: [The odds. A verdict of supported needs both of the first two rows. Every row below them changes one thing in the second.],
 ) <tab-odds>
 
-The last two rows would help the claim, but they do not count. The last one rests on the fact that only #v("6", "verdict/reported_only/depth_counted/as_deep_as_60K") of the #v("109", "verdict/reported_only/depth_counted/natural_patches") strictly isolated natural patches are #f("60", "rules") K or more colder than their surroundings, but nobody knows how cold a test cloud looks after two hours.
+The last two rows would help the claim, but they do not count. In an earlier draft, with the wrong cloud temperature, the first of them spoke against it. The last one rests on the fact that only #v("6", "verdict/reported_only/depth_counted/as_deep_as_60K") of the #v("109", "verdict/reported_only/depth_counted/natural_patches") strictly isolated natural patches are #f("60", "rules") K or more colder than their surroundings, but nobody knows how cold a test cloud looks after two hours.
 
 = Other explanations
 
@@ -281,7 +282,7 @@ We listed these before the data were opened, though for the winds and the record
 
 = How AI was used
 
-This work was done almost entirely by an AI system. Claude, a model made by Anthropic, found the cloud while searching old satellite images for traces of Chinese tests, wrote the programs, chose the rules, searched the literature, ran the tests and wrote this text. Nine separate sessions of Claude checked the work. Three did a part of it again with their own programs: the reading of the image, the count of natural clouds and the humidity. The other six were told to find what is wrong with the science, the sources, the history, the text and our answers to earlier points. They found wrong numbers, statements about our own work that were too kind, and points that we had dropped. All points and our answers are in REVIEW.md. The sessions that made this paper ran the same model, Claude Opus 5.6, so they may share the same blind spots. The entries in the Git history carry only the author's name, because the author wants no credit lines for tools there. The author set the question, the conditions and the order of work, and decides what is published. No outside expert has reviewed any of this.
+This work was done almost entirely by an AI system. Claude, a model made by Anthropic, found the cloud while searching old satellite images for traces of Chinese tests, wrote the programs, chose the rules, searched the literature, ran the tests and wrote this text. Nine separate sessions of Claude checked the work. Three did a part of it again with their own programs: the reading of the image, the count of natural clouds and the humidity. The other six were told to find what is wrong with the science, the sources, the history, the text and our answers to earlier points. They found wrong numbers, statements about our own work that were too kind, and points that we had dropped. All points and our answers are in REVIEW.md. The sessions that made this paper ran the same model, Claude Opus 5.6, so they may share the same blind spots. The Git history covers less than a day. Its entries carry only the author's name, but Claude made them. The author set the question, the conditions and the order of work, and decides what is published. No outside expert has reviewed any of this.
 
 = Data and code
 

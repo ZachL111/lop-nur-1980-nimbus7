@@ -186,6 +186,8 @@ paper,observation/corrected/view_zenith,, %. - The view. We see our cloud {} deg
 paper,lookalikes/slanted_views/trials,," vertical. Of the imagined tests, {} put their cloud beyond "
 paper,lookalikes/slanted_views/hits,," degrees. With {} hits, or "
 paper,lookalikes/slanted_views/rate,scale 100," hits, or {} %, their rate is about the same. "
+paper,lookalikes/ground_zero_itself/trials,, the same. - The place. Of the {} imagined tests at ground zero 
+paper,lookalikes/ground_zero_itself/loose_hits,," zero itself none was hit, and {} with loose isolation. That is "
 paper,lookalikes/real_scene/clear,scale 100," scene only just counts as clear: {} %, where "
 paper,plain_areas/test3/real_scene/clear,scale 100, % are needed ({} % without the smoothing). Almost 
 paper,other_days/day_before/clock/1,, two hours before the image of {} UTC on the 
@@ -269,7 +271,7 @@ README,verdict/least,scale 100," are made one at a time, and the {} % to between
 README,verdict/range/least/low,scale 100, % to between {} and 
 README,verdict/range/least/high,scale 100, and {} %. The two worst together give 
 README,verdict/two_at_once/central/low,scale 100, %. The two worst together give {} and 
-README,verdict/two_at_once/least/low,scale 100, and {} %. Test Result In short --- --- 
+README,verdict/two_at_once/least/low,scale 100, and {} %. Two natural clouds are the 
 README,test1_wind/best/release_km,," where our rule looks, air from {} km comes closest. It ends "
 README,test1_wind/best/miss_km,," km comes closest. It ends {} km from the cloud, which fits. "
 README,test1_moisture/rh_max_at_cloud,," than at most natural ice clouds: {} % humidity over ice. Our limit, "

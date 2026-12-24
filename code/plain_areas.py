@@ -20,7 +20,9 @@ import patches
 import placebo
 import test1_wind as t1
 import test2_before as t2
+import test2_hirs
 import test2_version7 as v7
+import thir
 import winds
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -79,10 +81,30 @@ def test2():
     return out
 
 
+def test2_second_instrument():
+    """The same for HIRS on NOAA-6, by its rule as first written and by the corrected one."""
+    plain()
+    steps = t1.upwind_cloud(t1.SmallAir("19801016"), json.load(open(RES / "observation.json")), n=PLACES_2)
+    s, look, f = t2.read("19801016", "des"), test2_hirs.pattern(), np.load(test2_hirs.SMALL)
+    passes = []
+    for k in range(len(f["files"])):
+        p = {key: f[f"{key}_{k}"] for key in ("lat", "lon", "t", "hour", "edge", "line")}
+        hour = float(p["hour"][np.nanmin(thir.distance_bearing(41.3, 89.2, p["lat"], p["lon"])[0], axis=1).argmin()])
+        q = test2_hirs.views({key: v[np.abs(p["hour"] - hour) < 0.12] for key, v in p.items()})
+        j, i = np.clip(t2.nearest(s["lat"], q["lat"]), 0, len(s["lat"]) - 1), np.clip(t2.nearest(s["lon"], q["lon"]), 0, len(s["lon"]) - 1)
+        passes.append(test2_hirs.judge(q, steps, hour, look, clear=s["clear"][j, i])[0]["rules"])
+    out = {}
+    for name in ("as_written", "corrected"):
+        found, seen = [c for p in passes for c in p[name]["cold_views"]], passes[-1][name]["seen"]
+        out[name] = dict(seen_in_the_last_pass=seen, cold_views=len(found), as_cold_as_our_cloud=sum(c["similar"] for c in found),
+                         result="FAIL" if any(c["similar"] for c in found) else "PASS" if seen >= test2_hirs.NEED and not found else "UNCLEAR")
+    return out
+
+
 def main():
-    with cf.ProcessPoolExecutor(1) as ex:
-        two = ex.submit(test2)
-        out = dict(test3=test3(), test2=two.result())
+    with cf.ProcessPoolExecutor(2) as ex:
+        two, second = ex.submit(test2), ex.submit(test2_second_instrument)
+        out = dict(test3=test3(), test2=two.result(), test2_second_instrument=second.result())
     json.dump(out, open(RES / "plain_areas.json", "w"), indent=1)
     print(json.dumps(out, indent=1))
 
