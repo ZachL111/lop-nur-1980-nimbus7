@@ -7,6 +7,7 @@ import warnings
 import numpy as np
 from scipy.ndimage import label
 
+import cloud_temperature
 import patches
 import scene
 import thir
@@ -38,9 +39,10 @@ def channel_lag(t, t6, ms=np.arange(14, 170)):
 
 
 def two_channel_temperature(o, rows, cloud_rows, seed=2, boot=400):
-    """Temperature of a partly transparent cloud from the slope of 6.7 um against 11.5 um radiance.
+    """The first way of measuring the temperature of the cloud, from the slope of 6.7 um against 11.5 um radiance.
     Along a line of growing cloud cover both radiances move from the clear value toward those of a black body at
-    the cloud's temperature. No allowance for water vapour above the cloud, so the true cloud can only be colder."""
+    the cloud's temperature. It averages three samples of one line only, but the 6.7 um channel also sees the lines beside it.
+    That makes the result too warm. cloud_temperature.py replaces it; this one is kept for the first two versions."""
     c115, c67 = o.count115[rows].astype(float), o.count67[rows].astype(float)
     r115, r67 = c115 / 8.0, c67 / 64.0                                  # W m-2 sr-1, NASA's scale factors
     r115[c115 == 255] = np.nan
@@ -163,7 +165,7 @@ def main():
         d, b = thir.distance_bearing(float(c[0]), float(c[1]), v["centre_lat"], v["centre_lon"])
         v.update(east_km=float(d * np.sin(np.radians(b))), north_shift_km=float(d * np.cos(np.radians(b))))
     out["true_position"] = {}
-    for h in (5, 6, 7, 8, 9, 9.3, 9.5, 10, 11, 12, 13, 14, 16, 18):
+    for h in (5, 6, 7, 8, 9, 9.3, 9.5, 10, 11, 12, 13, 14, 16, 18) + (() if scene.FIRST or scene.SECOND else (10.5, 15)):
         p = thir.destination(c[0], c[1], azc, h * np.tan(np.radians(vzc)))
         q = thir.distance_bearing(*GZ, *p)
         out["true_position"][str(h)] = dict(lat=float(p[0]), lon=float(p[1]), km=float(q[0]), bearing=float(q[1]))
@@ -171,6 +173,9 @@ def main():
     # cloud temperature from both channels
     r0, r1 = np.where(m)[0].min(), np.where(m)[0].max()
     out["two_channel"] = two_channel_temperature(o, rows, (r0, r1))
+    if not (scene.FIRST or scene.SECOND):
+        out["two_channel_first_way"] = out["two_channel"]
+        out["two_channel"] = cloud_temperature.measure(o, int(rows[k[0]]), int(k[1]))
 
     # the patch finder on this pass, and its natural patches
     g = patches.to_grid(o, reg["offset"], reg["north_km"], terrain)

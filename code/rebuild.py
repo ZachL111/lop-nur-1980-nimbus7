@@ -23,13 +23,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 import manifest  # noqa: E402
 
 DER, RES = ROOT / "data" / "derived", ROOT / "results"
-FIRST = {"LOPNUR_FIRST": "1"}          # the same programs with the first, wrong geometry; results go to results/first/
+OLD = {"first position": {"LOPNUR_FIRST": "1"}, "second position": {"LOPNUR_SECOND": "1"}}       # the same programs with the two old versions of the geometry; results go to results/first/ and results/second/
 CLOSE = 1e-6
 
 
-def both(name, *cmd):
-    """A step done with the corrected position and with the first one."""
-    return [(name, cmd, None, {}), (name + ", first position", cmd, None, FIRST)]
+def all_versions(name, *cmd):
+    """A step done with the position as it is now and with the two old ones."""
+    return [(name, cmd, None, {})] + [(f"{name}, {k}", cmd, None, v) for k, v in OLD.items()]
 
 
 def one(name, *cmd, needs=None):
@@ -38,10 +38,12 @@ def one(name, *cmd, needs=None):
 
 # steps of one stage do not depend on each other
 STAGES = [
-    both("observation", "code/observe.py"),
-    both("winds", "code/test1_wind.py", "run") + both("ozone, prediction", "code/test4_ozone.py", "predict") + one("balloon check", "code/check_balloons.py", "run"),
-    both("search areas", "code/test1_wind.py", "areas") + both("Test 2, version 5.3", "code/test2_before.py", "run") + both("Test 2, second instrument", "code/test2_hirs.py", "run")
-    + one("Test 2, version 7", "code/test2_version7.py", "run") + both("evening look", "code/extra_evening.py") + both("the real cloud by the rules of Test 3", "code/placebo.py", "real") + both("ozone, result", "code/test4_ozone.py", "run")
+    all_versions("observation", "code/observe.py"),
+    all_versions("winds", "code/test1_wind.py", "run") + all_versions("ozone, prediction", "code/test4_ozone.py", "predict") + one("balloon check", "code/check_balloons.py", "run")
+    + one("the other days", "code/other_days.py"),
+    all_versions("search areas", "code/test1_wind.py", "areas") + all_versions("Test 2, version 5.3", "code/test2_before.py", "run") + all_versions("Test 2, second instrument", "code/test2_hirs.py", "run")
+    + one("Test 2, version 7", "code/test2_version7.py", "run") + all_versions("evening look", "code/extra_evening.py") + all_versions("the real cloud by the rules of Test 3", "code/placebo.py", "real")
+    + all_versions("ozone, result", "code/test4_ozone.py", "run")
     + one("look-alikes, second estimate", "code/extra_avhrr.py", "trials") + one("records of the time", "code/test5_records.py")
     + one("Test 3, trials", "code/placebo.py", "trials", needs=DER / "patches.csv")
     + one("moisture limit", "code/test1_moisture.py", "threshold", needs=DER / "moisture_samples.csv"),
@@ -72,8 +74,9 @@ def step(s):
         return name, None, 0.0, f"left out, {need.name} is not here yet"
     t = time.time()
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "VECLIB_MAXIMUM_THREADS": "2", **extra}
-    if not extra:
-        env.pop("LOPNUR_FIRST", None)
+    for k in ("LOPNUR_FIRST", "LOPNUR_SECOND"):
+        if k not in extra:
+            env.pop(k, None)
     r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True, env=env)
     return name, r.returncode, time.time() - t, r.stdout + r.stderr
 

@@ -237,3 +237,30 @@ What was known: everything above, and the result with version 7: 78 % of the sea
 - The file is used only if it agrees with version 7 where both show the same pass, with the limits of Addendum 5 (correlation at least 0.9, median difference at most 3 K).
 - For a close match, 1 sigma of the path is made of the wind error (2.5 m/s over the time of the path), the cloud's own size (25 km) and its position (8 and 5 km).
 - Before the result is written down, the image and its scan times are drawn and looked at.
+
+## Note, 24 December 2026: what the hostile reviews changed in numbers that the rules use
+
+This changes no rule. Two reviewers who had not seen the work read the whole repository and looked for mistakes. Three of the mistakes they found touch numbers used by the rules.
+
+- The position, a second time. The orbit file holds 92 positions per scan line, but only 32 of them were computed. The others lie on straight lines between them, and near the edge of the view such a line is off by up to one sample. We had taken all of them as true. The computed ones, in turn, already hold a part of the timing that we had put in once more. Now every sample is placed by its own scan angle between computed positions. A calculation from the satellite's track and the scan angle alone, without these positions, gives the same places to better than 1 km. The centre of the cloud in the image moves from 40.22 N 91.55 E to 40.21 N 91.69 E.
+- Tests 1, 2 and 4 were run again. All three versions are kept (`results/`, `results/second/`, `results/first/`). No test changes its result today. But the wind fit gets worse again (11 km: 1.5 sigma, 9.5 km: 3.1 sigma), and version 7 of the NOAA record now shows 74 % of the search area instead of 78 %. With the first position it would have been 85 % and a PASS.
+- The temperature of the cloud. Our first value, 225 K (223 to 227 K), was wrong. The 6.7 um channel sees a wide spot, and we had compared it with three samples of one line only. Measured over the spot that the channel really sees, and tried on artificial clouds of known temperature, the top is at 219 K, with 204 to 224 K holding two thirds of the cases. The air had 224 K at 9.6 km, 219 K at 10.5 km and stayed between 219 and 210 K from there to 20 km. So the temperature gives a lowest height and no highest one. It enters no rule.
+- The rule of Test 3 leaves "any isolated patch" out when it asks how clear a scene was. For the loose count our program left out only the strictly isolated ones. Corrected, the loose rate of the second estimate is 34 of 685 (5.0 %) instead of 27 of 678 (4.0 %). The strict rate, which the odds use, is unchanged.
+
+## Addendum 7, 24 December 2026: what is fixed after the reviews, before the remaining files are opened
+
+What was known: everything above, and both reviews. Not opened: the THIR files of Test 3 apart from the seven passes known from the start, the two NOAA-6 orbit files, the humidity of 16 October 1980, and every image of the Japanese satellite GMS-1. Each point below either adds a report or makes a good verdict harder to reach.
+
+- Test 3 stays as it was fixed. It uses the third version of the geometry for every pass.
+- The rule for HIRS. Read as it was written, Addendum 3 gives FAIL. With its mistake corrected it gives UNCLEAR. From now on a verdict of SUPPORTED or CONFIRMED is given only if it holds under both readings. That needs an AVHRR image that shows at least 80 % of the search area, because HIRS then no longer decides.
+- The chance that such a cloud is still visible after two hours (0.3, least favourable 0.1) is a guess. No one has measured it. It stays as it is, because it was fixed before the data. But wherever the central probability is given, the value with 0.1 is given next to it, together with the whole range of the other choices that can be defended.
+- Whether the place of the cloud fits its temperature is not counted in the odds, whichever way it goes. It is reported next to them.
+- The two natural clouds near ground zero on 15 October 1980 (`results/other_days.json`) are reported whatever Test 3 gives, and so is the result of the rule of Test 3 for that pass.
+- The seven known passes hold about twice as many strictly isolated natural patches per area as the second estimate. If Test 3 is never done, the odds with a rate scaled up by that factor are reported as well.
+
+GMS-1 stood over 140 E and took an infrared picture of the whole disc every three hours. Its digital data of 1980 are lost, but the Japan Meteorological Agency has scanned the photographic films from April 1978 to March 1981 (Meteorological Satellite Center Technical Note 53, 2009, which gives an error of 4.4 K) and hands them out on request. The satellite saw Lop Nur about 69 degrees from the vertical, from the other side than Nimbus 7. We have seen none of these pictures. If they arrive:
+
+- The picture of 03 UTC on 16 October 1980 shows Lop Nur at about 02:38 UTC, nearly two hours before the test. It counts for Test 2 as an image from another satellite, as fixed at the start: same search area for its own time and view, same patch finder, same limits, and the best verdict stays SUPPORTED. If it and NOAA-6 disagree, the result that is worse for the claim counts.
+- It is used only if its coastlines, lakes and mountains can be fitted to within 20 km around Lop Nur, and if it agrees with version 7 of the NOAA-6 record of 02:57 UTC where both show clear ground: correlation at least 0.9, median difference at most 5 K.
+- The picture of 06 UTC shows Lop Nur at about 05:38 UTC, 68 minutes after the test. A test cloud and a natural cloud would by then lie at nearly the same place, because the same wind carries both. So it decides nothing. We will report whether a cold patch is there, how large and how cold it is.
+- The two satellites look from opposite sides, so together they can give the height of the cloud. That is reported too, and it does not enter the odds.

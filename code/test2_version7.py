@@ -122,7 +122,7 @@ def run(day):
     g7, g5 = t2.to_grid(s7), t2.to_grid(s5)
     times = [h for h in t2.pass_times(g7) if h < t2.LAST]
     steps = {name: t1.upwind_cloud(air, json.load(open(path / "observation.json")))
-             for name, path in (("corrected", ROOT / "results"), ("first", ROOT / "results" / "first"))}
+             for name, path in (("corrected", ROOT / "results"), ("second", ROOT / "results" / "second"), ("first", ROOT / "results" / "first"))}
     out = dict(day=day, file=FILES[day], passes=[])
     paths = {name: np.zeros(len(steps[name][0][1]), bool) for name in steps}
     for hour in times:

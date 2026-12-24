@@ -218,7 +218,7 @@ def trials(folder=DER / "avhrr_passes", ends_table=DER / "avhrr_endpoints.csv", 
                 w = csv.DictWriter(f, fieldnames=["set", *T[0]])
                 w.writeheader()
                 w.writerows({"set": label[t["orbit"]], **t} for t in T)
-        A = {k: np.array([t[k] for t in T]) for k in ("day", "seen", "clear", "strict", "loose")}
+        A = {k: np.array([t[k] for t in T]) for k in ("day", "seen", "clear", "clear_loose", "strict", "loose")}
         sat = np.array([label[t["orbit"]] for t in T])
 
         def rate(ok, depth):
@@ -229,10 +229,10 @@ def trials(folder=DER / "avhrr_passes", ends_table=DER / "avhrr_endpoints.csv", 
                         upper95=placebo.upper_limit(A["day"][ok], hits[ok], ok[ok].astype(int)), deepest=float(depth[ok].max()), hits_60K=int((ok & (depth >= 60)).sum()))
 
         seen = A["seen"] >= placebo.SEEN
-        good = seen & (A["clear"] >= placebo.CLEAR)
+        good, good_loose = seen & (A["clear"] >= placebo.CLEAR), seen & (A["clear_loose"] >= placebo.CLEAR)
         main = np.isin(sat, [f"{s}_asc" for s in MAIN])
-        out[word] = dict(afternoon=rate(good & main, A["strict"]), afternoon_loose=rate(good & main, A["loose"]), afternoon_any_sky=rate(seen & main, A["strict"]),
-                         by_set={s: rate(good & (sat == s), A["strict"]) for s in sorted(set(sat))}, by_set_loose={s: rate(good & (sat == s), A["loose"]) for s in sorted(set(sat))})
+        out[word] = dict(afternoon=rate(good & main, A["strict"]), afternoon_loose=rate(good_loose & main, A["loose"]), afternoon_any_sky=rate(seen & main, A["strict"]),
+                         by_set={s: rate(good & (sat == s), A["strict"]) for s in sorted(set(sat))}, by_set_loose={s: rate(good_loose & (sat == s), A["loose"]) for s in sorted(set(sat))})
     json.dump(out, open(result, "w"), indent=1)
     print(json.dumps(out, indent=1))
 

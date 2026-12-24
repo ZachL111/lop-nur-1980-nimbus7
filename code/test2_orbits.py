@@ -148,7 +148,7 @@ def result(passes):
 def run():
     air = t1.SmallAir("19801016")
     areas = {}
-    for name, path in (("corrected", ROOT / "results"), ("first", ROOT / "results" / "first")):
+    for name, path in (("corrected", ROOT / "results"), ("second", ROOT / "results" / "second"), ("first", ROOT / "results" / "first")):
         obs = json.load(open(path / "observation.json"))
         areas[name] = obs, t1.upwind_cloud(air, obs)
     g7, g5 = t2.to_grid(t7.read("19801016")), t2.to_grid(t2.read("19801016", "des"))

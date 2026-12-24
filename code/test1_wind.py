@@ -160,6 +160,8 @@ def run(day):
     c = obs["two_channel"]
     out["height_from_temperature"] = dict(kelvin=c["kelvin"], km=at(c["kelvin"]), low_km=at(c["high95"]), high_km=at(c["low95"]),
                                           coldest_air_k=float(tt[-1]), coldest_air_km=float(zz[-1] / 1000), one_channel_km=at(obs["as_filed"]["t_min"]))
+    if not (scene.FIRST or scene.SECOND):               # the new measurement of the temperature has a wide range; colder than the coldest air is not possible
+        out["height_from_temperature"].update(low_km_68=at(c["high"]), high_km_68=at(c["low"]), column=[[float(a / 1000), float(b)] for a, b in zip(z, t) if a < 21000])
     path = scene.RESULTS / "test1_wind.json" if day == "19801016" else ROOT / "data" / "external" / f"try_test1_wind_{day}.json"
     json.dump(out, open(path, "w"), indent=1)
     print("8 to 11 km: best", out["best_height_8_11"], "km,", round(out["best_sigma_8_11"], 2), "sigma; 5 to 18 km: best", out["best_height_5_18"], "km,",
@@ -168,7 +170,7 @@ def run(day):
     print("sigma by height:", {float(a): round(float(q), 2) for a, q in zip(h, s)})
     print("variants:", {k: round(v, 2) for k, v in out["variants"].items()})
     print("strip:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in out["strip"].items() if k != "low_wind"})
-    print("height from temperature:", {k: round(v, 2) for k, v in out["height_from_temperature"].items()})
+    print("height from temperature:", {k: round(v, 2) for k, v in out["height_from_temperature"].items() if k != "column"})
 
 
 def upwind_cloud(air, obs, n=40000, seed=290, step=900.0):

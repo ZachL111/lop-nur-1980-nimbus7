@@ -3,7 +3,12 @@
 The first version of this file knew only a line shift measured at the edge of the Earth's disc, and matched the image
 to terrain height as if seen from straight above. The blind re-analysis found three effects that it missed: the clock
 that restarts inside every line, the slanted view of high ground, and the warmth of sunlit slopes. They move the cloud
-by 23 km. With LOPNUR_FIRST=1 the programs use the first version and write to results/first/, so that both can be compared.
+by 23 km. The second version had them, but it took all 92 positions of a line as true. A hostile review found that the file
+computes only some of them and draws straight lines between the others (COMPUTED below). Near the edge of the view such a line
+is off by up to one sample, and that spoiled the fit to the terrain. The computed ones, in turn, already hold a part of the
+timing that the second version put in once more. The third version measures the scan angle of every computed position and looks
+each sample up by its own angle. With LOPNUR_FIRST=1 or LOPNUR_SECOND=1 the programs use an old version and write to
+results/first/ or results/second/, so that all three can be compared.
 """
 import json
 import os
@@ -20,8 +25,10 @@ NADIR = 184                   # 11.5 um sample at anchor 46
 FRAME = 34                    # places of one telemetry frame (40 ms); the last one holds a copy, so there are 33 real samples
 RISE = 0.64                   # places by which the last sample of a frame runs ahead: 1.2 ms per sample against 40/34 ms per place
 TURN = 1062.5                 # places in one turn of the mirror (1.25 s)
+COMPUTED = np.array([2, 3, 4, 5, 6, *range(7, 84, 4), 84, 85, 86, 87, 88, 89, 90])     # the stored positions that are not drawn as a straight line
 FIRST = os.environ.get("LOPNUR_FIRST") == "1"
-RESULTS = ROOT / "results" / ("first" if FIRST else "")
+SECOND = os.environ.get("LOPNUR_SECOND") == "1"
+RESULTS = ROOT / "results" / ("first" if FIRST else "second" if SECOND else "")
 
 
 def daytime(o, lat0=20.0, lat1=62.0):
@@ -77,17 +84,73 @@ def places(o, rows):
     return i + ahead - RISE / 2 - slip[:, None]
 
 
-def angles(ground_range):
+def angles(ground_range, height=SAT_HEIGHT):
     """Scan angle and view zenith angle (degrees) for a ground range in km from the sub-satellite point."""
     c = np.asarray(ground_range) / thir.R_EARTH
-    s = np.arctan2(thir.R_EARTH * np.sin(c), thir.R_EARTH + SAT_HEIGHT - thir.R_EARTH * np.cos(c))
+    s = np.arctan2(thir.R_EARTH * np.sin(c), thir.R_EARTH + height - thir.R_EARTH * np.cos(c))
     return np.degrees(s), np.degrees(s + c)
+
+
+def ground(s, height=SAT_HEIGHT):
+    """Ground range (degrees of arc) for a scan angle in degrees."""
+    return np.degrees(np.arcsin(np.clip((thir.R_EARTH + height) / thir.R_EARTH * np.sin(np.radians(s)), -1, 1))) - s
+
+
+def file_places(o, rows):
+    """The scan angle of each computed position of the file, as a place on the even scale of the samples.
+    It is measured from a smooth track of the satellite. The height is the one that makes the steps of the scan equal on both
+    sides, because the mirror turns evenly. Returns the places (line, position) and the height in km."""
+    lat, lon, sec = o.lat[rows], o.lon[rows], o.seconds[rows]
+    v, x = thir.unit(lat[:, 46], lon[:, 46]), 2 * (sec - sec[0]) / max(sec[-1] - sec[0], 1.0) - 1
+    ok = np.isfinite(v).all(1)
+    track = np.stack([np.polynomial.chebyshev.chebval(x, np.polynomial.chebyshev.chebfit(x[ok], v[ok, k], 9)) for k in range(3)], 1)
+    tla, tlo = thir.latlon(track)
+    c = thir.distance_bearing(tla[:, None], tlo[:, None], lat[:, COMPUTED], lon[:, COMPUTED])[0] / thir.R_EARTH
+    side = np.where(COMPUTED < 46, -1.0, 1.0)
+    clock = places(o, rows)[:, 4 * COMPUTED]
+
+    def at(height):
+        return NADIR + angles(c * thir.R_EARTH, height)[0] * side * TURN / 360
+
+    def slope(height):
+        return np.polyfit(COMPUTED - 46.0, np.nanmedian(at(height) - clock, 0), 1)[0]
+
+    a, b = slope(940.0), slope(970.0)
+    height = 940.0 + 30.0 * a / (a - b)
+    return at(height), float(height)
 
 
 def positions(o, rows, jitter=True, offset=0.0, north_km=0.0):
     """Latitude, longitude, view zenith, bearing to the sub-satellite point for each 11.5 um sample.
-    Sample 4k sits at anchor k; between anchors positions follow the great circle, spaced by scan angle.
+    Between two computed positions of the file a sample lies on the great circle, where its scan angle puts it.
     offset (samples) and north_km are the registration found by register()."""
+    if FIRST or SECOND or not jitter:
+        return old_positions(o, rows, jitter, offset, north_km)
+    lat, lon = o.lat[rows], o.lon[rows]
+    f, height = file_places(o, rows)
+    x = places(o, rows) - offset
+    j = np.clip(np.searchsorted(4 * COMPUTED, x, side="right") - 1, 0, len(COMPUTED) - 2)
+    r = np.arange(len(rows))[:, None]
+    j = np.where((x < f[r, j]) & (j > 0), j - 1, j)
+    j = np.where((x >= f[r, j + 1]) & (j < len(COMPUTED) - 2), j + 1, j)
+    s0, s1, s = ((q - NADIR) * 360 / TURN for q in (f[r, j], f[r, j + 1], x))
+    g0, g1 = ground(s0, height), ground(s1, height)
+    w = (ground(s, height) - g0) / (g1 - g0)
+    v = thir.unit(lat, lon)
+    la, lo = thir.latlon(v[r, COMPUTED[j]] * (1 - w)[..., None] + v[r, COMPUTED[j + 1]] * w[..., None])
+    off = (np.abs(x - NADIR) > 176) | ~np.isfinite(la)
+    return finish(lat, lon, la, lo, off, north_km, height)
+
+
+def finish(lat, lon, la, lo, off, north_km, height=SAT_HEIGHT):
+    la, lo = np.where(off, np.nan, la) + north_km / 111.2, np.where(off, np.nan, lo)
+    d, _ = thir.distance_bearing(lat[:, 46, None], lon[:, 46, None], la, lo)
+    _, az = thir.distance_bearing(la, lo, lat[:, 46, None], lon[:, 46, None])
+    return la, lo, angles(d, height)[1], az, d
+
+
+def old_positions(o, rows, jitter=True, offset=0.0, north_km=0.0):
+    """The first and the second version, and the positions as the file gives them (jitter=False): sample 4k sits at anchor k."""
     lat, lon = o.lat[rows], o.lon[rows]
     n = len(rows)
     i = np.arange(368)
@@ -106,16 +169,12 @@ def positions(o, rows, jitter=True, offset=0.0, north_km=0.0):
     r = np.arange(n)[:, None]
     a0, a1 = ang[r, k], ang[r, k + 1]
     want = a0 + (a1 - a0) * (x / 4 - k)                              # equal steps in scan angle
-    ground = lambda s: np.degrees(np.arcsin(np.clip((thir.R_EARTH + SAT_HEIGHT) / thir.R_EARTH * np.sin(np.radians(s)), -1, 1))) - s
     g0, g1, gw = ground(a0), ground(a1), ground(want)
     w = np.where(np.abs(g1 - g0) > 1e-9, (gw - g0) / (g1 - g0), x / 4 - k)
     p = v[r, k] * (1 - w)[..., None] + v[r, k + 1] * w[..., None]
     la, lo = thir.latlon(p)
     off = (np.abs(x - NADIR) > 176) | ~np.isfinite(la)
-    la, lo = np.where(off, np.nan, la) + north_km / 111.2, np.where(off, np.nan, lo)
-    d, _ = thir.distance_bearing(lat[:, 46, None], lon[:, 46, None], la, lo)
-    _, az = thir.distance_bearing(la, lo, lat[:, 46, None], lon[:, 46, None])
-    return la, lo, angles(d)[1], az, d
+    return finish(lat, lon, la, lo, off, north_km)
 
 
 class Terrain:

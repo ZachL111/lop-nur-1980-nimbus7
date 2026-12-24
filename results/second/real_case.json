@@ -1,0 +1,46 @@
+{
+ "orbit": 9992,
+ "site": "S00",
+ "time": "1980-10-16T06:34:25",
+ "depth_k": 72.84542846679688,
+ "areas": [
+  {
+   "share": 0.5,
+   "area_km2": 7700.0,
+   "seen": 1.0,
+   "inside": true
+  },
+  {
+   "share": 0.68,
+   "area_km2": 12000.0,
+   "seen": 1.0,
+   "inside": true
+  },
+  {
+   "share": 0.8,
+   "area_km2": 16100.0,
+   "seen": 1.0,
+   "inside": true
+  },
+  {
+   "share": 0.9,
+   "area_km2": 21600.0,
+   "seen": 1.0,
+   "inside": true
+  },
+  {
+   "share": 0.95,
+   "area_km2": 26800.0,
+   "seen": 1.0,
+   "inside": true
+  },
+  {
+   "share": 0.99,
+   "area_km2": 38300.0,
+   "seen": 1.0,
+   "inside": true
+  }
+ ],
+ "hit": true,
+ "smallest_share_that_holds_it": 0.5
+}

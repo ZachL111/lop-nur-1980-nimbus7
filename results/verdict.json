@@ -2,13 +2,13 @@
  "tests": {
   "1": {
    "result": "UNCLEAR",
-   "key": "air from 11 km ends 26 km (1.19 sigma) from the cloud; the moisture half has no data yet",
+   "key": "air from 11 km ends 34 km (1.55 sigma) from the cloud; the moisture half has no data yet",
    "file": "results/test1_wind.json",
    "waiting": true
   },
   "2": {
    "result": "UNCLEAR",
-   "key": "78 % of the search area seen at 02:57 UTC, 0 cold patches; with the rule for a second instrument exactly as first written: FAIL",
+   "key": "74 % of the search area seen at 02:57 UTC, 0 cold patches; with the rule for a second instrument exactly as first written: FAIL",
    "file": "results/test2_version7.json, results/test2_hirs.json"
   },
   "3": {
@@ -19,7 +19,7 @@
   },
   "4": {
    "result": "NEUTRAL",
-   "key": "+8.8 DU against a noise of 6.3 DU (1.4 sigma)",
+   "key": "+9.7 DU against a noise of 6.5 DU (1.4 sigma)",
    "file": "results/test4_ozone.json"
   },
   "5": {
@@ -139,8 +139,8 @@
   "moves_it_most": "chance that such a cloud still shows after two hours",
   "reported_only": {
    "loose_isolation": {
-    "central": 0.8531879194630873,
-    "least": 0.4916132760218076
+    "central": 0.8234028344587074,
+    "least": 0.44935915102483154
    },
    "depth_counted": {
     "natural_patches": 52,
@@ -152,13 +152,26 @@
     "central": 0.830605886445446
    },
    "place_at_the_height_of_its_temperature": {
-    "ratio": 0.31409199269617877,
-    "central": 0.8603442796650461,
-    "least": 0.41289573120103906
+    "ratio": 2.4155213030944727,
+    "central": 0.9793290198245361,
+    "least": 0.776783511223977
    },
    "strip_left_out": {
     "central": 0.9703169723311778
+   },
+   "rate_scaled_to_nimbus_7": {
+    "times": 2.2293605660938165,
+    "rate": 0.026305139422935886,
+    "central": 0.8979367528755618,
+    "least": 0.501086804074661
    }
+  },
+  "range": {
+   "low": 0.44142226766875886,
+   "low_is": "air moist, least",
+   "high": 0.9891926942613206,
+   "high_is": "air dry, central",
+   "choices": 21
   },
   "hirs_rule_as_written": {
    "central": 0.2817492484018921,

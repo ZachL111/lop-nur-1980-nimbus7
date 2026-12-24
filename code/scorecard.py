@@ -116,26 +116,36 @@ def one_at_a_time(f, hit):
     return dict(one_at_a_time={k: dict(probability=a, odds_divided_by=co / b) for k, (a, b) in moves.items()}, moves_it_most=max(moves, key=lambda k: co / moves[k][1]))
 
 
-def place_at_the_height_of_its_temperature(wind, area_km2):
+def place_at_the_height_of_its_temperature(wind, cloud, area_km2):
     """How much better or worse does the test explain the exact place of the cloud than nature does, if the top is where its
-    temperature says? Nature is taken to be even over the predicted area. 1 would leave the odds as they are."""
-    t = wind["height_from_temperature"]
-    sd = (t["high_km"] - t["low_km"]) / (2 * 1.96)
-    h = [q["end_km"] for q in wind["heights"]]
-    fine = [t["km"] + sd * k / 50 for k in range(-200, 201)]
-    weight = [math.exp(-((x - t["km"]) / sd) ** 2 / 2) for x in fine]
+    temperature says? Heights are even from 5 to 18 km, as in Test 3. Each counts by how often a cloud with the temperature of the air
+    at that height gave the same reading as the real one (artificial clouds, cloud_temperature.py). Nature is taken to be even over
+    the predicted area. 1 would leave the odds as they are."""
+    column, trial = wind["height_from_temperature"]["column"], cloud["artificial"]
 
-    def sigma(x):
-        k = max(i for i in range(len(h)) if h[i] <= x)
-        a, b = wind["heights"][k], wind["heights"][k + 1]
-        return a["sigma"] + (b["sigma"] - a["sigma"]) * (x - h[k]) / (h[k + 1] - h[k])
+    def between(x, xs, ys):
+        k = min(max(sum(v <= x for v in xs) - 1, 0), len(xs) - 2)
+        return ys[k] + (ys[k + 1] - ys[k]) * (x - xs[k]) / (xs[k + 1] - xs[k])
 
-    density = sum(w * math.exp(-sigma(x) ** 2 / 2) for w, x in zip(weight, fine)) / sum(weight) / (2 * math.pi * wind["sigma_km"][0] * wind["sigma_km"][1])
-    return density * area_km2 / INSIDE
+    total = place = 0.0
+    for n in range(261):
+        h = 5.0 + 0.05 * n
+        kelvin = between(h, [q[0] for q in column], [q[1] for q in column])
+        if kelvin > cloud["coldest_sample"] + 1:        # the top cannot be warmer than the coldest sample
+            continue
+        kelvin = min(max(kelvin, trial["true"][0]), trial["true"][-1])
+        middle, low, high = (between(kelvin, trial["true"], trial[k]) for k in ("median", "low", "high"))
+        sd = high - middle if cloud["reading"] > middle else middle - low
+        weight = math.exp(-((cloud["reading"] - middle) / sd) ** 2 / 2) / (high - low)
+        ends = [q["end_km"] for q in wind["heights"]]
+        e, m = (between(h, ends, [q[k] for q in wind["heights"]]) / s for k, s in zip(("miss_east", "miss_north"), wind["sigma_km"]))
+        total, place = total + weight, place + weight * math.exp(-(e * e + m * m) / 2)
+    return place / total / (2 * math.pi * wind["sigma_km"][0] * wind["sigma_km"][1]) * area_km2 / INSIDE
 
 
-def side_views(f, hit, loose, depths, wind):
-    """Reported next to the verdict, but not able to change it (PREDICTIONS.md). depths: K below the surroundings, isolated natural patches."""
+def side_views(f, hit, loose, depths, wind, density=None):
+    """Reported next to the verdict, but not able to change it (PREDICTIONS.md). depths: K below the surroundings, isolated natural patches.
+    density: natural patches per area in the passes of Nimbus 7 itself, against the satellites that stand in for it (other_days.py)."""
     co = verdict.step(VISIBLE["central"], INSIDE, hit["central"], list(f.items()))[1]
     out = dict(loose_isolation=dict(central=both(f, rate(loose), loose["upper95"])[0][0], least=both(f, rate(loose), loose["upper95"])[1][0]))
     k = sum(x >= 60 for x in depths)
@@ -143,12 +153,27 @@ def side_views(f, hit, loose, depths, wind):
     out["depth_counted"] = dict(natural_patches=len(depths), as_deep_as_60K=k, ratio=ratio, central=co * ratio / (1 + co * ratio))
     out["four_tests_looked_at"] = dict(central=co / 4 / (1 + co / 4))
     area = next(a["area_km2"] for a in json.load(open(RES / "real_case.json"))["areas"] if a["share"] == INSIDE)
-    q = place_at_the_height_of_its_temperature(wind, area)
+    seen = json.load(open(RES / "observation.json"))
+    q = place_at_the_height_of_its_temperature(wind, {**seen["two_channel"], "coldest_sample": seen["as_filed"]["t_min"]}, area)
     (c, _), (w, _) = both({**f, "place at the height of the temperature": q}, hit["central"], hit["least"])
     out["place_at_the_height_of_its_temperature"] = dict(ratio=q, central=c, least=w)
     no_strip = {a: b for a, b in f.items() if "strip" not in a}
     out["strip_left_out"] = dict(central=both(no_strip, hit["central"], hit["least"])[0][0])
+    if density:
+        k = density["nimbus_7"]["strict_per_million_km2"] / density["second_estimate"]["strict_per_million_km2"]
+        (c, _), (w, _) = both(f, k * hit["central"], k * hit["least"])
+        out["rate_scaled_to_nimbus_7"] = dict(times=k, rate=k * hit["central"], central=c, least=w)
     return out
+
+
+def range_of(p):
+    """Lowest and highest probability among the choices that can be defended: every row of the odds, one input at a time, and the views beside them."""
+    v = {"central": p["central"], "least favourable": p["least"]}
+    v.update({f"air {r['air']}, {k}": r[k] for r in p["rows"] for k in ("central", "least")})
+    v.update({f"{k} at its least favourable": q["probability"] for k, q in p["one_at_a_time"].items()})
+    v.update({f"{k}, {a}": q[a] for k, q in p["reported_only"].items() for a in ("central", "least") if a in q})
+    a, b = min(v, key=v.get), max(v, key=v.get)
+    return dict(low=v[a], low_is=a, high=v[b], high_is=b, choices=len(v))
 
 
 def main():
@@ -182,7 +207,8 @@ def main():
             hit, f = dict(central=rate(q), least=q["upper95"]), ratios(res, d)
             depths = [float(x["depth_k"]) for x in csv.DictReader(open(DER / "avhrr_patches.csv")) if x["isolated"] == "True" and x["blurred"] == "0" and x["set"] in ("TIROS-N_asc", "NOAA-07_asc")]
             out["provisional"] = dict(hit_rate=hit, factors=f, central=rows[2]["central"], least=rows[2]["least"], rows=rows, **one_at_a_time(f, hit),
-                                      reported_only=side_views(f, hit, d["other"]["sharp"]["afternoon_loose"], depths, d["wind"]))
+                                      reported_only=side_views(f, hit, d["other"]["sharp"]["afternoon_loose"], depths, d["wind"], load("other_days.json")["density"]))
+            out["provisional"]["range"] = range_of(out["provisional"])
             if d["hirs"] and d["hirs"]["result_as_written"] == "FAIL":
                 alt = {**res, 2: {**res[2], "result": "FAIL"}}
                 (c, _), (w, _) = both(ratios(alt, d), rate(q), q["upper95"])

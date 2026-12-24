@@ -173,12 +173,13 @@ def _trials_of_pass(job):
             j, i = np.round((y - patches.Y[0]) / patches.CELL).astype(int), np.round((x - patches.X[0]) / patches.CELL).astype(int)
             inside = [q for q, a, b in zip(plist, j, i) if mask[a, b]]
         # cells of patches are not held against the clearness of the scene
-        cloud = float((st == 2).sum())
-        own = sum(q["area_km2"] for q in inside if q["isolated"]) / patches.CELL ** 2
-        seen = float((st > 0).mean())
-        clear = float((st == 1).sum()) / max((st > 0).sum() - min(own, cloud), 1)
+        cloud, seen = float((st == 2).sum()), float((st > 0).mean())
+
+        def clear(kind):
+            own = sum(q["area_km2"] for q in inside if q[kind]) / patches.CELL ** 2
+            return round(min(float((st == 1).sum()) / max((st > 0).sum() - min(own, cloud), 1), 1.0), 3)
         out.append(dict(orbit=p["orbit"], day=p["start"].strftime("%Y-%m-%d"), site=s, time=row[0], area_km2=area, seen=round(seen, 3),
-                        clear=round(min(clear, 1.0), 3), strict=max([q["depth_k"] for q in inside if q["isolated"]], default=0.0),
+                        clear=clear("isolated"), clear_loose=clear("isolated_loose"), strict=max([q["depth_k"] for q in inside if q["isolated"]], default=0.0),
                         loose=max([q["depth_k"] for q in inside if q["isolated_loose"]], default=0.0)))
     return out
 
@@ -216,7 +217,7 @@ def trials():
         w.writerows(T)
     real = [t for t in T if t["orbit"] == TEST_ORBIT and t["site"] == "S00"]
     T = [t for t in T if t["day"] != TEST_DAY]
-    A = {k: np.array([t[k] for t in T]) for k in ("day", "seen", "clear", "strict", "loose", "area_km2", "site")}
+    A = {k: np.array([t[k] for t in T]) for k in ("day", "seen", "clear", "clear_loose", "strict", "loose", "area_km2", "site")}
 
     def rate(ok, depth, label):
         hits = ok & (depth >= patches.PEAK)
@@ -227,7 +228,7 @@ def trials():
     seen = A["seen"] >= SEEN
     main = seen & (A["clear"] >= CLEAR)
     out = dict(primary=rate(main, A["strict"], "strict isolation, clear scene"),
-               loose=rate(main, A["loose"], "loose isolation, clear scene"),
+               loose=rate(seen & (A["clear_loose"] >= CLEAR), A["loose"], "loose isolation, clear scene"),
                any_sky=rate(seen, A["strict"], "strict isolation, any sky"),
                any_sky_loose=rate(seen, A["loose"], "loose isolation, any sky"),
                by_year={y: rate(main & np.char.startswith(A["day"], y), A["strict"], y) for y in sorted({d[:4] for d in A["day"]})},
