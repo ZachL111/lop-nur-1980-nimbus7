@@ -37,7 +37,7 @@ def close_match(passes):
 def tests():
     """Result of every test: dict number -> dict(result, key, file, ratio parts)."""
     wind, moist, daily, orbit = load("test1_wind.json"), load("test1_moisture.json"), load("test2_before.json"), load("test2_orbits.json")
-    placebo, ozone, records = load("test3_placebo.json"), load("test4_ozone.json"), load("test5_records.json")
+    placebo, ozone, records, hirs = load("test3_placebo.json"), load("test4_ozone.json"), load("test5_records.json"), load("test2_hirs.json")
     out = {}
     b = wind["best"]
     key = f"air from {b['release_km']:g} km ends {b['miss_km']:.0f} km ({b['sigma']:.2f} sigma) from the cloud"
@@ -53,8 +53,15 @@ def tests():
         out[2] = dict(result="WAITING", key="", file="")
     else:
         last = max(t["passes"], key=lambda p: p["pass_time"]) if t["passes"] else None
-        out[2] = dict(result=t["result"], key="no image" if last is None else f"{100 * last['visible']:.0f} % of the search area seen clear at {last['pass_time']} UTC, {sum(len(p['groups']) for p in t['passes'])} cold patches",
-                      file="results/test2_orbits.json" if orbit else "results/test2_before.json")
+        r = t["result"]
+        key = "no image" if last is None else f"{100 * last['visible']:.0f} % of the search area seen at {last['pass_time']} UTC, {sum(len(p['groups']) for p in t['passes'])} cold patches"
+        file = "results/test2_orbits.json" if orbit else "results/test2_before.json"
+        if hirs and not orbit:                      # the worse of the two instruments counts (Addendum 3), HIRS with the corrected limit
+            h = hirs["result_corrected"]
+            r = "FAIL" if "FAIL" in (r, h) else "PASS" if "PASS" in (r, h) else r
+            key += f"; {100 * hirs['passes'][-1]['places']['either']:.0f} % of the places with a second instrument"
+            file += ", results/test2_hirs.json"
+        out[2] = dict(result=r, key=key, file=file)
     if placebo is None:
         out[3] = dict(result="WAITING", key="needs 153 image files behind the NASA login", file="")
     else:
@@ -63,7 +70,8 @@ def tests():
     z = ozone["cloud_8_12_km"]
     out[4] = dict(result=ozone["result"], key=f"{z['difference_17']:+.1f} DU against a noise of {z['noise']:.1f} DU ({z['sigma_17']:.1f} sigma)", file="results/test4_ozone.json")
     out[5] = dict(result="WAITING", key="", file="") if records is None else dict(result=records["result"], key=records["key"], file="results/test5_records.json")
-    return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone)
+    return out, dict(wind=wind, moist=moist, before=t, orbit=orbit is not None, placebo=placebo, ozone=ozone, hirs=hirs,
+                     capped=orbit is None and hirs is not None and hirs["result_corrected"] == "PASS")
 
 
 def ratios(res, d, moist=None):
@@ -118,9 +126,15 @@ def main():
         out.update(hit_rate=hit, factors=f, factors_least={k: verdict.careful(v) for k, v in f.items()}, central=c, central_odds=co, least=w, least_odds=wo)
         marks = {k: v["result"] for k, v in res.items()}
         v = verdict.scale(c, w, marks)
-        if v == "CONFIRMED" and res[2]["result"] == "NO DATA":
+        if v == "CONFIRMED" and (res[2]["result"] == "NO DATA" or d["capped"]):
             v = "SUPPORTED"
         out["verdict"] = v
+        if d["hirs"] and not d["orbit"] and d["hirs"]["result_as_written"] != d["hirs"]["result_corrected"]:
+            # the HIRS rule exactly as written in Addendum 3
+            alt = {**res, 2: {**res[2], "result": d["hirs"]["result_as_written"]}}
+            g = ratios(alt, d)
+            (c2, _), (w2, _) = both(g, hit["central"], hit["least"])
+            out["hirs_rule_as_written"] = dict(test_2=alt[2]["result"], central=c2, least=w2, verdict=verdict.scale(c2, w2, {k: v["result"] for k, v in alt.items()}))
         # which input moves the central figure most when it alone takes its least favourable value
         moves = {"chance that such a cloud still shows after two hours": verdict.step(VISIBLE["least"], INSIDE, hit["central"], list(f.items())),
                  "how often nature makes such a patch (Test 3)": verdict.step(VISIBLE["central"], INSIDE, hit["least"], list(f.items()))}

@@ -7,8 +7,8 @@
   },
   "2": {
    "result": "UNCLEAR",
-   "key": "50 % of the search area seen clear at 02:57 UTC, 0 cold patches",
-   "file": "results/test2_before.json"
+   "key": "50 % of the search area seen at 02:57 UTC, 0 cold patches; 79 % of the places with a second instrument",
+   "file": "results/test2_before.json, results/test2_hirs.json"
   },
   "3": {
    "result": "WAITING",

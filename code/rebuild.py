@@ -12,7 +12,8 @@ DER = ROOT / "data" / "derived"
 STAGES = [
     [("observation", ["code/observe.py"], None)],
     [("winds", ["code/test1_wind.py", "run"], None), ("balloon check", ["code/check_balloons.py", "run"], None), ("ozone, prediction", ["code/test4_ozone.py", "predict"], None)],
-    [("search areas", ["code/test1_wind.py", "areas"], None), ("Test 2, daily file", ["code/test2_before.py", "run"], None), ("Test 2, orbit files", ["code/test2_orbits.py", "run"], DER / "noaa6_orbits.npz"),
+    [("search areas", ["code/test1_wind.py", "areas"], None), ("Test 2, daily file", ["code/test2_before.py", "run"], None), ("Test 2, second instrument", ["code/test2_hirs.py", "run"], None),
+     ("Test 2, orbit files", ["code/test2_orbits.py", "run"], DER / "noaa6_orbits.npz"),
      ("evening look", ["code/extra_evening.py"], None), ("ozone, result", ["code/test4_ozone.py", "run"], None), ("Test 3, trials", ["code/placebo.py", "trials"], DER / "patches.csv"),
      ("moisture limit", ["code/test1_moisture.py", "threshold"], DER / "moisture_samples.csv")],
     [("moisture at the cloud", ["code/test1_moisture.py", "run"], DER / "moisture_cloud.json")],

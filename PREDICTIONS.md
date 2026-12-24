@@ -176,3 +176,13 @@ HIRS sees in ellipses of about 30 by 55 km here, with gaps between them. A small
 - PASS: at least 80 % of the places in the area of the 02:57 pass are seen, and neither pass has a cold patch in its area. FAIL: a similar view in either pass. UNCLEAR: anything else.
 - As fixed at the start, a result from another instrument may be used with the ratios of Test 2, but the best verdict then stays SUPPORTED. If HIRS and AVHRR disagree, the worse result for the claim counts.
 - The AVHRR orbit files, if they arrive, replace this result, and lift the limit.
+
+## Note after the data, 24 December 2026: the rule for HIRS in Addendum 3 was bad
+
+This note was written after the HIRS files of 16 October 1980 had been opened. It changes no rule. It says what went wrong.
+
+- HIRS stops looking at the Earth for 3 of every 40 lines to calibrate itself. On the 02:57 pass those three lines fell across the middle of the search area, between about 41.1 and 42.2 N. Only 6 views lie in the area, and 5 in the area of the 01:17 pass.
+- Addendum 3 defines the limits as shares of U, the median contrast the candidate would show over all places. With most places unseen, U fell to 1.3 K and the limit for a cold patch to 0.5 K. Views of bare warm ground (280 to 287 K, at most 4.9 K below their surroundings) then count as cold patches.
+- The rule as written therefore gives FAIL. We think this is meaningless, because no view in the area is cold.
+- With U = 27 K, the lower of the two values written in Addendum 3 before the data were opened, the limits are 11.1 and 16.6 K. No view reaches them, and HIRS alone would have shown the candidate at 27 % of the places. That gives UNCLEAR.
+- Both results are reported, and the verdict is computed for both.

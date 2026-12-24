@@ -30,6 +30,7 @@ WAVE = 900.64                           # per cm
 PATCH, SIMILAR = 30.0 / 73.0, 45.0 / 73.0    # shares of the candidate's contrast that make a cold patch and a similar one, as for AVHRR
 MARGIN = 1.5                            # a place counts as seen if the candidate would have shown 1.5 times the patch limit there
 NEED = 0.8
+U_BEFORE = 27.0                         # K: what the candidate would show, from the November pass, written in Addendum 3 before the data were opened
 AGREE = (0.9, 3.0)                      # HIRS is used only if it follows AVHRR where both show this pass: correlation, median difference in K
 
 
@@ -145,20 +146,36 @@ def judge(q, steps, hour, pat, clear=None, n=3000):
     x, y = patches.to_xy(la, lo)
     pick = np.where(area[t2.cell(la, lo)])[0][:n]
     s = shown(q, surr, x[pick], y[pick], pat)
-    usual = float(np.median(s))
-    limit = PATCH * usual
     # a view 15 K or more colder than the clear-sky temperature of the record is hidden: no place that depends on it counts
     hidden = clear is not None and np.isfinite(clear) & (clear - q["t"] >= t2.HIDDEN)
+    usual = float(np.median(s))
     if np.any(hidden & inside):
-        masked = dict(q, tz=np.where(hidden, np.nan, q["tz"]))
-        s = shown(masked, surr, x[pick], y[pick], pat)
+        s = shown(dict(q, tz=np.where(hidden, np.nan, q["tz"])), surr, x[pick], y[pick], pat)
     look = inside & np.isfinite(con)
-    cold = [dict(lat=float(q["lat"][a, b]), lon=float(q["lon"][a, b]), t=float(q["t"][a, b]), contrast_k=float(con[a, b]), similar=bool(con[a, b] >= SIMILAR * usual))
-            for a, b in zip(*np.where(look & (con >= limit)))]
-    return dict(pass_time=f"{int(hour)}:{int(hour % 1 * 60):02d}".zfill(5), minutes_before_test=(t2.LAST - hour) * 60, area_km2=float(area.sum() * 100), views_in_area=int(look.sum()),
-                seen=float((s >= MARGIN * limit).mean()), candidate_would_show_k=[float(v) for v in np.percentile(s, [5, 50, 95])], patch_from_k=limit, similar_from_k=SIMILAR * usual,
-                hidden_views=int(np.sum(hidden & look)), coldest_k=float(q["t"][look].min()) if look.any() else None, median_k=float(np.median(q["t"][look])) if look.any() else None,
-                greatest_contrast=float(con[look].max()) if look.any() else None, groups=cold, cells=[[int(a), int(b)] for a, b in zip(*np.where(area))])
+    rules = {}
+    for name, u in (("as_written", usual), ("corrected", U_BEFORE)):
+        cold = [dict(lat=float(q["lat"][a, b]), lon=float(q["lon"][a, b]), t=float(q["t"][a, b]), contrast_k=float(con[a, b]), similar=bool(con[a, b] >= SIMILAR * u))
+                for a, b in zip(*np.where(look & (con >= PATCH * u)))]
+        rules[name] = dict(signal_k=u, patch_from_k=PATCH * u, similar_from_k=SIMILAR * u, seen=float((s >= MARGIN * PATCH * u).mean()), cold_views=cold)
+    out = dict(pass_time=f"{int(hour)}:{int(hour % 1 * 60):02d}".zfill(5), minutes_before_test=(t2.LAST - hour) * 60, area_km2=float(area.sum() * 100), views_in_area=int(look.sum()),
+               candidate_would_show_k=[float(v) for v in np.percentile(s, [5, 50, 95])], hidden_views=int(np.sum(hidden & look)),
+               coldest_k=float(q["t"][look].min()) if look.any() else None, warmest_k=float(q["t"][look].max()) if look.any() else None,
+               median_k=float(np.median(q["t"][look])) if look.any() else None, greatest_contrast=float(con[look].max()) if look.any() else None,
+               rules=rules, views=[[float(a), float(b), float(c)] for a, b, c in zip(q["lat"][look], q["lon"][look], q["t"][look])], cells=[[int(a), int(b)] for a, b in zip(*np.where(area))])
+    return out, x[pick], y[pick], s
+
+
+def avhrr_shows(s, hour, cx, cy, pat):
+    """For every place: would AVHRR's own cells of this pass have shown at least 500 km2 of the candidate, and its cold core?"""
+    g = t2.to_grid(s)
+    own = np.isfinite(g["t"]) & (np.abs(g["sec"] / 3600 - hour) < t2.SAME_PASS)
+    dx, dy, share = pat
+    m = share >= 0.3
+    core = share >= 0.6
+    j = np.clip(np.round((cy[:, None] + dy[None] - patches.Y[0]) / patches.CELL).astype(int), 0, len(patches.Y) - 1)
+    i = np.clip(np.round((cx[:, None] + dx[None] - patches.X[0]) / patches.CELL).astype(int), 0, len(patches.X) - 1)
+    o = own[j, i]
+    return ((o & m[None]).sum(1) * patches.CELL ** 2 >= t2.LEAST) & (o & core[None]).any(1)
 
 
 def compare(q, s, hour):
@@ -216,16 +233,20 @@ def run():
         q = views({key: (v[keep] if key != "edge" else v[keep]) for key, v in p.items()})
         j = np.clip(np.round((q["lat"] - s["lat"][0]) / (s["lat"][1] - s["lat"][0])).astype(int), 0, len(s["lat"]) - 1)
         i = np.clip(np.round((q["lon"] - s["lon"][0]) / (s["lon"][1] - s["lon"][0])).astype(int), 0, len(s["lon"]) - 1)
-        r = judge(q, steps, hour, pat, clear=s["clear"][j, i])
+        r, cx, cy, sig = judge(q, steps, hour, pat, clear=s["clear"][j, i])
+        a = avhrr_shows(s, hour, cx, cy, pat)
+        h = sig >= MARGIN * PATCH * U_BEFORE
+        r["places"] = dict(hirs=float(h.mean()), avhrr=float(a.mean()), either=float((h | a).mean()))
         r["against_avhrr"] = compare(q, s, hour)
         out["passes"].append(r)
-    last = out["passes"][-1]
     works = all(p["against_avhrr"]["correlation"] >= AGREE[0] and abs(p["against_avhrr"]["median_difference_k"]) <= AGREE[1] for p in out["passes"])
-    found = [c for p in out["passes"] for c in p["groups"]]
     out["agrees_with_avhrr"] = bool(works)
-    out["result"] = "NOT USED" if not works else "FAIL" if any(c["similar"] for c in found) else "PASS" if last["seen"] >= NEED and not found else "UNCLEAR"
+    for name in ("as_written", "corrected"):
+        found = [c for p in out["passes"] for c in p["rules"][name]["cold_views"]]
+        seen = out["passes"][-1]["rules"][name]["seen"]
+        out[f"result_{name}"] = "NOT USED" if not works else "FAIL" if any(c["similar"] for c in found) else "PASS" if seen >= NEED and not found else "UNCLEAR"
     json.dump(out, open(ROOT / "results" / "test2_hirs.json", "w"))
-    print(json.dumps({**out, "passes": [{k: v for k, v in p.items() if k != "cells"} for p in out["passes"]]}, indent=1))
+    print(json.dumps({**out, "passes": [{k: v for k, v in p.items() if k not in ("cells", "views")} for p in out["passes"]]}, indent=1))
 
 
 if __name__ == "__main__":
