@@ -1,0 +1,76 @@
+{
+ "date": "24 December 2026",
+ "rows": [
+  {
+   "test": "1a",
+   "name": "1. Wind",
+   "rules": "08:04:26",
+   "on_github": "08:04:40",
+   "opened": "08:12:13",
+   "result": "08:13:26",
+   "rule_commit": "0dc17b7",
+   "result_commit": "7d413f5"
+  },
+  {
+   "test": "1b",
+   "name": "1. Moisture",
+   "rules": "waiting",
+   "on_github": "waiting",
+   "opened": "waiting",
+   "result": "waiting",
+   "rule_commit": null,
+   "result_commit": null
+  },
+  {
+   "test": "2a",
+   "name": "2. NOAA-6, first instrument",
+   "rules": "08:28:28",
+   "on_github": "08:28:29",
+   "opened": "08:31:09",
+   "result": "08:34:00",
+   "rule_commit": "2b9a826",
+   "result_commit": "2ddbddd"
+  },
+  {
+   "test": "2b",
+   "name": "2. NOAA-6, second instrument",
+   "rules": "08:46:18",
+   "on_github": "08:46:20",
+   "opened": "08:46:22",
+   "result": "08:48:23",
+   "rule_commit": "9ff70c2",
+   "result_commit": "9983256"
+  },
+  {
+   "test": "3",
+   "name": "3. Look-alikes",
+   "rules": "08:04:26",
+   "on_github": "08:04:40",
+   "opened": "waiting",
+   "result": "waiting",
+   "rule_commit": "0dc17b7",
+   "result_commit": null
+  },
+  {
+   "test": "4",
+   "name": "4. Ozone",
+   "rules": "08:21:44",
+   "on_github": "08:21:45",
+   "opened": "08:21:53",
+   "result": "08:22:57",
+   "rule_commit": "f793674",
+   "result_commit": "4e29e55"
+  },
+  {
+   "test": "5",
+   "name": "5. Records of the time",
+   "rules": "08:04:26",
+   "on_github": "08:04:40",
+   "opened": "08:05:23",
+   "result": "waiting",
+   "rule_commit": "0dc17b7",
+   "result_commit": null
+  }
+ ],
+ "problems": []
+}

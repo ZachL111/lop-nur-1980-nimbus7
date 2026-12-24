@@ -41,6 +41,10 @@ def main():
     g = o["orbit_9991_gap"]
     out["gap_start"], out["gap_end"] = g["start"][11:16], g["end"][11:16]
     out["gap_covers_minutes_after"] = (dt.datetime.fromisoformat(g["end"]) - SHOT).total_seconds() / 60
+    out["jitter_samples"] = max(abs(k) for k in o["jitter"]["pattern"])
+    out["scan_lines"] = o["as_filed"]["last_scan"] - o["as_filed"]["first_scan"] + 1
+    import csv
+    out["balloon_stations"] = len({r["station"] for r in csv.DictReader(open(ROOT / "data" / "derived" / "balloons.csv"))})
     # wind
     h = {q["release_km"]: q for q in w["heights"]}
     for k in (9.5, 11.0):

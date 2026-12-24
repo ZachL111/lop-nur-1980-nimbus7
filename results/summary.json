@@ -12,6 +12,9 @@
  "gap_start": "04:08",
  "gap_end": "04:54",
  "gap_covers_minutes_after": 23.921666666666667,
+ "jitter_samples": 1.405955158174038,
+ "scan_lines": 8,
+ "balloon_stations": 8,
  "wind_9.5": {
   "km": 104.39789023478875,
   "bearing": 130.70681391981188,

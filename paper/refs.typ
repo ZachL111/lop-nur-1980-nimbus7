@@ -1,0 +1,21 @@
+// key, text, and where to find it. The order is the order of first citation.
+#let REFS = (
+  (key: "thirguide", text: [P. H. Hwang (editor), Nimbus 7 Temperature Humidity Infrared Radiometer (THIR) Data User's Guide, NASA Goddard Space Flight Center, May 1982.], url: "https://docserver.gesdisc.eosdis.nasa.gov/repository/Mission/Nimbus/3.3_Product_Documentation/3.3.5_Product_Quality/N7THIRDataUserGuide_0582.pdf"),
+  (key: "thirdata", text: [NASA Goddard Space Flight Center, THIR/Nimbus-7 Level 1 Calibrated Located Radiation Data at 6.7 and 11.5 microns, version 001, GES DISC.], url: "https://doi.org/10.5067/4LBMY8AVCDPG"),
+  (key: "era5", text: [H. Hersbach and others, The ERA5 global reanalysis, Quarterly Journal of the Royal Meteorological Society 146, 1999 to 2049, 2020.], url: "https://doi.org/10.1002/qj.3803"),
+  (key: "era5data", text: [Copernicus Climate Change Service, ERA5 hourly data on pressure levels from 1940 to present, Climate Data Store.], url: "https://doi.org/10.24381/cds.bd0915c6"),
+  (key: "era5ncar", text: [European Centre for Medium-Range Weather Forecasts, ERA5 Reanalysis (0.25 Degree Latitude-Longitude Grid), NSF National Center for Atmospheric Research, 2019.], url: "https://doi.org/10.5065/BH6N-5N20"),
+  (key: "igra", text: [I. Durre and others, Integrated Global Radiosonde Archive (IGRA), Version 2, NOAA National Centers for Environmental Information, 2016.], url: "https://doi.org/10.7289/V5X63K0Q"),
+  (key: "patmosx", text: [A. K. Heidinger, M. J. Foster, A. Walther and X. Zhao, The Pathfinder Atmospheres-Extended AVHRR Climate Dataset, Bulletin of the American Meteorological Society 95, 909 to 922, 2014.], url: "https://doi.org/10.1175/BAMS-D-12-00246.1"),
+  (key: "patmosxdata", text: [A. K. Heidinger and others, NOAA Climate Data Record of Reflectance and Brightness Temperatures from AVHRR Pathfinder Atmospheres - Extended (PATMOS-x), Version 5.3, NOAA National Centers for Environmental Information, 2014.], url: "https://doi.org/10.7289/V56W982J"),
+  (key: "hirsdata", text: [National Oceanic and Atmospheric Administration, FIDUCEO: Fundamental Climate Data Record of brightness temperatures for High-resolution Infrared Radiation Sounder (HIRS) 1978 - 2016, V2.0, CEDA, 2022.], url: "https://catalogue.ceda.ac.uk/uuid/41d0dfd6d2064b158f244c0123c83972"),
+  (key: "tomsdata", text: [TOMS Science Team, TOMS Nimbus-7 Total Column Ozone Daily L3 Global 1 deg x 1.25 deg Lat/Lon Grid, version 008, GES DISC.], url: "https://doi.org/10.5067/TOMS/N7/8301"),
+  (key: "murphy", text: [D. M. Murphy and T. Koop, Review of the vapour pressures of ice and supercooled water for atmospheric applications, Quarterly Journal of the Royal Meteorological Society 131, 1539 to 1565, 2005.], url: "https://doi.org/10.1256/qj.04.94"),
+  (key: "gilmore", text: [F. R. Gilmore, The production of nitrogen oxides by low-altitude nuclear explosions, Journal of Geophysical Research 80, 4553 to 4554, 1975.], url: "https://doi.org/10.1029/JC080i033p04553"),
+  (key: "johnston", text: [H. S. Johnston, Expected short-term local effect of nuclear bombs on stratospheric ozone, Journal of Geophysical Research 82, 3119 to 3124, 1977. We read the preprint of 1976.], url: "https://doi.org/10.1029/JC082i021p03119"),
+  (key: "tomsguide", text: [R. D. McPeters and others, Nimbus-7 Total Ozone Mapping Spectrometer (TOMS) Data Products User's Guide, NASA Reference Publication, 1996.], url: "https://docserver.gesdisc.eosdis.nasa.gov/public/project/TOMS/NIMBUS7_USERGUIDE.PDF"),
+  (key: "atlas", text: [H. Keller-Rudek, G. K. Moortgat, R. Sander and R. Sörensen, The MPI-Mainz UV/VIS Spectral Atlas of Gaseous Molecules of Atmospheric Interest, Earth System Science Data 5, 365 to 373, 2013.], url: "https://doi.org/10.5194/essd-5-365-2013"),
+  (key: "miller", text: [A. J. Miller and others, NASA Technical Reports Server 19750039894, 1974.], url: "https://ntrs.nasa.gov/citations/19750039894"),
+  (key: "christie", text: [A. D. Christie, Atmospheric ozone depletion by nuclear weapons testing, Journal of Geophysical Research 81, 2583 to 2594, 1976.], url: "https://doi.org/10.1029/JC081i015p02583"),
+  (key: "apollo", text: [R. Deese, Apollo 8 flash, web article.], url: "https://rh.deese.org/posts/apollo-8-flash/"),
+)

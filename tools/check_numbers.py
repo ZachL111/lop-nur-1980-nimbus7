@@ -21,7 +21,7 @@ V = re.compile(r'#v\(\s*"([^"]*)"\s*,\s*"([^"]*)"((?:\s*,\s*[a-z]+:\s*[-\d.]+)*)
 F = re.compile(r'#f\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)')
 R = re.compile(r'([+\-\u2212]?\d[\d,.:]*\d|\d)(?:\s?(?:%|K|km|km²))?<!--v (\S+?)((?: [a-z]+=[-\d.]+)*)-->')
 # names that contain digits but are not numbers
-NAMES = [r"Nimbus[ ~]\d", r"NOAA-\d+", r"ERA5", r"Tests? \d(?:(?:, \d)* and \d)?", r"Test \d[a-c]?", r"AVHRR/\d", r"HIRS/\d", r"v\d+(?:\.\d+)+", r"UCRL-[\d-]+", r"CC BY \d\.\d", r"km²",
+NAMES = [r"Nimbus[ ~]\d", r"NOAA-\d+", r"ERA5", r"Tests \d to \d", r"\b(?:19|20)\d\ds\b", r"Tests? \d(?:(?:, \d)* and \d)?", r"Test \d[a-c]?", r"AVHRR/\d", r"HIRS/\d", r"v\d+(?:\.\d+)+", r"UCRL-[\d-]+", r"CC BY \d\.\d", r"km²",
          r"Apollo \d", r"October \d{4}", r"GMS-\d", r"CO2", r"Opus \d(?:\.\d)?", r"[A-Z]{2,}[-\w]*\d[\w.-]*\.(?:TAP|nc|GC|WI)", r"Python \d\.\d+"]
 SPECIAL = {"rules": "PREDICTIONS.md"}
 cache = {}
@@ -71,21 +71,28 @@ def options(s, sep):
 def main():
     wrong, computed, cited, loose = [], [], [], []
     src = PAPER.read_text()
-    body = re.sub(r"(?m)//.*$", "", src)
-    head, _, body = body.partition("// BODY") if "// BODY" in src else ("", "", body)
+    body = src.split("// BODY", 1)[1].split("// REFERENCES", 1)[0]
+    body = re.sub(r"(?m)^\s*//.*$", "", body)
     for text, path, opt in V.findall(body):
         e = compare(text, path, **options(opt, ":"))
         computed.append((text, path))
         if e:
             wrong.append("paper: " + e)
-    refs = set(re.findall(r'ref\("([^"]+)"', src))
+    refs = re.findall(r'key: "([^"]+)"', (ROOT / "paper" / "refs.typ").read_text())
+    used = [k for q in re.findall(r'#c\(([^)]*)\)', body) for k in re.findall(r'"([^"]+)"', q)]
+    for k in refs:
+        if k not in used:
+            wrong.append(f"reference {k} is never cited")
+    if [k for k in dict.fromkeys(used)] != [k for k in refs if k in used]:
+        wrong.append(f"references are not in the order of first citation: {list(dict.fromkeys(used))}")
+    for t in re.findall(r'#todo\[', body):
+        wrong.append("the text still waits for data (#todo)")
     for text, key in F.findall(body):
         cited.append((text, key))
         if key not in refs and key not in SPECIAL:
             wrong.append(f"paper: {text} cites an unknown source {key}")
     rest = F.sub(" ", V.sub(" ", body))
-    rest = re.sub(r'(?s)// REFERENCES.*', "", rest)
-    rest = re.sub(r'ref\("[^"]+".*', " ", rest)
+    rest = re.sub(r"(?m)^\s*\.\.(?:csv|json)\(.*$", " ", rest)              # tables filled in from the results
     rest = re.sub(r'(?:image|label|cite|c)\("[^"]*"[^)]*\)|<[a-z][\w-]*>|@[\w-]+|"https?://[^"]*"', " ", rest)      # file names, labels, links
     rest = re.sub(r"\b(?:width|columns|gutter|inset|size|height|above|below|dx|dy|spacing|align|stroke|weight)\s*:\s*(?:\([^)]*\)|[\w.%+-]+)", " ", rest)
     rest = re.sub(r"\b\d+(?:\.\d+)?(?:pt|em|cm|mm|fr)\b", " ", rest)

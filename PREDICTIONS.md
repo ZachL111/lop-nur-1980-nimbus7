@@ -186,3 +186,15 @@ This note was written after the HIRS files of 16 October 1980 had been opened. I
 - The rule as written therefore gives FAIL. We think this is meaningless, because no view in the area is cold.
 - With U = 27 K, the lower of the two values written in Addendum 3 before the data were opened, the limits are 11.1 and 16.6 K. No view reaches them, and HIRS alone would have shown the candidate at 27 % of the places. That gives UNCLEAR.
 - Both results are reported, and the verdict is computed for both.
+
+## Addendum 4, 24 December 2026: a second estimate of the look-alike rate, fixed before its files are opened
+
+What was known: everything above. No AVHRR image of October 1979 or October 1981 has been opened, and of October 1980 only those of the 16th. The program (`code/extra_avhrr.py`) was tried on 10 November 1980 only. The THIR files of Test 3 still wait for a NASA login.
+
+- Why: the rate of look-alikes is the number that moves the verdict most. A second instrument shows whether it depends on the peculiarities of THIR.
+- Data: NOAA's PATMOS-x record, version 5.3. TIROS-N in October 1979 (the archive starts on the 8th), NOAA-7 in October 1981, NOAA-6 in October 1980. These are the satellites that the archive has for those months.
+- Main number: the ascending passes of TIROS-N and NOAA-7. They come in the afternoon, when the ground is about as warm as at the noon of Nimbus 7, so the limits in kelvin mean the same. NOAA-6 comes in the morning and evening over cooler ground, where the same cloud stands out less. Its rate is reported by itself.
+- Everything else as in Test 3: sites, drift time, winds, area, patch finder, isolation, the 90 % and 80 % conditions, the upper limit, and the categories. Each pass inside a daily file is one image. 16 October 1980 is left out.
+- Reported as well: the same images averaged over 14 by 42 km, which is how coarse THIR was at the place of the candidate.
+- Use: it is reported beside Test 3. It does not enter the verdict and cannot replace Test 3. As long as Test 3 has no data, the scorecard also shows the odds with this rate, marked as provisional.
+- Our expectation: 1 to 8 %, a little more than in Test 3, because AVHRR shows smaller clouds.
