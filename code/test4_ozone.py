@@ -124,5 +124,108 @@ def predict():
     json.dump(out, open(ROOT / "results" / "test4_prediction.json", "w"))
 
 
+URL = "https://acd-ext.gsfc.nasa.gov/anonftp/toms/nimbus7/data/"
+KINDS = {"ozone": "ozone", "reflectivity": "reflc", "aerosol": "aersl"}
+
+
+def read_grid(text):
+    """TOMS level 3 text grid: a header, then for each latitude 288 three-digit numbers, 25 to a line."""
+    lines = text.splitlines()
+    rows, cur = [], ""
+    for l in lines[3:]:
+        cur += l[1:76]
+        if "lat" in l:
+            v = cur[:288 * 3]
+            rows.append([int(v[k:k + 3]) for k in range(0, 288 * 3, 3)])
+            cur = ""
+    a = np.array(rows)
+    assert a.shape == (180, 288), a.shape
+    return a
+
+
+def fetch():
+    import concurrent.futures as cf
+
+    import requests
+    ext = ROOT / "data" / "external" / "toms"
+    ext.mkdir(parents=True, exist_ok=True)
+    jobs = [(k, d) for k in KINDS for d in range(1, 32)]
+
+    def one(job):
+        k, d = job
+        name = f"L3_{KINDS[k]}_n7t_198010{d:02d}.txt"
+        if not (ext / name).exists():
+            r = requests.get(f"{URL}{k}/Y1980/{name}", headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+            r.raise_for_status()
+            (ext / name).write_text(r.text)
+        return read_grid((ext / name).read_text())
+    with cf.ThreadPoolExecutor(8) as ex:
+        g = list(ex.map(one, jobs))
+    j, i = np.where((TLAT > 15) & (TLAT < 65))[0], np.where((TLON > 60) & (TLON < 160))[0]
+    out = {k: np.stack([g[n][np.ix_(j, i)] for n, (q, d) in enumerate(jobs) if q == k]).astype(np.int16) for k in KINDS}
+    np.savez_compressed(ROOT / "data" / "derived" / "toms_october_1980.npz", j=j, i=i, days=np.arange(1, 32), **out)
+    print("31 days,", {k: v.shape for k, v in out.items()})
+
+
+def run():
+    f = np.load(ROOT / "data" / "derived" / "toms_october_1980.npz")
+    pred = json.load(open(ROOT / "results" / "test4_prediction.json"))
+    j0, i0 = f["j"][0], f["i"][0]
+    oz = np.where(f["ozone"] > 0, f["ozone"], np.nan).astype(float)
+    lat = TLAT[f["j"]]
+    w = np.cos(np.radians(lat))[:, None] * np.ones(oz.shape[2])
+    from scipy.ndimage import binary_dilation
+    out = dict(days_with_data=int(np.isfinite(oz).any((1, 2)).sum()))
+
+    def mean(a, m):
+        ok = m & np.isfinite(a)
+        return (a[ok] * w[ok]).sum() / w[ok].sum() if ok.sum() >= 0.5 * m.sum() else np.nan
+
+    for name in ("cloud_8_12_km", "higher_12_18_km"):
+        m = np.zeros(oz.shape[1:], bool)
+        for a, b in pred[name]["mask"]:
+            m[a - j0, b - i0] = True
+        ring = binary_dilation(m, np.ones((3, 3)), RING) & ~m
+        D = np.array([mean(a, m) - mean(a, ring) for a in oz])
+        other = np.array([d != 17 for d in f["days"]]) & np.isfinite(D)
+        noise, usual = D[other].std(ddof=1), D[other].mean()
+        z = (D - usual) / noise
+        z17 = z[16]
+        found = bool(abs(z17) > 3 and abs(z[14]) < abs(z17) / 2 and abs(z[15]) < abs(z17) / 2)
+        # strongest 3 x 3 anomaly inside the 95 % area, each day
+        m95 = np.zeros(oz.shape[1:], bool)
+        for a, b in pred[name]["mask95"]:
+            m95[a - j0, b - i0] = True
+        best = []
+        for a in oz:
+            v = []
+            for y, x in zip(*np.where(m95)):
+                if 5 <= y < a.shape[0] - 5 and 5 <= x < a.shape[1] - 5:
+                    box, wide = a[y - 1:y + 2, x - 1:x + 2], a[y - 4:y + 5, x - 4:x + 5].copy()
+                    wide[3:6, 3:6] = np.nan
+                    if np.isfinite(box).sum() >= 6 and np.isfinite(wide).sum() >= 40:
+                        v.append(np.nanmean(box) - np.nanmean(wide))
+            v = np.array(v) if v else np.array([np.nan])
+            best.append(float(v[np.nanargmax(np.abs(v))]) if np.isfinite(v).any() else np.nan)
+        best = np.array(best)
+        ok = np.isfinite(best)
+        out[name] = dict(difference_17=float(D[16]), usual_difference=float(usual), noise=float(noise), sigma_17=float(z17), sigma_15=float(z[14]), sigma_16=float(z[15]),
+                         days=int(other.sum()), share_of_other_days_at_least_as_far=float((np.abs(z[other]) >= abs(z17)).mean()), found=found,
+                         local_17=float(best[16]), local_rank=int((np.abs(best[ok]) >= abs(best[16])).sum()), local_days=int(ok.sum()),
+                         differences=[None if not np.isfinite(d) else round(float(d), 2) for d in D],
+                         largest_expected=max(abs(v) for y in pred[name]["expected_dobson_units"].values() for v in (y["low"], y["high"])),
+                         ozone_inside_17=float(mean(oz[16], m)), covered_17=float(np.isfinite(oz[16][m]).mean()))
+    r = np.where(f["reflectivity"] < 900, f["reflectivity"], np.nan).astype(float)
+    out["reflectivity_17"] = float(np.nanmean(r[16][m])) if np.isfinite(r[16][m]).any() else None
+    main_ = out["cloud_8_12_km"]
+    out["result"] = "NEUTRAL" if not main_["found"] else "FOUND: TRACE BACK"
+    out["ratio"] = 1.0
+    json.dump(out, open(ROOT / "results" / "test4_ozone.json", "w"), indent=1)
+    for k in ("cloud_8_12_km", "higher_12_18_km"):
+        print(k, {a: (round(b, 3) if isinstance(b, float) else b) for a, b in out[k].items() if a != "differences"})
+        print("   daily differences:", out[k]["differences"])
+    print(out["result"])
+
+
 if __name__ == "__main__":
-    {"air": make_air, "predict": predict}[sys.argv[1]]()
+    {"air": make_air, "predict": predict, "fetch": fetch, "run": run}[sys.argv[1]]()
