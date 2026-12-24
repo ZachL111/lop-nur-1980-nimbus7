@@ -56,7 +56,6 @@ def main():
     # debris from different heights ends up along a line; its length and direction between 8 and 12 km
     d, b = thir.distance_bearing(h[8.0]["lat"], h[8.0]["lon"], h[12.0]["lat"], h[12.0]["lon"])
     out["debris_line_8_to_12_km"] = dict(length_km=float(d), bearing=float(b) % 360)
-    out["worst_12_16"] = max(h[k]["sigma"] for k in h if 12 <= k <= 16)
     out["wind_10"] = dict(sigma=h[10.0]["sigma"], miss_km=h[10.0]["miss_km"])
     out["wind_minus_temperature_km"] = w["best"]["release_km"] - w["height_from_temperature"]["km"]
     out["largest_other_fit_km"] = max(math.hypot(q["east_km"], q["north_shift_km"]) for q in o["registration_variants"].values())
@@ -73,6 +72,11 @@ def main():
     height, temp = air.temperature(float(top["lat"]), float(top["lon"]), 6.57 * 3600)
     cold = int(np.argmin(np.where(height < 16000, temp, 999)))
     out["blind_top_in_air_of_the_day_km"] = float(np.interp(-blind["top_temperature_k"], -temp[:cold + 1], height[:cold + 1]) / 1000)
+    # debris higher up: how far from the middle of the cloud the image would show it, and how cold the air is there
+    up = [k for k in h if 12 <= k <= 18]
+    kelvin = [float(np.interp(h[k]["end_km"] * 1000, height, temp)) for k in up]
+    out["debris_12_to_18_km"] = dict(farthest_km=max(h[k]["miss_km"] for k in up), coldest_air_k=min(kelvin), warmest_air_k=max(kelvin),
+                                     all_to_the_east=all(h[k]["miss_east"] > 0 for k in up))
     ten = o["true_position"]["10"]
     out["blind_centre_off_km"] = float(thir.distance_bearing(ten["lat"], ten["lon"], blind["centre_lat_10_km_top"], blind["centre_lon_10_km_top"])[0])
     fw = load("first/test1_wind")

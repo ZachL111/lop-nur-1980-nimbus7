@@ -33,7 +33,6 @@
   "length_km": 109.01838163227073,
   "bearing": 100.18505778380364
  },
- "worst_12_16": 2.9154161682022646,
  "wind_10": {
   "sigma": 2.10100640661975,
   "miss_km": 47.21900335560296
@@ -45,6 +44,12 @@
  "strip_kelvin": 2.06744384765625,
  "first_version_off_km": 22.762145942684896,
  "blind_top_in_air_of_the_day_km": 9.408985016699669,
+ "debris_12_to_18_km": {
+  "farthest_km": 65.27930761464177,
+  "coldest_air_k": 210.41111490954725,
+  "warmest_air_k": 217.42049306839903,
+  "all_to_the_east": true
+ },
  "blind_centre_off_km": 5.841713083522357,
  "first_version_best_sigma": 0.7378370945746868,
  "orbit_minutes": 104.20903333333334,
