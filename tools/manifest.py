@@ -48,6 +48,8 @@ def origin(p):
     if folder in ("patmosx", "patmosx_parts"):
         year = re.search(r"_d(\d{4})", name).group(1)
         return NCEI + f"avhrr-reflectance-cloud-properties-patmos-extended/access/{year}/{p.stem}.nc", "cut to the region by code/extra_avhrr.py" if folder == "patmosx_parts" else ""
+    if folder == "noaa6_orbits":
+        return "https://data.eumetsat.int/product/EO:EUM:DAT:0862", "free EUMETSAT account. Downloaded by the author"
     if folder == "hirs":
         return "https://dap.ceda.ac.uk/neodc/fiduceo/data/fcdr/hirs/v2.00/noaa06/noaa06_hirs_1980/Oct/16/" + name, ""
     if folder == "toms":
