@@ -138,3 +138,15 @@ The formula is in `code/verdict.py`.
 - Winds that cannot carry anything from ground zero to the cloud at any height (Test 1a).
 - Nature putting such patches in such places in 10 % or more of the trials (Test 3). That would not show the cloud is natural, but the image would then prove very little.
 - Records that put all the debris well above the cloud (Test 5).
+
+## Addendum 1, 24 December 2026: details of Test 2, fixed before any NOAA-6 image was opened
+
+What was known: Test 1 winds and the search areas in `results/test2_search_areas.json`. NOAA's public PATMOS-x climate record (version 5.3) lists NOAA-6 files for 16 October 1980, one for the morning passes and one for the evening passes. The file names and the header of a July file had been read, no image.
+
+- Source: PATMOS-x holds the NOAA-6 AVHRR data themselves, one measured 4 km sample for every 0.1 degree cell, with temperature at 11 um, time and view angle. It counts as NOAA-6 data. If the original orbit files arrive, the test is repeated with them.
+- The time of the pass is the scan time in the file at the centre of the search area. The area is computed for that time with `test1_wind.upwind_cloud` and `test1_wind.area`, after each parcel has been moved for the parallax of that view.
+- The satellite's track is where the view angle is smallest on each line of latitude. The scan runs at right angles to it.
+- "Hidden by other cloud" means that a cell is 15 K or more colder than its surroundings, or 15 K or more colder than the clear-sky temperature given in the file.
+- A cold group "holds" in the area if at least 500 km2 of it lies inside. Isolation is not asked for. Its size is the size of the whole group.
+- One change that makes the test harder on the claim. At 07:30 local time the desert is perhaps 25 K colder than at noon, so the same cloud would stand out less. Therefore a group also counts as similar, and Test 2 fails, if its coldest cell is at 245 K or below and its area is within the factor of two, even when the contrast is only 30 to 45 K. For a close match the same temperature rule is used: coldest cell within 10 K of the candidate's 229 K.
+- The evening passes are looked at afterwards, in the area where ERA5 carries the cloud. They do not enter the result.
