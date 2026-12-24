@@ -2,19 +2,20 @@
  "tests": {
   "1": {
    "result": "UNCLEAR",
-   "key": "air from 11 km ends 34 km (1.55 sigma) from the cloud; the moisture half has no data yet",
+   "key": "of the heights from 8 to 11 km, 11 km fits best: its air ends 34 km (1.5 sigma) from the cloud; no data yet on the moisture",
    "file": "results/test1_wind.json",
    "waiting": true
   },
   "2": {
    "result": "UNCLEAR",
-   "key": "74 % of the search area seen at 02:57 UTC, 0 cold patches; with the rule for a second instrument exactly as first written: FAIL",
-   "file": "results/test2_version7.json, results/test2_hirs.json"
+   "key": "74 % of the search area seen at 02:57 UTC, 0 cold patches; a second instrument could not decide",
+   "file": "results/test2_version7.json, results/test2_hirs.json",
+   "as_first_written": "FAIL"
   },
   "3": {
    "result": "NO DATA",
-   "key": "153 image files behind a free NASA login have not been fetched yet",
-   "file": "",
+   "key": "needs 155 image files that NASA gives out after a free login; 147 of them have never been opened",
+   "file": "data/manifest/thir_files.tsv",
    "waiting": true
   },
   "4": {
@@ -24,7 +25,7 @@
   },
   "5": {
    "result": "PASS",
-   "key": "main cloud reported at 9.1 to 12.2 km two days later, aircraft found debris from 11.3 km up; no height is known for the first hours",
+   "key": "a news story of 18 October puts the main cloud at 9.1 to 12.2 km; the lowest aircraft sample is from 11.3 km",
    "file": "results/test5_records.json"
   }
  },

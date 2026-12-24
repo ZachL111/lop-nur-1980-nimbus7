@@ -1,6 +1,11 @@
 {
  "result": "PASS",
- "key": "main cloud reported at 9.1 to 12.2 km two days later, aircraft found debris from 11.3 km up; no height is known for the first hours",
+ "key": "a news story of 18 October puts the main cloud at 9.1 to 12.2 km; the lowest aircraft sample is from 11.3 km",
+ "result_if_the_memoir_counted": "FAIL",
+ "memoir_minutes_from_the_time_used": {
+  "Wang Daoquan, memoir, 2020": -30.494500000000002
+ },
+ "result_if_only_the_isc_place_counted": "UNCLEAR",
  "main_layer_km": [
   9.144,
   12.192

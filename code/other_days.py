@@ -1,6 +1,7 @@
 """What did the same place look like on the other days? Natural clouds near Lop Nur on 14, 15 and 17 October 1980.
 
-    python code/other_days.py        -> results/other_days.json, data/derived/site_views.npz (figure 2)
+    python code/other_days.py          -> results/other_days.json, data/derived/site_views.npz (figure 2)
+    python code/other_days.py winds    needs the internet (ERA5, no account)     -> data/derived/other_days_endpoints.csv
 
 The passes are parts of 500 scan lines, cut unchanged out of six THIR files (data/raw/other_days/). They were known before any
 rule was written, so nothing here is a test. The program measures what a hostile review found in them: a natural cloud near
@@ -8,8 +9,10 @@ ground zero on the day before the test, and more natural patches per area than i
 """
 import concurrent.futures as cf
 import csv
+import datetime as dt
 import json
 import pathlib
+import sys
 
 import numpy as np
 from scipy.ndimage import label
@@ -18,6 +21,7 @@ from scipy.spatial import cKDTree
 import patches
 import scene
 import thir
+import winds
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW, DER = ROOT / "data" / "raw", ROOT / "data" / "derived"
@@ -27,6 +31,8 @@ SITE = (40.6, 90.5)
 TOP = 9.5                      # km, height for which places are moved for the slanted view; the same for all clouds
 MAX_VIEW = 72.0                # degrees, as in the second estimate
 NEAR = 300.0                   # km from ground zero
+CLOUDY = 12.0                  # K below the surroundings. Test 3 compares with the usual temperature of the month, which needs all its files
+ENDS = DER / "other_days_endpoints.csv"
 
 
 def fit(path):
@@ -49,13 +55,39 @@ def look(job):
     r = np.unravel_index(near.argmin(), near.shape)
     shows = (picture > 0).mean() >= 0.9 and near[r] <= 60
     g = patches.to_grid(o, offset, north, terrain)
-    found = patches.find(g)[0]
+    found, contrast, _ = patches.find(g)
     j, i = np.round((np.array([p["y"] for p in found]) - patches.Y[0]) / patches.CELL).astype(int), np.round((np.array([p["x"] for p in found]) - patches.X[0]) / patches.CELL).astype(int)
     for p, b, a in zip(found, j, i):
         p["bearing_to_satellite"] = float(g["az"][b, a])
         p["time"] = (o.start + np.timedelta64(int(p["sec"]), "s").astype(object)).strftime("%d %B, %H:%M").lstrip("0")
     seen = float((np.isfinite(g["t"]) & (g["vza"] <= MAX_VIEW)).sum() * patches.CELL ** 2)
-    return dict(orbit=o.orbit, label=f"{o.when(rows[r[0]]):%d %B, %H:%M}".lstrip("0"), shows=bool(shows), picture=np.round(picture * 10).astype(np.uint16), found=found, seen_km2=seen)
+    return dict(orbit=o.orbit, label=f"{o.when(rows[r[0]]):%d %B, %H:%M}".lstrip("0"), shows=bool(shows), picture=np.round(picture * 10).astype(np.uint16), found=found, seen_km2=seen,
+                imagined=imagined_test(o.orbit, g, contrast, found, j, i))
+
+
+def moment(o, offset, north):
+    """When this pass saw ground zero, if it did at 72 degrees or less."""
+    g = patches.to_grid(o, offset, north, scene.Terrain())
+    x, y = patches.to_xy(*GZ)
+    b, a = int(round((y - patches.Y[0]) / patches.CELL)), int(round((x - patches.X[0]) / patches.CELL))
+    return o.start + dt.timedelta(seconds=float(g["sec"][b, a])) if np.isfinite(g["sec"][b, a]) and g["vza"][b, a] <= MAX_VIEW else None
+
+
+def imagined_test(orbit, g, contrast, found, j, i):
+    """Test 3 for this pass: a test imagined at ground zero 7,425 s before the image. Would a natural patch lie where its cloud should be?"""
+    row = next((r for r in csv.reader(open(ENDS)) if r[0] == str(orbit)), None)
+    if row is None:
+        return None
+    e, n = np.array(row[3:], float).reshape(2, -1)
+    mask, _ = winds.predicted_area(e, n, *GZ, g["vza"], g["az"])
+    seen = mask & np.isfinite(g["t"])
+    inside = [p for p, b, a in zip(found, j, i) if mask[b, a]]
+    cloudy = float((contrast[seen] >= CLOUDY).sum())
+    clear = lambda kind: float(min((seen.sum() - cloudy) / max(seen.sum() - min(sum(p["area_km2"] for p in inside if p[kind]) / patches.CELL ** 2, cloudy), 1), 1.0))
+    deepest = lambda kind: max([p["depth_k"] for p in inside if p[kind]], default=0.0)
+    return dict(area_km2=float(mask.sum() * patches.CELL ** 2), seen=float(seen.sum() / mask.sum()), clear=clear("isolated"), clear_loose=clear("isolated_loose"),
+                strict_depth_k=deepest("isolated"), loose_depth_k=deepest("isolated_loose"), counts=bool(seen.sum() / mask.sum() >= 0.90 and clear("isolated") >= 0.80),
+                counts_loose=bool(seen.sum() / mask.sum() >= 0.90 and clear("isolated_loose") >= 0.80))
 
 
 def place(p):
@@ -77,6 +109,23 @@ def density(folder, blurred):
     q = [r for r in csv.DictReader(open(DER / "avhrr_patches.csv")) if r["set"] in sets and r["blurred"] == str(blurred) and float(r["vza"]) <= MAX_VIEW]
     return dict(million_km2=area / 1e6, strict=sum(r["isolated"] == "True" for r in q), loose=sum(r["isolated_loose"] == "True" for r in q),
                 strict_per_million_km2=sum(r["isolated"] == "True" for r in q) / area * 1e6, loose_per_million_km2=sum(r["isolated_loose"] == "True" for r in q) / area * 1e6)
+
+
+def get_winds():
+    """Where the wind of each pass carries air from ground zero in the time between test and image."""
+    import era5
+    with open(ENDS, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["orbit", "site", "image_time"] + [f"e{h:g}" for h in winds.HEIGHTS] + [f"n{h:g}" for h in winds.HEIGHTS])
+        for r in json.load(open(ROOT / "results" / "other_days.json"))["registration"]:
+            o = thir.read(next((RAW / "other_days").glob(f"*{r['orbit']:05d}*.TAP")))
+            when = moment(o, r["offset"], r["north_km"])
+            if when is None:
+                continue
+            a, b = winds.trial_hours(when)
+            era5.fetch_many([("u", a), ("v", a), ("u", b), ("v", b), ("z", a)])
+            e, n = winds.endpoints(winds.Air([a, b], z_hour=a), *GZ, when)
+            w.writerow([r["orbit"], "S00", when.isoformat(timespec="seconds")] + [f"{v:.1f}" for v in e] + [f"{v:.1f}" for v in n])
 
 
 def main():
@@ -103,13 +152,14 @@ def main():
             if q["km"] <= NEAR:
                 close.append({**q, **{k: p[k] for k in ("time", "area_km2", "depth_k", "t_min", "ring_clear", "isolated", "isolated_loose", "vza")},
                               "km_from_the_place_of_the_cloud": float(thir.distance_bearing(q["true_lat"], q["true_lon"], here["true_lat"], here["true_lon"])[0])})
-        out["passes"].append(dict(orbit=v["orbit"], label=v["label"], shows_the_site=v["shows"], patches=len(mine), strict=sum(p["isolated"] for p in mine), loose=sum(p["isolated_loose"] for p in mine), near_ground_zero=close))
+        out["passes"].append(dict(orbit=v["orbit"], label=v["label"], shows_the_site=v["shows"], patches=len(mine), strict=sum(p["isolated"] for p in mine), loose=sum(p["isolated_loose"] for p in mine), near_ground_zero=close,
+                                  test_imagined_at_ground_zero=v["imagined"]))
     # 15 October: the cloud nearest to ground zero in the first pass, the one nearest to the place of the candidate in the second, and the most isolated one
     early, late = ([q for p in out["passes"] if p["label"] == name for q in p["near_ground_zero"]] for name in ("15 October, 04:32", "15 October, 06:15"))
     a, b = min(early, key=lambda q: q["true_km"]), min(late, key=lambda q: q["km_from_the_place_of_the_cloud"])
     d, brg = thir.distance_bearing(a["true_lat"], a["true_lon"], b["true_lat"], b["true_lon"])
     minutes = (int(b["time"][-5:-3]) - int(a["time"][-5:-3])) * 60 + int(b["time"][-2:]) - int(a["time"][-2:])
-    out["day_before"] = dict(first=a, second=b, moved_km=float(d), moved_bearing=float(brg) % 360, minutes=minutes, speed_m_s=float(d * 1000 / minutes / 60),
+    out["day_before"] = dict(first=a, second=b, clock=[a["time"][-5:], b["time"][-5:]], moved_km=float(d), moved_bearing=float(brg) % 360, minutes=minutes, speed_m_s=float(d * 1000 / minutes / 60),
                              most_isolated=max(early + late, key=lambda q: q["ring_clear"]))
     # natural patches per area: this satellite against the second estimate
     area = sum(v["seen_km2"] for v in views)
@@ -136,6 +186,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["winds"]:
+        sys.exit(get_winds())
     r = main()
     for q in r["registration"]:
         print("registration", q)

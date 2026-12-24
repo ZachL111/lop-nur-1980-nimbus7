@@ -25,6 +25,7 @@ OUT, RES, DER = ROOT / "figures", ROOT / "results", ROOT / "data" / "derived"
 GZ = (40.719, 89.651)
 TOWNS = {"Hami": (42.82, 93.52), "Dunhuang": (40.15, 94.68), "Ruoqiang": (39.03, 88.17), "Korla": (41.75, 86.13), "Urumqi": (43.80, 87.62)}
 load = lambda name: json.load(open(RES / name))
+HEIGHT = round(2 * load("test1_wind.json")["height_from_temperature"]["km"]) / 2          # km, where the air of that day is as cold as the cloud, to half a kilometre
 
 
 def geo_axes(ax, west, east, south, north, step=(4, 2)):
@@ -84,10 +85,10 @@ def fig_map():
         above = name == "Dunhuang"                     # to the right, its name would touch the frame
         a.annotate(name, (x, y), xytext=(0, 4) if above else (4, 2), ha="center" if above else "left", textcoords="offset points", fontsize=6.5, color=SOFT, path_effects=style.halo(1.6), zorder=5)
     a.text(94.4, 37.15, "natural cloud", fontsize=7, ha="center", path_effects=style.halo(), zorder=7)
-    top = obs["true_position"]["9.5"]
+    top = obs["true_position"][f"{HEIGHT:g}"]
     b.plot([c["centre_lon"], top["lon"]], [c["centre_lat"], top["lat"]], color=ORANGE, lw=1.2, zorder=6)
     b.plot(top["lon"], top["lat"], "o", ms=5, color=ORANGE, mec=PAPER, mew=1, zorder=7)
-    b.annotate("true place if the\ntop is at 9.5 km", (top["lon"], top["lat"]), xytext=(-8, -34), textcoords="offset points", ha="right", fontsize=7,
+    b.annotate(f"true place if the\ntop is at {HEIGHT:g} km", (top["lon"], top["lat"]), xytext=(-8, -34), textcoords="offset points", ha="right", fontsize=7,
                arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=4), path_effects=style.halo(), zorder=7)
     km = 100 / (111.2 * np.cos(np.radians(38.85)))
     b.plot([92.5, 92.5 + km], [38.85, 38.85], color=INK, lw=1.4, solid_capstyle="butt", zorder=6)
@@ -108,8 +109,8 @@ def fig_wind():
     ex, ny = c["centre_km"] * np.sin(np.radians(c["centre_bearing"])), c["centre_km"] * np.cos(np.radians(c["centre_bearing"]))
     back = np.radians(c["bearing_to_satellite"])
     place = lambda h: (ex + h * p * np.sin(back), ny + h * p * np.cos(back))
-    # one and two sigma around the place for a 9.5 km top
-    x0, y0 = place(9.5)
+    # one and two sigma around the place for a top at the height that the temperature gives
+    x0, y0 = place(HEIGHT)
     th = np.linspace(0, 2 * np.pi, 200)
     for k, alpha in ((2, 0.10), (1, 0.18)):
         a.fill(x0 + k * w["sigma_km"][0] * np.cos(th), y0 + k * w["sigma_km"][1] * np.sin(th), color=ORANGE, alpha=alpha, lw=0, zorder=1)
@@ -122,7 +123,7 @@ def fig_wind():
             a.annotate(f"{h:g}", (x, y), xytext=shift[h], textcoords="offset points", ha="center", va="center", fontsize=7, color=INK, path_effects=style.halo(1.6), zorder=5)
     a.plot(x0, y0, "o", ms=8, color=ORANGE, mec=PAPER, mew=1.2, zorder=6)
     a.annotate("18", (H[-1, 1], H[-1, 2]), xytext=(4, 9), textcoords="offset points", ha="center", va="center", fontsize=7, path_effects=style.halo(1.6), zorder=7)
-    a.annotate("the cloud (9.5 km top),\nwith 1 and 2 sigma", (x0, y0), xytext=(30, 52), textcoords="offset points", ha="center", fontsize=7.5,
+    a.annotate(f"the cloud ({HEIGHT:g} km top),\nwith 1 and 2 sigma", (x0, y0), xytext=(30, 52), textcoords="offset points", ha="center", fontsize=7.5,
                arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkB=5), path_effects=style.halo(), zorder=7)
     a.annotate("where ERA5 carries air from ground\nzero, by release height (km)", (-48, -108), ha="left", fontsize=7.5,
                color=INK, path_effects=style.halo(), zorder=7)
@@ -142,17 +143,17 @@ def fig_wind():
     b.set_yticks([3, 5, 8, 11, 14, 18])
     b.set_xlabel("distance from the cloud (sigma)")
     b.set_ylabel("release height (km)")
-    b.text(5.4, 9.5, "8 to 11 km", ha="right", va="center", fontsize=7, color=SOFT)
+    b.text(5.4, 9.75, "our rule\nlooks here", ha="right", va="center", fontsize=7, color=SOFT)
     b.text(1.0, 3.4, "within 2 sigma", ha="center", fontsize=7, color=SOFT)
     b.set_title("b  Misfit at each height")
     style.save(fig, OUT / "fig3_wind.png")
 
 
 def fig_days():
-    """The same place at about the same hour on other days (small derived grids, see views.py)."""
+    """The same place at about the same hour on other days (small derived grids, see other_days.py)."""
     v = np.load(DER / "site_views.npz")
     n = len(v["orbit"])
-    obs = load("observation.json")["corrected"]
+    obs, before = load("observation.json")["corrected"], load("other_days.json")["day_before"]
     cols = 3 if n <= 6 else 4
     fig, axs = plt.subplots(int(np.ceil(n / cols)), cols, figsize=(7.1, (1.95 if cols == 3 else 1.62) * np.ceil(n / cols)), layout="constrained", sharex=True, sharey=True)
     for ax in axs.flat[n:]:
@@ -166,6 +167,10 @@ def fig_days():
         ax.set_title(str(v["label"][k]), weight="bold" if real else "normal", fontsize=7.5)
         th = np.linspace(0, 2 * np.pi, 80)
         ax.plot(obs["centre_lon"] + 1.35 * np.cos(th), obs["centre_lat"] + 0.52 * np.sin(th), color=ORANGE, lw=0.9, ls=(0, (3, 2)) if not real else "-")
+        for q, at in ((before["first"], (90.6, 39.0)), (before["second"], (91.3, 38.95))):
+            if q["time"] == str(v["label"][k]):
+                ax.annotate("natural cloud", (q["lon"], q["lat"]), xytext=at, textcoords="data", fontsize=6.8, ha="center", va="center", path_effects=style.halo(1.8), zorder=7,
+                            arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkB=4))
     bar = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.012, aspect=28)
     bar.set_label("temperature at 11.5 µm (K)")
     bar.outline.set_visible(False)
@@ -205,8 +210,8 @@ def fig_placebo():
     a.axvline(3, color=SOFT, lw=0.8)
     a.axvline(10, color=SOFT, lw=0.8)
     a.set_ylim(-0.6, len(rows) + 0.15)
-    a.text(2.7, len(rows) - 0.1, "pass", ha="right", va="center", fontsize=6.8, color=SOFT)
-    a.text(10.3, len(rows) - 0.1, "fail", ha="left", va="center", fontsize=6.8, color=SOFT)
+    a.text(3.25, len(rows) - 0.1, "3 %", ha="left", va="center", fontsize=6.8, color=SOFT)
+    a.text(10.25, len(rows) - 0.1, "10 %", ha="left", va="center", fontsize=6.8, color=SOFT)
     a.set_xlim(0, max(16, 135 * max(q[1]["upper95"] for q in rows)))
     a.set_xlabel("imagined tests that nature would fake (%)")
     a.set_title("a  Hit rate and its 95 % upper limit")

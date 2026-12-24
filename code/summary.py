@@ -7,12 +7,16 @@ import pathlib
 import numpy as np
 
 import test1_wind as t1
+import test2_before
+import test2_version7
 import thir
+import thir_files
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 SHOT = dt.datetime(1980, 10, 16, 4, 30, 29, 670000)
 R, H = 6371.0, 955.0                      # km, Earth and orbit
+AVERAGE_CLOUD = {"0.6_mt": (8.5, 15.5), "1.15_mt": (10.0, 18.0)}      # km, base and top on the average curve of HASL-328, figure 3, to half a kilometre
 IFOV = 0.007                              # radian, 11.5 um channel (THIR guide, page 28)
 
 
@@ -37,7 +41,9 @@ def main():
     reach = R * math.sin(zen - nadir) / math.sin(nadir)
     out["sample_km_along_track"], out["sample_km_along_scan"] = IFOV * reach, IFOV * reach / math.cos(zen)
     out["surroundings_minus_coldest"] = o["as_filed"]["background"] - o["as_filed"]["t_min"]
-    top = o["true_position"]["9.5"]
+    height = round(2 * w["height_from_temperature"]["km"]) / 2           # where the air of that day is as cold as the cloud, to half a kilometre
+    top = o["true_position"][f"{height:g}"]
+    out["height_km"] = height
     out["cloud_km"], out["cloud_bearing"], out["cloud_lat"], out["cloud_lon"] = top["km"], top["bearing"], top["lat"], top["lon"]
     out["cloud_speed_m_s"] = top["km"] * 1000 / (image - SHOT).total_seconds()
     out["patch_across_km"] = 2 * math.sqrt(o["patch"]["area_km2"] / math.pi)
@@ -50,14 +56,18 @@ def main():
     out["balloon_stations"] = len({r["station"] for r in csv.DictReader(open(ROOT / "data" / "derived" / "balloons.csv"))})
     # wind
     h = {q["release_km"]: q for q in w["heights"]}
-    for k in (9.5, 11.0):
-        out[f"wind_{k:g}"] = dict(km=h[k]["km"], bearing=h[k]["bearing"], sigma=h[k]["sigma"], miss_km=h[k]["miss_km"])
-    out["within_2_sigma_from"], out["within_2_sigma_to"] = min(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14), max(k for k in h if h[k]["sigma"] <= 2 and 8 <= k <= 14)
+    for name, k in (("9.5", 9.5), ("height_from_temperature", height), ("11", 11.0), ("best_of_all", w["best_height_5_18"])):
+        out[f"wind_{name}"] = dict(release_km=k, km=h[k]["km"], bearing=h[k]["bearing"], sigma=h[k]["sigma"], miss_km=h[k]["miss_km"])
+    good, runs = [k for k in sorted(h) if h[k]["sigma"] <= 2], []
+    for k in good:
+        if runs and k - runs[-1][1] <= 0.5:
+            runs[-1][1] = k
+        else:
+            runs.append([k, k])
+    out["heights_within_2_sigma"] = runs
     # debris from different heights ends up along a line; its length and direction between 8 and 12 km
     d, b = thir.distance_bearing(h[8.0]["lat"], h[8.0]["lon"], h[12.0]["lat"], h[12.0]["lon"])
     out["debris_line_8_to_12_km"] = dict(length_km=float(d), bearing=float(b) % 360)
-    out["wind_10"] = dict(sigma=h[10.0]["sigma"], miss_km=h[10.0]["miss_km"])
-    out["wind_minus_temperature_km"] = w["best"]["release_km"] - w["height_from_temperature"]["km"]
     out["largest_other_fit_km"] = max(math.hypot(q["east_km"], q["north_shift_km"]) for q in o["registration_variants"].values())
     low = w["strip"]["low_wind"][0]
     out["lowest_air_km"] = math.hypot(low["east_km"], low["north_km"])
@@ -67,16 +77,26 @@ def main():
     first, blind = load("first/observation")["corrected"], load("blind_reanalysis")
     c = o["corrected"]
     out["first_version_off_km"] = float(thir.distance_bearing(first["centre_lat"], first["centre_lon"], c["centre_lat"], c["centre_lon"])[0])
+    second = load("second/observation")["corrected"]
+    out["second_version_off_km"] = float(thir.distance_bearing(second["centre_lat"], second["centre_lon"], c["centre_lat"], c["centre_lon"])[0])
+    out["third_farther_from_ground_zero_km"] = c["centre_km"] - first["centre_km"]
     # its cloud temperature, read in the real air of that day instead of a standard atmosphere
     air = t1.SmallAir("19801016")
-    height, temp = air.temperature(float(top["lat"]), float(top["lon"]), 6.57 * 3600)
-    cold = int(np.argmin(np.where(height < 16000, temp, 999)))
-    out["blind_top_in_air_of_the_day_km"] = float(np.interp(-blind["top_temperature_k"], -temp[:cold + 1], height[:cold + 1]) / 1000)
+    height_m, temp = air.temperature(float(top["lat"]), float(top["lon"]), 6.57 * 3600)
+    cold = int(np.argmin(np.where(height_m < 16000, temp, 999)))
+    out["blind_top_in_air_of_the_day_km"] = float(np.interp(-blind["top_temperature_k"], -temp[:cold + 1], height_m[:cold + 1]) / 1000)
     # debris higher up: how far from the middle of the cloud the image would show it, and how cold the air is there
     up = [k for k in h if 12 <= k <= 18]
-    kelvin = [float(np.interp(h[k]["end_km"] * 1000, height, temp)) for k in up]
+    kelvin = [float(np.interp(h[k]["end_km"] * 1000, height_m, temp)) for k in up]
     out["debris_12_to_18_km"] = dict(farthest_km=max(h[k]["miss_km"] for k in up), coldest_air_k=min(kelvin), warmest_air_k=max(kelvin),
                                      all_to_the_east=all(h[k]["miss_east"] > 0 for k in up))
+    # a cloud of the average height for such an explosion, with debris spread evenly over it: where would its middle be, and how cold is the air there?
+    out["average_cloud"] = {}
+    for name, (low_km, high_km) in AVERAGE_CLOUD.items():
+        col = [k for k in h if low_km <= k <= high_km]
+        east, north = (float(np.mean([h[k][q] for k in col])) for q in ("miss_east", "miss_north"))
+        out["average_cloud"][name] = dict(from_km=low_km, to_km=high_km, miss_km=math.hypot(east, north), sigma=math.hypot(east / w["sigma_km"][0], north / w["sigma_km"][1]),
+                                          air_k=float(np.mean([np.interp(h[k]["end_km"] * 1000, height_m, temp) for k in col])))
     ten = o["true_position"]["10"]
     out["blind_centre_off_km"] = float(thir.distance_bearing(ten["lat"], ten["lon"], blind["centre_lat_10_km_top"], blind["centre_lon_10_km_top"])[0])
     fw = load("first/test1_wind")
@@ -92,14 +112,21 @@ def main():
     # NOAA-6
     for p, name in zip(t2["passes"], ("first", "second")):
         out[f"noaa6_{name}"] = dict(before=words(p["minutes_before_test"]), unseen=1 - p["seen"])
+    # what NOAA-6 saw at the place where the cloud was at 06:34 (within 25 km, both versions of the record)
+    spot = [[], []]
+    for s in (test2_before.read("19801016", "des"), test2_version7.read("19801016")):
+        la, lo = (s["lat"], s["lon"]) if np.ndim(s["lat"]) == 2 else np.meshgrid(s["lat"], s["lon"], indexing="ij")
+        near = thir.distance_bearing(top["lat"], top["lon"], la, lo)[0] <= 25
+        for k, p in enumerate(t2["passes"]):
+            hour = int(p["pass_time"][:2]) + int(p["pass_time"][3:]) / 60
+            spot[k] += list(s["t"][near & (np.abs(s["hour"] - hour) < test2_before.SAME_PASS) & np.isfinite(s["t"])])
+    out["noaa6_at_the_place_of_the_cloud"] = [dict(pass_time=p["pass_time"], cells_seen=len(q), coldest_k=float(min(q)) if q else None, warmest_k=float(max(q)) if q else None) for p, q in zip(t2["passes"], spot)]
     out["noaa6_greatest_contrast"] = max(p["greatest_contrast"] for p in t2["passes"])
     e = load("extra_evening")
     q = [p for p in e["passes"] if p["seen"] > 0.8][0]
     out["evening"] = dict(time=q["pass_time"], hours_after=q["hours_after_image"], km_from_ground_zero=float(thir.distance_bearing(40.719, 89.651, q["centre_lat"], q["centre_lon"])[0]))
-    # Test 3 needs these files; the two of 16 October are here
-    wanted = {line.split("\t")[2] for line in (ROOT / "data" / "manifest" / "thir_files.tsv").read_text().splitlines() if line.count("\t") >= 2 and not line.startswith("#")}
-    out["thir_files_wanted"] = len(wanted)
-    out["thir_files_beside_ours"] = len(wanted - {p.name for p in (ROOT / "data" / "raw").iterdir()})
+    n, whole, part, unseen = thir_files.counts()
+    out["thir_files"] = dict(wanted=n, whole=whole, part=part, never_opened=unseen)
     # the second estimate for Test 3: are its predicted areas as large as the real one?
     areas = [float(r["area_km2"]) for r in csv.DictReader(open(RES / "extra_avhrr.csv"))
              if r["set"] in ("TIROS-N_asc", "NOAA-07_asc") and float(r["seen"]) >= 0.90 and float(r["clear"]) >= 0.80]

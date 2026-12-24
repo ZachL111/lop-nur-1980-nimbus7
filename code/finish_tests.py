@@ -54,7 +54,6 @@ def main():
             run("code/placebo.py", step)
         for step in ("samples", "threshold"):
             run("code/test1_moisture.py", step)
-        run("code/views.py")
     if not committed(LIMIT):
         print("\nTest 3 is done and the moisture limit is fixed. Commit and push now, then run this program again.")
         return 3

@@ -264,3 +264,7 @@ GMS-1 stood over 140 E and took an infrared picture of the whole disc every thre
 - It is used only if its coastlines, lakes and mountains can be fitted to within 20 km around Lop Nur, and if it agrees with version 7 of the NOAA-6 record of 02:57 UTC where both show clear ground: correlation at least 0.9, median difference at most 5 K.
 - The picture of 06 UTC shows Lop Nur at about 05:38 UTC, 68 minutes after the test. A test cloud and a natural cloud would by then lie at nearly the same place, because the same wind carries both. So it decides nothing. We will report whether a cold patch is there, how large and how cold it is.
 - The two satellites look from opposite sides, so together they can give the height of the cloud. That is reported too, and it does not enter the odds.
+
+## Note, 24 December 2026: "best height" in the notes above
+
+This changes no rule. The first note on the position calls 11 km "the best height". That is the best of the heights where the rule of Test 1a looks, 8 to 11 km, and it is the edge of that window. Over all heights from 5 to 18 km, air from 17.5 km comes closest to the cloud (0.3 sigma), and air from 11 to 12.5 km and from 14.5 to 18 km ends within 2 sigma of it. The paper says this now. A reviewer pointed it out.

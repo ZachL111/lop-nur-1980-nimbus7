@@ -3,7 +3,10 @@
     python tools/check_refs.py         needs the internet -> paper/references_checked.csv, exit code 1 if a reference fails
 
 For a DOI: the registry's own record is asked through doi.org. Title, year, first author, volume and first page must fit our text.
-For every link: the page must open. A web page is checked for words that must stand in it.
+For every link: the page must open. A web page is checked for words that must stand in it, the page behind a DOI for the title.
+Some servers refuse programs, and some of them refuse Claude's browser as well. The column page_opened says for each reference whether
+the page behind the link was opened, and how. Where it could not be opened, read_instead names the copy or the record that we read, and
+this program opens that one and looks for the title in it.
 """
 import csv
 import datetime as dt
@@ -23,10 +26,21 @@ AGENT = {"User-Agent": "Mozilla/5.0"}
 # words that must stand in the page or document behind a link that is not a DOI
 WORDS = {"upi17": ["atmospheric nuclear", "peking"], "aecjp": ["第26回中国核実験", "ロプノール"], "unscear": ["Annex C", "man-made sources"], "upi18": ["radioactivity", "chinese nuclear"], "kownacka": ["CLOR", "stratosphere"],
          "miller": ["Nuclear weapons tests and short-term effects on atmospheric ozone"], "apollo": ["Apollo 8", "H-bomb"], "hirsdata": ["HIRS", "FIDUCEO"],
-         "tiles": ["Terrain Tiles", "Mapzen"], "tomsguide": ["Total Ozone Mapping Spectrometer (TOMS)", "User's Guide"]}
-# pages that refuse programs: opened by hand in a browser
-BY_HAND = {"upi17": "refuses programs; opened in a browser on 24 December 2026, the story is there and says what we cite",
-           "upi18": "refuses programs; opened in a browser on 24 December 2026, the story is there and says what we cite"}
+         "tiles": ["Terrain Tiles", "Mapzen"], "tomsguide": ["Total Ozone Mapping Spectrometer (TOMS)", "User's Guide"], "wang": ["马兰基地", "1980"],
+         "panda": ["Apollo 8", "Nuclear Test"], "eumetsat": ["PyGAC", "NOAA-6"], "msc53": ["GMS", "赤外画像"]}
+# pages that refuse programs: opened by hand in a browser on 24 December 2026, and what was seen there
+BY_HAND = {"upi17": "the story is there and says what we cite", "upi18": "the story is there and says what we cite",
+           "thirdata": "the page describes the data that we used", "tomsdata": "the page describes the data that we used"}
+# journals that show a check against robots: where the work, or its abstract, can be read instead
+INSTEAD = {"gupta": "https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf", "wright": "https://scienceandglobalsecurity.org/archive/sgs25wright.pdf",
+           "lipikhina": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11753833/fullTextXML", "sadasivan": "https://www.osti.gov/biblio/6716897",
+           "momoshima": "https://www.osti.gov/etdeweb/biblio/6195081",
+           "christie": "https://www.osti.gov/biblio/7272651", "bauer": "https://www.osti.gov/biblio/7217664", "gilmore": "https://www.osti.gov/biblio/4107239",
+           "johnston": "https://escholarship.org/uc/item/7hn2v2k4", "era5": "https://api.crossref.org/works/10.1002/qj.3803",
+           "patmosx": "https://api.openalex.org/works/doi:10.1175/BAMS-D-12-00246.1", "murphy": "https://api.openalex.org/works/doi:10.1256/qj.04.94"}
+NOTE = {"murphy": "; the article itself was opened in a browser at https://zenodo.org/records/1236243",
+        "patmosxdata": "NOAA's server was out of order (503) for programs and browser alike; the data files themselves were opened, they name the record C00837 and version v05r03",
+        "patmosx7": "NOAA's server was out of order (503) for programs and browser alike; the data files themselves were opened, they name version v07r00"}
 # scans without a text layer: number of pages, and what was read by eye
 SCANS = {"thirguide": (268, "a scan without text; title page and the pages used were read by eye on 24 December 2026")}
 SMALL = set("a an the of on in at to for from and with by or its as is no de".split())
@@ -88,9 +102,15 @@ def text_of(r):
     return r.text
 
 
+def title_in(r, title):
+    """Share of the words of a title that stand in a page or document."""
+    t, w = set(words(text_of(r))), words(re.sub(r"\[.*?\]", " ", title))
+    return sum(x in t for x in w) / max(1, len(w))
+
+
 def check(key, text, url):
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    row = dict(key=key, link=url, checked_utc=now, registry_title="", registry_says="", fits="", page_status="", page_address="", result="")
+    row = dict(key=key, link=url, checked_utc=now, registry_title="", registry_says="", fits="", page_status="", page_address="", page_opened="", read_instead="", result="")
     ours, problems = set(words(text)), []
     m = re.match(r"https://doi\.org/(.+)", url)
     if m:
@@ -112,16 +132,19 @@ def check(key, text, url):
                     if not ok:
                         problems.append(f"{name} {d[name]}")
             row["fits"] = ", ".join(fits)
-    r = get(url, tries=2, most=300_000 if m else 60_000_000)
+    r = get(url, tries=2)
     if isinstance(r, Exception):
         row["page_status"] = "no answer"
         if not m:
             problems.append("the page does not open")
     else:
         row["page_status"], row["page_address"] = r.status_code, r.url
-        if key in BY_HAND and r.status_code != 200:
-            row["page_status"] = f"{r.status_code}, {BY_HAND[key]}"
-        elif r.status_code != 200 and not m:
+        if r.status_code == 200:
+            row["page_opened"] = "yes, by this program"
+        if m and r.status_code == 200:
+            seen = title_in(r, row["registry_title"])
+            row["page_opened"] += ", the title is there" if seen >= 0.8 else f", but it gets only {100 * seen:.0f} % of the title's words"
+        elif r.status_code != 200 and not m and key not in BY_HAND:
             problems.append("the page does not open")
         elif key in SCANS:
             from pypdf import PdfReader
@@ -129,11 +152,24 @@ def check(key, text, url):
             row["fits"] = f"{n} pages; {SCANS[key][1]}"
             if n != SCANS[key][0]:
                 problems.append(f"{n} pages, not {SCANS[key][0]}")
-        elif not m:
+        elif not m and r.status_code == 200:
             t = plain(text_of(r))
             miss = [w for w in WORDS[key] if re.sub(r"\s+", "", plain(w)) not in re.sub(r"\s+", "", t)]
             row["fits"] = "the words looked for are there" if not miss else f"words not found: {miss}"
             problems += [f"not in the page: {w}" for w in miss]
+    if key in BY_HAND and "the title is there" not in row["page_opened"]:
+        row["page_opened"] = f"yes, in a browser: {BY_HAND[key]}"
+    row["page_opened"] = row["page_opened"] or "no"
+    if key in INSTEAD and row["page_opened"] == "no":
+        q = get(INSTEAD[key], tries=2)
+        seen = 0 if isinstance(q, Exception) or q.status_code != 200 else title_in(q, row["registry_title"])
+        row["read_instead"] = f"{INSTEAD[key]}, " + ("the title is there" if seen >= 0.8 else "NOT CONFIRMED")
+        if seen < 0.8:
+            problems.append("the copy does not open or has another title")
+    if row["page_opened"] == "no":
+        row["read_instead"] += NOTE.get(key, "")
+        if not row["read_instead"]:
+            problems.append("neither the page nor a copy was opened")
     row["result"] = "good" if not problems else "LOOK: " + "; ".join(problems)
     return row
 

@@ -11,7 +11,7 @@ import numpy as np
 
 RECORD, FRAMES, VIEWS = 4256, 64, 56
 ORDER = [1, 17, 2, 3, 13, 4, 18, 11, 19, 7, 8, 20, 10, 14, 6, 5, 15, 12, 16, 9]      # channel of each word
-CONSTANTS = {8: (900.64, 0.185, 0.99961), 10: (1217.77, -0.205, 0.99877)}           # channel: (wavenumber per cm, b, c) for NOAA-6
+CONSTANTS = {8: (900.64, 0.185, 0.99961), 10: (1217.77, -0.205, 0.99877)}           # channel: (wavenumber per cm, b, c) for NOAA-6; 900.64 per cm is a wavelength of 11.1 um
 C1, C2 = 1.1910427e-5, 1.4387752                                                    # mW m-2 sr-1 cm4, K cm
 
 

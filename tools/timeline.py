@@ -12,7 +12,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAN = ROOT / "data" / "manifest"
 # test, name in the table, commit that fixed the last rule needed, commit with the result
-ROWS = [("1a", "1. Wind", "0dc17b7", "7d413f5"), ("1b", "1. Moisture", None, None), ("2a", "2. NOAA-6, first instrument", "2b9a826", "2ddbddd"), ("2b", "2. NOAA-6, second instrument", "9ff70c2", "9983256"),
+ROWS = [("1a", "1. Wind", "0dc17b7", "7d413f5"), ("1b", "1. Moisture", "0dc17b7", None), ("2a", "2. NOAA-6, first instrument", "2b9a826", "2ddbddd"), ("2b", "2. NOAA-6, second instrument", "9ff70c2", "9983256"),
         ("2c", "2. NOAA-6, version 7", "6870cd2", "b47dbfb"), ("2d", "2. NOAA-6, original files", None, None), ("3", "3. Look-alikes", "0dc17b7", None), ("3b", "3. Look-alikes, second estimate", "26a5072", "f992647"), ("4", "4. Ozone", "f793674", "4e29e55"),
         ("5", "5. Records of the time", "0dc17b7", "b47dbfb")]
 
@@ -55,7 +55,8 @@ def main():
         if key == "3":                                             # these two have commits only once their data have come
             result = first("results/test3_placebo.json")
         if key == "1b":
-            rule, result = first("results/test1_moisture_rule.json"), first("results/test1_moisture.json")
+            limit = first("results/test1_moisture_rule.json")      # the limit between moist and dry follows from the images of Test 3; it must be public before the humidity is opened
+            rule, result = limit or rule, first("results/test1_moisture.json")
         if key == "2d":                                            # Addendum 6 came with the program
             if key not in opened:
                 continue

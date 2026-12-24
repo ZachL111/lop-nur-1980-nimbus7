@@ -14,11 +14,11 @@
   {
    "test": "1b",
    "name": "1. Moisture",
-   "rules": "waiting",
-   "on_github": "waiting",
+   "rules": "08:04:26",
+   "on_github": "08:04:40",
    "opened": "waiting",
    "result": "waiting",
-   "rule_commit": null,
+   "rule_commit": "0dc17b7",
    "result_commit": null
   },
   {

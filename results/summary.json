@@ -3,11 +3,12 @@
  "sample_km_along_track": 14.468003717130347,
  "sample_km_along_scan": 43.255692662503144,
  "surroundings_minus_coldest": 68.609375,
- "cloud_km": 156.42131142863448,
- "cloud_bearing": 110.359397579734,
- "cloud_lat": 40.21666262049072,
- "cloud_lon": 91.37821765127383,
- "cloud_speed_m_s": 21.06587865722438,
+ "height_km": 10.5,
+ "cloud_km": 153.79243847298554,
+ "cloud_bearing": 110.73391135663184,
+ "cloud_lat": 40.216914279900614,
+ "cloud_lon": 91.34503617994683,
+ "cloud_speed_m_s": 20.711837905467704,
  "patch_across_km": 90.9728368293446,
  "gap_start": "04:08",
  "gap_end": "04:54",
@@ -16,39 +17,76 @@
  "scan_lines": 8,
  "balloon_stations": 8,
  "wind_9.5": {
+  "release_km": 9.5,
   "km": 104.39789023478875,
   "bearing": 130.70681391981188,
   "sigma": 3.0546828091244214,
   "miss_km": 68.94235850398132
  },
+ "wind_height_from_temperature": {
+  "release_km": 10.5,
+  "km": 126.50722193385405,
+  "bearing": 126.91064678415663,
+  "sigma": 2.133856043502319,
+  "miss_km": 47.847355700124034
+ },
  "wind_11": {
+  "release_km": 11.0,
   "km": 137.66239186348662,
   "bearing": 123.19761869945349,
   "sigma": 1.5450546355141275,
   "miss_km": 34.41049815196119
  },
- "within_2_sigma_from": 11.0,
- "within_2_sigma_to": 12.5,
+ "wind_best_of_all": {
+  "release_km": 17.5,
+  "km": 136.41458495555057,
+  "bearing": 116.71028955146532,
+  "sigma": 0.32393449485910336,
+  "miss_km": 7.061122996287477
+ },
+ "heights_within_2_sigma": [
+  [
+   11.0,
+   12.5
+  ],
+  [
+   14.5,
+   18.0
+  ]
+ ],
  "debris_line_8_to_12_km": {
   "length_km": 109.01838163227073,
   "bearing": 100.18505778380364
  },
- "wind_10": {
-  "sigma": 2.5845002533495043,
-  "miss_km": 58.20647135585429
- },
- "wind_minus_temperature_km": 0.5023899736909279,
  "largest_other_fit_km": 6.691064260485324,
  "lowest_air_km": 29.60645538642083,
  "lowest_air_bearing": 288.57385821614355,
  "strip_kelvin": 1.594329833984375,
  "first_version_off_km": 34.4292126030127,
- "blind_top_in_air_of_the_day_km": 9.404197857753433,
+ "second_version_off_km": 11.983937116595444,
+ "third_farther_from_ground_zero_km": 29.765262824636494,
+ "blind_top_in_air_of_the_day_km": 9.405425747866321,
  "debris_12_to_18_km": {
   "farthest_km": 55.07929216410437,
-  "coldest_air_k": 210.51115262434107,
-  "warmest_air_k": 217.40244879762017,
+  "coldest_air_k": 210.48722250102955,
+  "warmest_air_k": 217.40694797723722,
   "all_to_the_east": false
+ },
+ "average_cloud": {
+  "0.6_mt": {
+   "from_km": 8.5,
+   "to_km": 15.5,
+   "miss_km": 20.239120153213392,
+   "sigma": 0.9292717861393202,
+   "air_k": 218.44645246326817
+  },
+  "1.15_mt": {
+   "from_km": 10.0,
+   "to_km": 18.0,
+   "miss_km": 20.85073390496222,
+   "sigma": 0.9526586641019124,
+   "air_k": 214.4119873970917
+  }
  },
  "blind_centre_off_km": 6.349496167059891,
  "first_version_best_sigma": 0.7378370945746868,
@@ -62,14 +100,32 @@
   "before": "1 h 33 min",
   "unseen": 0.5542857142857143
  },
+ "noaa6_at_the_place_of_the_cloud": [
+  {
+   "pass_time": "01:17",
+   "cells_seen": 37,
+   "coldest_k": 276.49,
+   "warmest_k": 280.04
+  },
+  {
+   "pass_time": "02:57",
+   "cells_seen": 0,
+   "coldest_k": null,
+   "warmest_k": null
+  }
+ ],
  "noaa6_greatest_contrast": 13.252593994140625,
  "evening": {
   "time": "12:37",
   "hours_after": 6.061566666666667,
   "km_from_ground_zero": 518.0991492826006
  },
- "thir_files_wanted": 155,
- "thir_files_beside_ours": 153,
+ "thir_files": {
+  "wanted": 155,
+  "whole": 2,
+  "part": 6,
+  "never_opened": 147
+ },
  "trials_in_clear_scenes": 678,
  "trial_area_km2": 20022.566371681416,
  "real_area_km2": 21600.0,

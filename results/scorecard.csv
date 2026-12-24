@@ -1,6 +1,6 @@
-test,name,result,key number,file
-1,Air: wind and moisture,UNCLEAR,air from 11 km ends 34 km (1.55 sigma) from the cloud; the moisture half has no data yet,results/test1_wind.json
-2,Image before the test (NOAA-6),UNCLEAR,"74 % of the search area seen at 02:57 UTC, 0 cold patches; with the rule for a second instrument exactly as first written: FAIL","results/test2_version7.json, results/test2_hirs.json"
-3,How often nature fools us,NO DATA,153 image files behind a free NASA login have not been fetched yet,
-4,Ozone downwind,NEUTRAL,+9.7 DU against a noise of 6.5 DU (1.4 sigma),results/test4_ozone.json
-5,Records of the time,PASS,"main cloud reported at 9.1 to 12.2 km two days later, aircraft found debris from 11.3 km up; no height is known for the first hours",results/test5_records.json
+test,name,result,"result with the rule exactly as first written, if it differs",key number,file
+1,Air: wind and moisture,UNCLEAR,,"of the heights from 8 to 11 km, 11 km fits best: its air ends 34 km (1.5 sigma) from the cloud; no data yet on the moisture",results/test1_wind.json
+2,Image before the test (NOAA-6),UNCLEAR,FAIL,"74 % of the search area seen at 02:57 UTC, 0 cold patches; a second instrument could not decide","results/test2_version7.json, results/test2_hirs.json"
+3,How often nature fools us,NO DATA,,needs 155 image files that NASA gives out after a free login; 147 of them have never been opened,data/manifest/thir_files.tsv
+4,Ozone downwind,NEUTRAL,,+9.7 DU against a noise of 6.5 DU (1.4 sigma),results/test4_ozone.json
+5,Records of the time,PASS,,a news story of 18 October puts the main cloud at 9.1 to 12.2 km; the lowest aircraft sample is from 11.3 km,results/test5_records.json

@@ -1,5 +1,4 @@
 {
- "about": "Values quoted in the paper from the report of the independent re-analysis (review/blind/report.md). They were made by a separate Claude session with its own programs, not by the code in this repository.",
  "coldest_k": 229.453125,
  "centre_lat_10_km_top": 40.23321779462684,
  "centre_lon_10_km_top": 91.29,
@@ -13,6 +12,7 @@
  "nearest_other_cloud_km": 247.57023531425435,
  "top_temperature_k": 225.5750000000001,
  "top_temperature_without_vapour_k": 223.44074146788452,
+ "vapour_times": 2.7037437805353424,
  "length_km": 150.40060918113278,
  "width_km": 47.680971747585446,
  "bearing_deg": 102.53995409618013

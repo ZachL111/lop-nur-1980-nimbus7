@@ -51,7 +51,17 @@
    "patches": 27,
    "strict": 5,
    "loose": 15,
-   "near_ground_zero": []
+   "near_ground_zero": [],
+   "test_imagined_at_ground_zero": {
+    "area_km2": 21700.0,
+    "seen": 1.0,
+    "clear": 1.0,
+    "clear_loose": 1.0,
+    "strict_depth_k": 0.0,
+    "loose_depth_k": 0.0,
+    "counts": true,
+    "counts_loose": true
+   }
   },
   {
    "orbit": 9964,
@@ -99,7 +109,17 @@
      "vza": 35.85602569580078,
      "km_from_the_place_of_the_cloud": 371.20749891429756
     }
-   ]
+   ],
+   "test_imagined_at_ground_zero": {
+    "area_km2": 21600.0,
+    "seen": 1.0,
+    "clear": 1.0,
+    "clear_loose": 1.0,
+    "strict_depth_k": 0.0,
+    "loose_depth_k": 0.0,
+    "counts": true,
+    "counts_loose": true
+   }
   },
   {
    "orbit": 9977,
@@ -166,7 +186,17 @@
      "vza": 51.33626937866211,
      "km_from_the_place_of_the_cloud": 122.07837608368608
     }
-   ]
+   ],
+   "test_imagined_at_ground_zero": {
+    "area_km2": 15300.0,
+    "seen": 1.0,
+    "clear": 0.869281045751634,
+    "clear_loose": 0.869281045751634,
+    "strict_depth_k": 0.0,
+    "loose_depth_k": 0.0,
+    "counts": true,
+    "counts_loose": true
+   }
   },
   {
    "orbit": 9978,
@@ -214,7 +244,17 @@
      "vza": 61.72714614868164,
      "km_from_the_place_of_the_cloud": 28.861846088598824
     }
-   ]
+   ],
+   "test_imagined_at_ground_zero": {
+    "area_km2": 16300.0,
+    "seen": 1.0,
+    "clear": 0.5950920245398773,
+    "clear_loose": 0.8584070796460177,
+    "strict_depth_k": 0.0,
+    "loose_depth_k": 35.019500732421875,
+    "counts": false,
+    "counts_loose": true
+   }
   },
   {
    "orbit": 9992,
@@ -223,7 +263,8 @@
    "patches": 28,
    "strict": 0,
    "loose": 9,
-   "near_ground_zero": []
+   "near_ground_zero": [],
+   "test_imagined_at_ground_zero": null
   },
   {
    "orbit": 10005,
@@ -232,7 +273,17 @@
    "patches": 35,
    "strict": 4,
    "loose": 15,
-   "near_ground_zero": []
+   "near_ground_zero": [],
+   "test_imagined_at_ground_zero": {
+    "area_km2": 15100.0,
+    "seen": 1.0,
+    "clear": 1.0,
+    "clear_loose": 1.0,
+    "strict_depth_k": 0.0,
+    "loose_depth_k": 0.0,
+    "counts": true,
+    "counts_loose": true
+   }
   },
   {
    "orbit": 10006,
@@ -241,7 +292,8 @@
    "patches": 26,
    "strict": 0,
    "loose": 9,
-   "near_ground_zero": []
+   "near_ground_zero": [],
+   "test_imagined_at_ground_zero": null
   }
  ],
  "day_before": {
@@ -283,6 +335,10 @@
    "vza": 61.72714614868164,
    "km_from_the_place_of_the_cloud": 28.861846088598824
   },
+  "clock": [
+   "04:32",
+   "06:15"
+  ],
   "moved_km": 145.06376712407578,
   "moved_bearing": 101.5634520742215,
   "minutes": 103,

@@ -10,6 +10,7 @@ import json
 import math
 import pathlib
 
+import thir_files
 import verdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -48,11 +49,11 @@ def tests():
     placebo, ozone, records, hirs = load("test3_placebo.json"), load("test4_ozone.json"), load("test5_records.json"), load("test2_hirs.json")
     out = {}
     b = wind["best"]
-    key = f"air from {b['release_km']:g} km ends {b['miss_km']:.0f} km ({b['sigma']:.2f} sigma) from the cloud"
+    key = f"of the heights from 8 to 11 km, {b['release_km']:g} km fits best: its air ends {b['miss_km']:.0f} km ({b['sigma']:.1f} sigma) from the cloud"
     if not wind["wind_fits"]:
         out[1] = dict(result="FAIL", key=key, file="results/test1_wind.json")
     elif moist is None:
-        out[1] = dict(result="UNCLEAR", key=key + "; the moisture half has no data yet", file="results/test1_wind.json", waiting=True)
+        out[1] = dict(result="UNCLEAR", key=key + "; no data yet on the moisture", file="results/test1_wind.json", waiting=True)
     else:
         out[1] = dict(result="PASS" if moist["result"] == "dry" else "UNCLEAR", key=f"{key}; at most {max([moist['rh_max_at_cloud']] + moist['along_path']):.0f} % humidity over ice, limit {moist['threshold']:.0f} %",
                       file="results/test1_wind.json, results/test1_moisture.json")
@@ -64,16 +65,19 @@ def tests():
         last = max(t["passes"], key=lambda p: p["pass_time"]) if t["passes"] else None
         r = t["result"]
         key = "no image" if last is None else f"{100 * last['visible']:.0f} % of the search area seen at {last['pass_time']} UTC, {sum(len(p['groups']) for p in t['passes'])} cold patches"
+        written = None
         file = "results/test2_orbits.json" if orbit else "results/test2_version7.json" if seven else "results/test2_before.json"
         if hirs and not orbit and last["visible"] < 0.80:   # AVHRR shows too little: the worse of the two instruments counts (Addendum 3), HIRS with the corrected limit
             h = hirs["result_corrected"]
             r = "FAIL" if "FAIL" in (r, h) else "PASS" if "PASS" in (r, h) else r
             file += ", results/test2_hirs.json"
             if hirs["result_as_written"] != h:
-                key += f"; with the rule for a second instrument exactly as first written: {hirs['result_as_written']}"
-        out[2] = dict(result=r, key=key, file=file)
+                key += "; a second instrument could not decide"
+                written = hirs["result_as_written"]
+        out[2] = dict(result=r, key=key, file=file, **(dict(as_first_written=written) if written else {}))
     if placebo is None:
-        out[3] = dict(result="NO DATA", key="153 image files behind a free NASA login have not been fetched yet", file="", waiting=True)
+        n, _, _, unseen = thir_files.counts()
+        out[3] = dict(result="NO DATA", key=f"needs {n} image files that NASA gives out after a free login; {unseen} of them have never been opened", file="data/manifest/thir_files.tsv", waiting=True)
     else:
         p = placebo["primary"]
         out[3] = dict(result=placebo["result"], key=f"{p['hits']} hits in {p['trials']} trials, {100 * p['rate']:.1f} % (95 % limit {100 * p['upper95']:.1f} %)", file="results/test3_placebo.json")
@@ -240,9 +244,9 @@ def main():
     names = {1: "Air: wind and moisture", 2: "Image before the test (NOAA-6)", 3: "How often nature fools us", 4: "Ozone downwind", 5: "Records of the time"}
     with open(RES / "scorecard.csv", "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["test", "name", "result", "key number", "file"])
+        w.writerow(["test", "name", "result", "result with the rule exactly as first written, if it differs", "key number", "file"])
         for k in range(1, 6):
-            w.writerow([k, names[k], res[k]["result"], res[k]["key"], res[k]["file"]])
+            w.writerow([k, names[k], res[k]["result"], res[k].get("as_first_written", ""), res[k]["key"], res[k]["file"]])
     print(open(RES / "scorecard.csv").read())
     print(json.dumps({k: v for k, v in out.items() if k != "tests"}, indent=1))
 
