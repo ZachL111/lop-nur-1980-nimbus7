@@ -7,7 +7,7 @@ Everything that the one-command build needs is in this folder. The larger origin
 | `raw/` | The two Nimbus 7 THIR orbit files of 16 October 1980 around the time of the test, unchanged and set to read-only. `raw/other_days/` holds the 500 scan lines around Lop Nur from six more files, `raw/lookalike/` the 500 scan lines around a natural cloud of 28 October 1979 from two |
 | `derived/` | Small files cut from the originals by the scripts named below |
 | `records/` | Facts taken from documents, with the source of each: records of the test, places of other air bursts, the list of literature searches |
-| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit |
+| `manifest/` | `downloads.tsv` lists every original file: address, size, SHA-256, time it was saved. `opened.csv` says when the data of each test were first opened, `github_pushes.csv` when GitHub received each commit, `extracts_checked.csv` compares the small files with the originals |
 | `external/` | Not in the repository. The download scripts put the originals here |
 | `SHA256SUMS` | Checksums of every file in this folder. `python tools/manifest.py --check` compares them |
 
@@ -29,6 +29,8 @@ The two files in `raw/` were downloaded by the author in December 2026 with a fr
 The 155 files of Test 3 were downloaded by the author on 24 December 2026. They hold 690 MB and stay outside the repository. `manifest/downloads.tsv` lists each with its checksum, which agrees with the one that the download program computed. `code/placebo.py passes` puts them on the grids in `derived/passes/` and lists the cold patches in `derived/patches.csv`. Five of the files have a gap over the whole region. A sixth is the pass just before ours on 16 October 1980, which has a gap there as well. So 149 passes remain. 137 of them could be fitted to the terrain on their own, the other 12 use the middle value of all.
 
 The pictures of the other days (figure 2) come from six more THIR files that the author had downloaded for an earlier search. The 500 scan lines around Lop Nur were cut out of them unchanged. The two parts in `raw/lookalike/` (figure 5) were cut in the same way by `code/lookalikes.py cut`. `manifest/thir_other_days.csv` gives the names, sizes and checksums of the whole files and of the parts. `code/other_days.py` makes the grids and the results.
+
+`python tools/check_extracts.py` compares the small files from THIR, ERA5, NOAA-6 and TOMS with the originals, value by value. It shares no code with the programs that made them. All 41 comparisons are good, the result is in `manifest/extracts_checked.csv`. The ground heights and the tables of the balloons are not in this check.
 
 ## Terms and credits
 

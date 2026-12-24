@@ -1,0 +1,42 @@
+file,original,values_compared,largest_difference,allowed_by_rounding,unit,result
+raw/Nimbus7-THIRCLDT_1980m1016t034632_o09991_DR6306.TAP,Nimbus7-THIRCLDT_1980m1016t034632_o09991_DR6306.TAP,2398372,0,0,bytes,good
+raw/Nimbus7-THIRCLDT_1980m1016t053044_o09992_DR6306.TAP,Nimbus7-THIRCLDT_1980m1016t053044_o09992_DR6306.TAP,4536452,0,0,bytes,good
+raw/lookalike/Nimbus7-THIRCLDT_orbit05099_excerpt.TAP,Nimbus7-THIRCLDT_1979m1028t033642_o05099_DS6290.TAP,51,0,0,records,good
+raw/lookalike/Nimbus7-THIRCLDT_orbit05100_excerpt.TAP,Nimbus7-THIRCLDT_1979m1028t052054_o05100_DS6290.TAP,51,0,0,records,good
+raw/other_days/Nimbus7-THIRCLDT_orbit09963_excerpt.TAP,Nimbus7-THIRCLDT_1980m1014t030856_o09963_DS6292.TAP,51,0,0,records,good
+raw/other_days/Nimbus7-THIRCLDT_orbit09964_excerpt.TAP,Nimbus7-THIRCLDT_1980m1014t045308_o09964_DS6292.TAP,50,0,0,records,good
+raw/other_days/Nimbus7-THIRCLDT_orbit09977_excerpt.TAP,Nimbus7-THIRCLDT_1980m1015t032744_o09977_DR6306.TAP,50,0,0,records,good
+raw/other_days/Nimbus7-THIRCLDT_orbit09978_excerpt.TAP,Nimbus7-THIRCLDT_1980m1015t051156_o09978_DR6306.TAP,50,0,0,records,good
+raw/other_days/Nimbus7-THIRCLDT_orbit10005_excerpt.TAP,Nimbus7-THIRCLDT_1980m1017t040519_o10005_DR6308.TAP,50,0,0,records,good
+raw/other_days/Nimbus7-THIRCLDT_orbit10006_excerpt.TAP,Nimbus7-THIRCLDT_1980m1017t054931_o10006_DR6308.TAP,50,0,0,records,good
+"derived/air_19801016.npz, u",ERA5 fields of the same hours,1474200,0.00500183,0.00501,m/s,good
+"derived/air_19801016.npz, v",ERA5 fields of the same hours,1474200,0.00500061,0.00501,m/s,good
+"derived/air_19801016.npz, w",ERA5 fields of the same hours,1474200,0.000500038,0.000501,Pa/s,good
+"derived/air_19801016.npz, t",ERA5 fields of the same hours,1474200,0.0100098,0.01002,K,good
+"derived/air_19801016.npz, z",ERA5 fields of the same hours,1474200,49.0455,49.1313,m2/s2,good
+"derived/air_downwind.npz, u",ERA5 fields of the same hours,395928,0.00500183,0.00501,m/s,good
+"derived/air_downwind.npz, v",ERA5 fields of the same hours,395928,0.00500122,0.00501,m/s,good
+"derived/air_downwind.npz, w",ERA5 fields of the same hours,395928,0.0005,0.000501,Pa/s,good
+"derived/air_downwind.npz, t",ERA5 fields of the same hours,395928,0.0100098,0.01002,K,good
+"derived/air_downwind.npz, z",ERA5 fields of the same hours,395928,49.0455,49.1313,m2/s2,good
+"derived/noaa6_19801016_des.npz, t",patmosx_v05r03_NOAA-06_des_d19801016_c20140329.nc,155897,0.00501113,0.00515,K,good
+"derived/noaa6_19801016_des.npz, clear",patmosx_v05r03_NOAA-06_des_d19801016_c20140329.nc,155897,0.00501113,0.00515,K,good
+"derived/noaa6_19801016_des.npz, vza",patmosx_v05r03_NOAA-06_des_d19801016_c20140329.nc,155897,0.00496078,0.00515,degrees,good
+"derived/noaa6_19801016_des.npz, hour",patmosx_v05r03_NOAA-06_des_d19801016_c20140329.nc,155897,0.000199969,0.000206,h,good
+"derived/noaa6_19801016_asc.npz, t",patmosx_v05r03_NOAA-06_asc_d19801016_c20140329.nc,156000,0.00501113,0.00515,K,good
+"derived/noaa6_19801016_asc.npz, clear",patmosx_v05r03_NOAA-06_asc_d19801016_c20140329.nc,156000,0.00501113,0.00515,K,good
+"derived/noaa6_19801016_asc.npz, vza",patmosx_v05r03_NOAA-06_asc_d19801016_c20140329.nc,156000,0.00496078,0.00515,degrees,good
+"derived/noaa6_19801016_asc.npz, hour",patmosx_v05r03_NOAA-06_asc_d19801016_c20140329.nc,156000,0.000199878,0.000206,h,good
+"derived/noaa6_v7_19801016.npz, t",patmosx_v07r00_NOAA-06_des_d19801016_c20260902.nc,155590,5.68434e-14,0.00515,K,good
+"derived/noaa6_v7_19801016.npz, clear",patmosx_v07r00_NOAA-06_des_d19801016_c20260902.nc,155590,5.68434e-14,0.00515,K,good
+"derived/noaa6_v7_19801016.npz, vza",patmosx_v07r00_NOAA-06_des_d19801016_c20260902.nc,155590,0.005,0.00515,degrees,good
+"derived/noaa6_v7_19801016.npz, hour",patmosx_v07r00_NOAA-06_des_d19801016_c20260902.nc,155590,0.0002,0.000206,h,good
+"derived/noaa6_hirs_19801016.npz, t_0",NSS.HIRX.NA.D80290.S0036.E0229.B0677173.GC.gz,3248,1.52561e-05,0.0001,K,good
+"derived/noaa6_hirs_19801016.npz, places_0",NSS.HIRX.NA.D80290.S0036.E0229.B0677173.GC.gz,6496,0,1e-05,degrees,good
+"derived/noaa6_hirs_19801016.npz, hour_0",NSS.HIRX.NA.D80290.S0036.E0229.B0677173.GC.gz,58,2.22045e-16,1e-05,h,good
+"derived/noaa6_hirs_19801016.npz, t_1",NSS.HIRX.NA.D80290.S0225.E0411.B0677374.GC.gz,3696,1.52459e-05,0.0001,K,good
+"derived/noaa6_hirs_19801016.npz, places_1",NSS.HIRX.NA.D80290.S0225.E0411.B0677374.GC.gz,7392,0,1e-05,degrees,good
+"derived/noaa6_hirs_19801016.npz, hour_1",NSS.HIRX.NA.D80290.S0225.E0411.B0677374.GC.gz,66,4.44089e-16,1e-05,h,good
+"derived/toms_october_1980.npz, ozone",31 daily maps,124000,0,0,values that differ,good
+"derived/toms_october_1980.npz, reflectivity",31 daily maps,124000,0,0,values that differ,good
+"derived/toms_october_1980.npz, aerosol",31 daily maps,124000,0,0,values that differ,good

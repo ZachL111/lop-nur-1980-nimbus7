@@ -67,7 +67,7 @@ paper,"two wrong positions, a wrong temperature",1,this text: the section “Wha
 paper,a seam between two passes that we overlooked,1,DECISIONS.md: The daily file joins two passes and the program counted all of it as one
 paper,The comparison also showed two things that we had overlooked,1,this text: the damaged file and the smoothing in the next sentences
 paper,Nine separate sessions of Claude checked the work,1,REVIEW.md: Nine sessions of Claude that had not seen the work checked it
-paper,Three did a part of it again with their own programs,1,"REVIEW.md: One analysed the raw file again, two reviewed the finished repository"
+paper,Three did a part of it again without our programs,1,"REVIEW.md: One analysed the raw file again, two reviewed the finished repository"
 paper,The other six were told to find what is wrong,1,REVIEW.md: and the two last ones were told to find what is wrong with the new results and the new text
 paper,The ERA5 wind links the two places to within,1,this text: the places of the two sightings in the sentence before
 paper,"%, and the two worst together to",1,other numbers: two_at_once in results/verdict.json

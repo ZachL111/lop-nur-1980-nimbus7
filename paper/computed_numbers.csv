@@ -112,7 +112,9 @@ paper,humidity_check/other_ways_that_call_the_air_moist,, how fragile the word d
 paper,humidity_check/other_ways,, of {} other ways to set the rule would 
 paper,humidity_check/satellite/times_as_moist,," µm, points to air {} times as moist as in ERA"
 paper,humidity_check/satellite/times_as_moist_low,,", with an uncertainty from {} to "
-paper,humidity_check/satellite/times_as_moist_high,, to {}. That cannot tell on which side 
+paper,humidity_check/satellite/times_as_moist_high,, to {}. If ERA
+paper,humidity_check/satellite/chance_moist_whole_column,scale 100," than as dry, with a chance of {} to "
+paper,humidity_check/satellite/chance_moist,scale 100, to {} %. So the satellite cannot 
 paper,check_balloons/humidity/highest_of_16_october,, around Lop Nur reported at most {} % at these heights on that day. 
 paper,verdict/reported_only/air_moist_after_all/central,scale 100," as moist, the probability is {} ("
 paper,verdict/reported_only/air_moist_after_all/least,scale 100," ({}) %, see @tab-odds. One detail of "
@@ -148,7 +150,7 @@ paper,test3_placebo/primary/rate,scale 100," times (@fig-placebo). That is {} %,
 paper,test3_placebo/primary/upper95,scale 100," %, with an upper limit of {} % at "
 paper,lookalikes/deep_hits/0/depth_k,," surroundings, and two are, by {} and "
 paper,lookalikes/deep_hits/1/depth_k,, and {} K. So the result is unclear. A 
-paper,recount/primary/hits,, without our numbers. It finds {} hits in 
+paper,recount/primary/hits,, programs and numbers. It finds {} hits in 
 paper,recount/primary/trials,," hits in {} imagined tests, or "
 paper,recount/primary/rate,scale 100," imagined tests, or {} %, with a limit of "
 paper,recount/primary/upper95,scale 100," %, with a limit of {} %. With "
@@ -170,13 +172,13 @@ paper,test3_placebo/primary/hits,,. We looked at all {} hits. Most are small or 
 paper,lookalikes/hits_below_50k,, hits. Most are small or faint: {} of them are less than 
 paper,lookalikes/deep_hits/1/area_km2,, of the two deep ones covers only {} km². But the other is the best 
 paper,lookalikes/twin_km_from_ground_zero,digits -1," over the western Taklamakan, {} km west of ground zero. Nimbus "
-paper,lookalikes/twin/0/clock,," saw it twice, at {} UTC under the same slanted view "
+paper,lookalikes/twin/0/clock,," saw it twice, at {} UTC under almost the same "
 paper,lookalikes/twin/1/clock,, slanted view as our cloud and at {} more from above. The ERA
 paper,lookalikes/twin_carried_by_the_wind/miss_km,, links the two places to within {} km. It was 
 paper,lookalikes/twin/1/depth_k,, km. It was {} K colder than the desert and 
 paper,lookalikes/twin/1/area_km2,, than the desert and covered {} km². So nobody can tell from its 
-paper,lookalikes/twin/1/era5_humidity,, has {} % humidity over ice and a cloud 
-paper,lookalikes/twin/1/era5_cloud_cover,scale 100," over ice and a cloud cover of {} % in the same layer, at our "
+paper,lookalikes/twin/1/era5_humidity,, has up to {} % humidity over ice and up to 
+paper,lookalikes/twin/1/era5_cloud_cover,scale 100," % humidity over ice and up to {} % cloud cover in the same layer, "
 paper,test1_moisture/rh_max_at_cloud,," in the same layer, at our cloud {} % and "
 paper,test1_moisture/era5_cloud_fraction,scale 100, % and {} %. Some more points: - Depth. 
 paper,lookalikes/strict_natural_patches,, its surroundings than all {} strictly isolated natural 
