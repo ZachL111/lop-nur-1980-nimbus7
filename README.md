@@ -34,14 +34,18 @@ fixed their rules, each time before we opened new data.
 
 These points weaken the claim or leave it open:
 
-- A natural cloud of 28 October 1979 looks much like ours, so its look alone cannot tell what our cloud is. A
-  weaker natural cloud passed nearly the same place on the day before the test.
-- How often a test cloud can still be seen after two hours has never been measured. We suppose three cases in
-  ten, and with one in ten the evidence is about four times weaker. Three other points could cost as much. We
-  looked at images of four Chinese tests, and only this one showed a clear candidate. The air may have been
-  moist after all. And with a looser definition of an isolated cloud there are more natural ones. With any one
-  of these four the claim is still supported. With two of them the question is undetermined, and with the least
-  favourable values of all a natural cloud is the likelier explanation.
+- A natural cloud of 28 October 1979 looks much like ours, so its look alone cannot tell what our cloud is.
+  Weaker natural clouds stood near the same place on 1, 7 and 15 October 1980.
+- How often a test cloud can still be seen after two hours has never been measured. In 1970 an instrument like
+  ours on Nimbus 4 [probably saw](https://ntrs.nasa.gov/citations/19760003846) the cloud of a French test
+  after three hours, but one case gives no rate. We suppose three cases in ten, and with one in ten the
+  evidence is about four times weaker. Three other points could cost as much. We looked at images of four
+  Chinese tests, and only this one showed a clear candidate. The air may have been moist after all. And with a
+  looser definition of an isolated cloud there are more natural ones. With any one of these four the claim is
+  still supported. With two of them the question is undetermined, and with the least favourable values of all
+  a natural cloud is the likelier explanation.
+- A faint cool strip runs from the cloud over ground zero and beyond it, against the wind. Its far end is not
+  there on 14 and 17 October. The thin end of a natural cloud could look like this.
 - The rule for a second instrument was faulty and counted warm desert as cloud. This left the question
   undetermined until the original recording of the earlier image came.
 - The satellite that took the earlier image had passed once before, at 01:17. Of the area that matters in that
@@ -109,8 +113,8 @@ limitations.
 
 Zachary J. Lewis is the sole author. The author credits **Claude Opus 5.6** (Anthropic) as AI research
 assistant. AI tools found the cloud, wrote the rules and the programs, ran the tests and prepared the
-manuscript under the author's direction. Separate AI sessions repeated four parts of the work and looked for
-errors in an earlier version of the text.
+manuscript under the author's direction. Separate AI sessions repeated parts of the work and looked for
+errors. The last one checked nearly the present text.
 
 The code and the text are under the [MIT License](LICENSE). The data keep the terms of their sources, see
 [data/README.md](data/README.md).

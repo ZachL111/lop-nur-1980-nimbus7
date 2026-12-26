@@ -2,10 +2,10 @@ Sections 1 and 2: searches, and the records of the explosion
   [PASS] searches for an earlier report: 316
   [PASS] most of them in English: yes
   [PASS] time and place of the explosion: 04:30:29.67 40.7190 89.6510
-  [PASS] place of the International Seismological Centre, nearest other air burst, their number: 71.9 northeast 56.0 6
+  [PASS] place of the International Seismological Centre: 71.9 northeast
   [PASS] main cloud by UPI, feet and km: 30,000.0 40,000.0 9.14 12.19
   [PASS] the same in Table 1: 9.14 12.19
-  [PASS] highest and lowest aircraft samples over America, km: 19.20 11.28
+  [PASS] highest aircraft samples over America, km: 19.20
 Section 3.1: place, temperature and height of the cloud
   [PASS] time of the image: 06:34
   [PASS] hours and minutes after the explosion: 2 3.8
@@ -44,7 +44,8 @@ Section 5.1: the wind (Test 1)
   [PASS] best height from 8 to 11 km, its distance and errors: 11.0 34.4 1.546
   [PASS] the same in Table 1: 11.0 34.4
   [PASS] errors for 10.5 and 9.5 km: 2.13 3.054
-  [PASS] heights above 11 km that fit, the best one: 11.50 12.50 14.50 18.0 17.50 0.32
+  [PASS] heights above 11 km that fit: 11.50 12.50 14.50 18.0
+  [PASS] best height of all, and its errors: 17.50 0.32
   [PASS] the points of Figure 2b: yes
   [PASS] the ellipse of Figure 2b, km: 45.20 43.40
 Section 5.1: the humidity (Test 1)
@@ -56,6 +57,11 @@ Section 5.1: the humidity (Test 1)
   [PASS] natural clouds in drier air, deep ones among them, all deep ones: 66 10 81
 Section 5.1: the strip beyond ground zero (Test 1)
   [PASS] strip against its sides, K: 1.60
+  [PASS] it is there from the cloud to 40 km beyond ground zero, but not farther: yes
+  [PASS] its far end on 14 and 17 October, K: yes
+  [PASS] its near part, 10 to 50 km from ground zero, on the 16th and on the 14th and 17th, K: 2.98 1.06 2.54
+  [PASS] other clear images that show one as strong, and their number: 2 83
+  [PASS] both seen at least as much from the side: yes
   [PASS] low debris that the wind of ERA5 brings there, parts of 1,000: 93.2
   [PASS] factor by the rule: 0.60
 Section 5.2: images before the explosion (Test 2)
@@ -78,14 +84,16 @@ Section 5.2: the sounder HIRS (Test 2)
   [PASS] result with this limit in both passes: yes
   [PASS] result of the first pass as written: yes
 Section 5.2: how often a natural cloud passes this test
-  [PASS] natural clouds, hours between the images, clouds that pass, the strictly isolated ones: 120 1.72 29 5 16
-  [PASS] in 100 for the hours of the real test, with ranges: 43.9 31.2 55.4 3.60 54.3 14.3 80.1
+  [PASS] natural clouds, hours between the images, clouds that pass: 120 1.72 29
+  [PASS] in 100 for the hours of the real test, with range: 43.9 31.2 55.4 3.60
+  [PASS] the same for the strictly isolated ones: 16 5 54.3 14.3 80.1
 Section 5.3: natural clouds (Test 3)
   [PASS] imagined tests and hits: 16 1,604
   [PASS] the same, with hits in 100 and upper limit: 1,604 16 1.0 1.79
   [PASS] the same in Table 1: 16 1,604 2
   [PASS] deep hits, K: 69.6 67.0
   [PASS] they came at one place in different years: yes
+  [PASS] natural patches of 60 K or more, those within 100 km of this place, their days: 33 5 5
   [PASS] places besides ground zero: 20
   Table 2: imagined tests, hits, deep hits, hits in 100, upper limit
   [PASS] The rule: 1,604 16 2 1.00 1.79
@@ -94,7 +102,7 @@ Section 5.3: natural clouds (Test 3)
   [PASS] Seen more than 60 degrees from the vertical: 398 5 0 1.26
   [PASS] Tests at ground zero itself: 103 0 0 0.00
   [PASS] TIROS-N 1979 and NOAA-7 1981, afternoon: 678 8 1 1.18 2.68
-  [PASS] NOAA-6 1980, morning and evening, cooler ground: 722 2 0 0.28
+  [PASS] NOAA-6 in October 1980, hits, imagined tests, deep hits: 2 722 0
   [PASS] other satellites in Table 1: 8 678 1
   [PASS] Separate session: 1,549 13 3 0.84
   [PASS] its other ways to count, lowest and highest rate in 100, ways without a deep hit: 12 0.58 1.03 2
@@ -106,12 +114,15 @@ Section 5.3: natural clouds (Test 3)
   [PASS] the look-alike, first pass: 04:41 51.9 13,700
   [PASS] second pass: 06:24 69.6 10,200
   [PASS] its distance from ground zero, km: 891.2
-  [PASS] humidity and cloud cover in ERA5 at our cloud, highest at the look-alike: 0.5950 0.008 1.128 0.859
+  [PASS] humidity in ERA5 at our cloud, highest at the look-alike: 0.5950 1.128
+  [PASS] cloud cover in ERA5 at both: 0.008 0.859
   [PASS] our own scene, clear parts of 100: 80.10
-  [PASS] the scene of the day before, clear parts of 100: 37.4
+  [PASS] natural clouds of October 1980 in the area of a test at ground zero, contrast and day of the first: 2 61.54 7
+  [PASS] clear parts of 100 of both scenes: 58.7 37.4
+  [PASS] the first with loose isolation: yes
 Section 5.4: ozone (Test 4)
   [PASS] the largest signal to be expected, in Dobson units: 1.14
-  [PASS] difference on 17 October, change from day to day, ratio: 9.72 6.46 1.40
+  [PASS] difference on 17 October, on other days, their scatter, ratio: 9.72 0.68 6.46 1.40
   [PASS] the same in Table 1: 9.72 6.46
 Section 6: the verdict
   [PASS] our cloud lies in the predicted area: yes
@@ -128,12 +139,20 @@ Section 6: the verdict
   [PASS] verdict without the image, and without the humidity: yes
   [PASS] verdict with HIRS as written: a natural cloud is likelier: yes
   [PASS] verdict with the corrected limit: supported
+  [PASS] verdict if HIRS still counted: undetermined
   [PASS] verdict if a similar cloud had been there: undetermined
 Sections 7 and 8: other clouds in the image, and the air
   [PASS] next spots of 285 K or less, km: 153.3
   [PASS] next cloud of 270 K or less, km and direction: 317.4 south
   [PASS] next cloud as cold as ours, km and direction: 564.0 east-southeast
-  [PASS] humidity at the look-alike and at the cloud of the day before is above the limit: yes
+  [PASS] days in October 1980 with natural clouds within 100 km of the place of ours: 1 7 15
+  [PASS] days in October 1980 with natural clouds within 100 km of the place of ours: 1 7 15
+  [PASS] the first one: isolation, contrast, km from the place of ours: strict 54.3 36.3
+  [PASS] the second one: loose 61.54 67.0
+  [PASS] it lies in the area of a test at ground zero: yes
+  [PASS] the third one is that of Section 3.2: yes
+  [PASS] humidity at the look-alike and these three is above the limit, on 1 October by less than 0.05: yes
+  [PASS] their coldest cells and that of our cloud, K: 259.0 250.3 267.47 229.453
   [PASS] scan lines and samples of the cloud: 8 23
   [PASS] the second channel shows it too: yes
   [PASS] air from 12 to 18 km, coldest and warmest: 210.4 217.4
@@ -156,9 +175,11 @@ README.md
 Details in data/README.md
   [PASS] every file is described, with the right number of rows: yes
   [PASS] place of Los Alamos, km from Gupta's: 9.3
+  [PASS] place of the International Seismological Centre, nearest other air burst, their number: 56.0 6
   [PASS] times in the records: yes
   [PASS] the soldier's time, minutes too early: 30.49
   [PASS] samples over America, km: 11.28 13.11 19.20
+  [PASS] lowest of them, km: 11.28
   [PASS] all corrections, km east and north: 42.7 8.2
   [PASS] other choices in the fit, km: 6.7
   [PASS] height where the air has 225.6 K, km: 9.40
@@ -169,7 +190,12 @@ Details in data/README.md
   [PASS] direction from the place of the air from 8 km to that from 12 km: 100.2
   [PASS] balloon winds, and their difference from ERA5 to the east and north in m/s: yes
   [PASS] natural clouds where ERA5 has as little cloud as at ours: 110 484
+  [PASS] one of them is the first of those near the place of ours: yes
   [PASS] the lowest air: 30.0 west-northwest
+  [PASS] the place of the far end of the strip in other clear images: number, K warmer than its sides, scatter: 83 1.16 1.28
+  [PASS] images that show one as strong, those seen at a slant: 2 21
+  [PASS] samples of the strip in these: 1.0 3.0
+  [PASS] both are among these: yes
   [PASS] samples of the recording in the area: 1,628
   [PASS] samples around the later place, coldest and warmest: 44 284.48 289.2
   [PASS] all paths clear for 7 to 12 and for 5 to 18 km: yes
@@ -186,8 +212,11 @@ Details in data/README.md
   [PASS] days with hits, hits below 50 K: 15 11
   [PASS] the deep hit of 1981, square km: 1,000
   [PASS] between the two deep hits, km: 22.4
+  [PASS] natural clouds within 100 km of the place of ours in October 1980, km: 36.3 67.0 28.6
+  [PASS] the same in the other two Octobers, km, day, K: 59.0 30 43.8
+  [PASS] these clouds among the patches of Test 3: 4 796
   [PASS] the look-alike in the images here, square km and K: 13,500 52.20 10,400 69.64
-  [PASS] loosely isolated hits at ground zero: 4
+  [PASS] loosely isolated hits at ground zero, deep ones: 4 1 7
   [PASS] our own scene word by word: 81.3
   [PASS] hits and imagined tests by year: 8 558 5 566 3 480
   [PASS] in any sky: 17 2,268
@@ -201,4 +230,4 @@ Details in data/README.md
   [PASS] its inner part: 7,700
   [PASS] our cloud lies in the inner part: yes
 
-ALL 185 CHECKS PASSED
+ALL 214 CHECKS PASSED

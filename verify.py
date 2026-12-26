@@ -69,7 +69,7 @@ def plain(page):
 
 
 TEXT = {page: plain(page) for page in (PAPER, FRONT, NOTES)}
-WORDS = {"no": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+WORDS = {"no": 0, "none": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
          "half as much": 0.5, "nine tenths": 0.9, "one in five": 0.2}
 
 
@@ -399,20 +399,15 @@ def sections_1_and_2():
     ours = next(b for b in bursts if b["date"] == "1980-10-16")
     check("time and place of the explosion", (ours["time_utc"], float(ours["lat"]), float(ours["lon"])),
           "of Gupta, [04:30:29.67] at [40.719] N, [89.651] E")
-    isc = [float(record("ISC")[k]) for k in ("lat", "lon")]
-    km, to = distance(*ZERO, *isc)
-    others = [distance(*isc, float(b["lat"]), float(b["lon"]))[0] for b in bursts if b is not ours]
-    check("place of the International Seismological Centre, nearest other air burst, their number",
-          (km, compass(to), min(others), len(others)),
-          "has it [72] km farther [northeast], at least [56] km from the [6] other air bursts")
+    km, to = distance(*ZERO, *(float(record("ISC")[k]) for k in ("lat", "lon")))
+    check("place of the International Seismological Centre", (km, compass(to)), "has it [72] km farther [northeast]")
     low, high = (float(record("UPI, Washington")[k]) for k in ("lowest_km", "highest_km"))
     check("main cloud by UPI, feet and km", (low / 0.0003048, high / 0.0003048, low, high),
           "at [30,000] to [40,000] feet, or [9.1] to [12.2] km")
     check("the same in Table 1", (low, high), "main cloud at [9.1] to [12.2] km in one story")
     outcome["5. Records of the time"] = "passed" if low <= 12 and high >= 8 else "failed"
-    check("highest and lowest aircraft samples over America, km",
-          (float(record("Leifer")["highest_km"]), float(record("Roberts")["lowest_km"])),
-          "up to [19.2] km, with no samples below [11.3] km there")
+    check("highest aircraft samples over America, km", float(record("Leifer")["highest_km"]),
+          "Aircraft later met fresh debris over America up to [19.2] km")
 
 
 def find_the_cloud(images):
@@ -535,8 +530,10 @@ def test_1_wind(cloud, air):
           "just misses, at [2.1], and air from 9.5 km clearly, at [3.1]")
     fits = [h for h in km if h > 11 and off[at[h]] <= 2]
     k = next(k for k in range(len(fits)) if fits[k + 1] - fits[k] > 0.6)
-    check("heights above 11 km that fit, the best one", (fits[0], fits[k], fits[k + 1], fits[-1], km[off.argmin()], off.min()),
-          "air from [11.5] to [12.5] and from [14.5] to [18] km fits, best from [17.5] km, at [0.3]")
+    check("heights above 11 km that fit", (fits[0], fits[k], fits[k + 1], fits[-1]),
+          "air from [11.5] to [12.5] and from [14.5] to [18] km fits as well")
+    check("best height of all, and its errors", (km[off.argmin()], off.min()),
+          "Of all heights [17.5] km fits best, at [0.3] expected errors", page=NOTES)
     drawn = table("drift_by_height.csv")
     wrong = lambda **columns: max(np.abs(column(drawn, name) - values).max() for name, values in columns.items())
     same = (wrong(start_km=km, distance_km=away, east_of_cloud_km=east, north_of_cloud_km=north) < 0.1
@@ -576,14 +573,40 @@ def humidity_at(clouds, day, contrast):
 
 def test_1_strip(cloud, air, images):
     print("Section 5.1: the strip beyond ground zero (Test 1)")
-    t, lat, lon = cloud.samples[:3]
-    ground = unpack(images, "1980-10-16_0634/ground_m_of_sample", 1)
     back = distance(*cloud.centre, *ZERO)[1]                                       # direction from the cloud to ground zero
-    d, to = distance(*ZERO, lat, lon)
-    along, across = d * np.cos(np.radians(to - back)), np.abs(d * np.sin(np.radians(to - back)))
-    level, part = t + SLOPE * (ground - 800), (along >= 20) & (along <= 40)
-    cooler = np.nanmean(level[part & (across > 28) & (across < 65)]) - np.nanmean(level[part & (across < 13)])
-    check("strip against its sides, K", cooler, "A faint strip, [1.6] K cooler than its sides")
+
+    def colder(samples, ground, first, last):
+        """How much colder than its sides the strip is, between two distances from ground zero on the side away from the cloud."""
+        t, lat, lon = samples[:3]
+        d, to = distance(*ZERO, lat, lon)
+        along, across = d * np.cos(np.radians(to - back)), np.abs(d * np.sin(np.radians(to - back)))
+        level, part = t + SLOPE * (ground - 800), (along >= first) & (along <= last)
+        return np.nanmean(level[part & (across > 28) & (across < 65)]) - np.nanmean(level[part & (across < 13)])
+
+    ours = [colder(cloud.samples, unpack(images, "1980-10-16_0634/ground_m_of_sample", 1), *part)
+            for part in ((20, 40), (-50, -10), (-10, 20), (40, 60))]
+    check("strip against its sides, K", ours[0], "A faint strip, [1.6] K cooler than its sides")
+    check("it is there from the cloud to 40 km beyond ground zero, but not farther", min(ours[:3]) > 1 > ours[3],
+          "runs from the cloud over ground zero and 20 to 40 km beyond it")
+    far_end, near = [], []
+    for name in ("1980-10-14_0414", "1980-10-14_0556", "1980-10-17_0509"):         # the ground here is that of the grid cell
+        samples = nimbus7(images, name)[0]
+        x, y = to_xy(*np.nan_to_num(samples[1:3]))
+        gx, gy, ground = (images[f"{name}/{k}"].astype(float) for k in ("x_km", "y_km", "ground_m"))
+        j, i = (np.clip(np.round((v - g[0]) / CELL), 0, len(g) - 1).astype(int) for v, g in ((y, gy), (x, gx)))
+        far_end.append(colder(samples, ground[j, i], 20, 40))
+        near.append(colder(samples, ground[j, i], -50, -10))
+    check("its far end on 14 and 17 October, K", max(far_end) < 0.5, "Its far end is not there on 14 and 17 October")
+    check("its near part, 10 to 50 km from ground zero, on the 16th and on the 14th and 17th, K", (ours[1], min(near), max(near)),
+          "is [3.0] K cooler than its sides on the 16th, but [1.1] to [2.5] K cooler on the 14th and 17th too", page=NOTES)
+    others = [r for r in table("strip_on_other_days.csv") if r["time_utc"][:10] != "1980-10-16"
+              and float(r["middle_k"]) - float(r["coldest_twentieth_k"]) < 8]
+    strong = [r for r in others if float(r["strip_colder_k"]) >= ours[0]]
+    check("other clear images that show one as strong, and their number", (len(strong), len(others)),
+          "only [2] of [83] other clear images show one as strong")
+    view = next(float(r["view_deg"]) for r in table("strip_on_other_days.csv") if r["time_utc"][:10] == "1980-10-16")
+    check("both seen at least as much from the side", all(float(r["view_deg"]) >= view for r in strong),
+          "both under a view as slanted as ours")
     # 20,000 pieces of low debris, from the ground (0.85 km) to 5 km, with the expected errors, as the slanted view shows them
     rng, low = np.random.default_rng(1105), 0.846
     h, levels = rng.uniform(low, 5, 20000), np.arange(low, 5.001, 0.1)
@@ -709,13 +732,13 @@ def test_2_sounder():
     check("limit for a cold patch as written, coldest and warmest view that counted as cloud",
           (limits["as_written", "02:57"], kelvin.min(), kelvin.max()),
           "its limit for a cold patch shrank to [0.5] K, and warm desert at [284] to [287] K counted as cloud")
-    check("result as written", results["as_written", "02:57"] == "failed", "As written it gave a fail")
+    check("result as written", results["as_written", "02:57"] == "failed", "As written the test failed")
     check("limit from the number written down beforehand, K", limits["corrected", "02:57"],
           "With the limit of [11] K that follows from a number written down beforehand")
     check("result with this limit in both passes", {results["corrected", t] for t in ("01:17", "02:57")} == {"unclear"},
-          "the test was unclear and the claim supported")
+          "it was unclear and the claim supported")
     check("result of the first pass as written", results["as_written", "01:17"] == "failed",
-          "by the rule as written HIRS fails in the first pass too")
+          "as written, HIRS fails in the first pass too")
 
 
 def natural_clouds_earlier(hours):
@@ -725,13 +748,13 @@ def natural_clouds_earlier(hours):
     strict, day = np.array([r["isolation"] == "strict" for r in q]), np.array([r["day"] for r in q])
     between = column(q, "minutes_before").mean() / 60
     after = lambda share: 100 * (1 - (1 - share) ** (hours / between))              # clouds come and go at a steady rate
-    check("natural clouds, hours between the images, clouds that pass, the strictly isolated ones",
-          (len(q), between, int(good.sum()), int(good[strict].sum()), int(strict.sum())),
-          "Of [120] natural clouds with an image from [1.7] hours earlier [29] pass it, and [5] of the [16] strictly isolated ones")
+    check("natural clouds, hours between the images, clouds that pass", (len(q), between, int(good.sum())),
+          "Of [120] natural clouds with an image from [1.7] hours earlier [29] pass it")
     both = [(after(good[m].mean()), *after(whole_days(day[m], good[m], [2.5, 97.5], 8))) for m in (strict | True, strict)]
-    check("in 100 for the hours of the real test, with ranges", (*both[0], hours, *both[1]),
-          "this makes [44] in 100 ([31] to [55]) for the [3.6] hours between the two images, "
-          "or [54] ([14] to [80]) for the strictly isolated ones")
+    check("in 100 for the hours of the real test, with range", (*both[0], hours),
+          "this makes [44] in 100 ([31] to [55]) for the [3.6] hours between the two images")
+    check("the same for the strictly isolated ones", (int(strict.sum()), int(good[strict].sum()), *both[1]),
+          "Of the [16] strictly isolated ones [5] pass. Over 3.6 hours this makes [54] in 100, with a range from [14] to [80]", page=NOTES)
     return 100 * good.mean(), 100 * whole_days(day, good, [2.5, 97.5], 8)
 
 
@@ -769,10 +792,19 @@ def test_3(cloud, clouds):
           "In [1,604] imagined tests there are [16] hits, or [1] in 100, with an upper limit of [1.8]")
     check("the same in Table 1", (main[1], main[0], main[2]), "[16] hits in [1,604], but [two] of them deep")
     check("deep hits, K", tuple(float(r["strict_k"]) for r in deep), "and two are, by [70] and [67] K")
+    patches, places = table("natural_patches.csv"), table("places.csv")
+    strict = column(patches, "ring_clear") >= STRICT
+    colder, ours = column(patches, "colder_k"), cloud.patch.depth
+    site = next(p for p in places if p["place"] == deep[0]["place"])
+    away = distance(float(site["lat"]), float(site["lon"]), column(patches, "lat"), column(patches, "lon"))[0]
+    near = [r["time_utc"][:10] for r, m in zip(patches, (colder >= DEEP) & (away <= 100)) if m]
     check("they came at one place in different years",
           len({r["place"] for r in deep}) == 1 and len({r["time_utc"][:4] for r in deep}) == 2,
           "Both deep hits came at one place in different years")
-    check("places besides ground zero", len(table("places.csv")) - 1, "at ground zero and at [20] other desert places")
+    check("natural patches of 60 K or more, those within 100 km of this place, their days",
+          (int((colder >= DEEP).sum()), len(near), len(set(near))),
+          "Of the [33] natural patches of 60 K or more, strict or loose, [five] stood within 100 km of it, on [five] days")
+    check("places besides ground zero", len(places) - 1, "at ground zero and at [20] other desert places")
 
     others = table("imagined_tests_other_satellites.csv")
     day2, depth2 = np.array([r["time_utc"][:10] for r in others]), column(others, "strict_k")
@@ -788,10 +820,12 @@ def test_3(cloud, clouds):
             ("Seen more than 60 degrees from the vertical", count(day, rule & (c("view_deg") > 60), strict_k)[:4],
              "[398] & [5] & [0] & [1.3] & --"),
             ("Tests at ground zero itself", count(day, rule & (c("place") == 0), strict_k)[:4], "[103] & [0] & [0] & [0.0] & --"),
-            ("TIROS-N 1979 and NOAA-7 1981, afternoon", afternoon, "[678] & [8] & [1] & [1.2] & [2.7]"),
-            ("NOAA-6 1980, morning and evening, cooler ground", count(day2, clear2 & noaa6, depth2)[:4],
-             "[722] & [2] & [0] & [0.3] & --")):
+            ("TIROS-N 1979 and NOAA-7 1981, afternoon", afternoon, "[678] & [8] & [1] & [1.2] & [2.7]")):
         check(label, row, f"{label} & {form}")
+    cooler = count(day2, clear2 & noaa6, depth2)
+    check("NOAA-6 in October 1980, hits, imagined tests, deep hits", (cooler[1], cooler[0], cooler[2]),
+          "NOAA-6 in October 1980, morning and evening, over cooler ground: [2] hits in [722] imagined tests, [none] of them deep",
+          page=NOTES)
     check("other satellites in Table 1", (afternoon[1], afternoon[0], afternoon[2]), "[8] hits in [678], [one] of them deep")
     recount = [r for r in table("recount.csv") if r["isolation"] == "strict"]
     n, hits, theirs = (int(recount[0][k]) for k in ("tests", "hits", "hits_from_60_k"))
@@ -801,9 +835,6 @@ def test_3(cloud, clouds):
           (len(rates), min(rates), max(rates), sum(r["hits_from_60_k"] == "0" for r in recount[1:])),
           "In [12] other ways to count the rate lay between [0.6] and [1.0] in 100, and [two] of them had no deep hit")
 
-    patches = table("natural_patches.csv")
-    strict = column(patches, "ring_clear") >= STRICT
-    colder, ours = column(patches, "colder_k"), cloud.patch.depth
     check("natural patches, strictly isolated ones", (len(patches), int(strict.sum())),
           "the [796] isolated natural patches of three Octobers stand out from their surroundings. "
           "Filled: the [109] strictly isolated ones")
@@ -812,7 +843,7 @@ def test_3(cloud, clouds):
     check("loosely isolated ones that stand out more", tuple(np.sort(colder[~strict & (colder > ours)])),
           "Three loosely isolated ones stand out more, by [75], [76] and [96] K")
     check("strictly isolated ones from 60 K", (int((colder[strict] >= DEEP).sum()), int(strict.sum())),
-          "only [6] of the [109] strictly isolated natural patches reach 60 K")
+          "Only [6] of the [109] strictly isolated natural patches reach 60 K", page=NOTES)
     check("our cloud in Figure 3", (cloud.patch.km2, ours), "coordinates {([6500],[72.9])}")
     twin = [r for r in patches if r["time_utc"][:10] == "1979-10-28" and r["isolation"] == "strict" and float(r["lon"]) < 85]
     says = [(clock(seconds(r["time_utc"][11:])), float(r["colder_k"]), int(r["area_km2"])) for r in twin]
@@ -822,15 +853,23 @@ def test_3(cloud, clouds):
     check("its distance from ground zero, km", distance(*ZERO, float(twin[1]["lat"]), float(twin[1]["lon"]))[0],
           "western Taklamakan, [890] km west of ground zero", within=5)
     here, there = table("humidity_at_the_cloud.csv")[0], [humidity_at(clouds, "1979-10-28", s[1]) for s in says]
-    check("humidity and cloud cover in ERA5 at our cloud, highest at the look-alike",
-          (float(here["humidity_over_ice"]), float(here["era5_cloud_cover"]), *np.max(there, 0)),
-          "at our cloud ERA5 has a humidity of [0.60] and a cloud cover of [0.01], at the look-alike up to [1.13] and [0.86]")
-    real, before = (next(r for r in every if r["time_utc"].startswith(t) and r["place"] == "0")
-                    for t in ("1980-10-16", "1980-10-15T06"))
+    check("humidity in ERA5 at our cloud, highest at the look-alike", (float(here["humidity_over_ice"]), np.max(there, 0)[0]),
+          "with a humidity of [0.60] against up to [1.13] at the look-alike")
+    check("cloud cover in ERA5 at both", (float(here["era5_cloud_cover"]), np.max(there, 0)[1]),
+          "ERA5 has a cloud cover of [0.01] at our cloud and up to [0.86] at the look-alike", page=NOTES)
+    at_zero = [r for r in every if r["place"] == "0" and r["time_utc"][:7] == "1980-10"]
+    real = next(r for r in at_zero if r["time_utc"][8:10] == "16")
     check("our own scene, clear parts of 100", 100 * float(real["clear"]),
           "Our own scene only just counts as clear, with [80.1] of 100 parts")
-    check("the scene of the day before, clear parts of 100", 100 * float(before["clear"]),
-          "it is only loosely isolated and only [37] of 100 parts of the area were clear")
+    inside = [r for r in at_zero if r is not real and float(r["loose_k"]) >= CORE]
+    check("natural clouds of October 1980 in the area of a test at ground zero, contrast and day of the first",
+          (len(inside), float(inside[0]["loose_k"]), int(inside[0]["time_utc"][8:10])),
+          "[Two] natural clouds of October 1980 lay where a test at ground zero two hours earlier would have had its cloud, "
+          "one of [62] K on the [7]th")
+    check("clear parts of 100 of both scenes",
+          tuple(100 * float(r["clear"]) for r in inside), "only [59] and [37] of 100 parts of the area were clear")
+    check("the first with loose isolation", float(inside[0]["clear_loose"]) >= 0.8 and float(inside[0]["loose_k"]) >= DEEP,
+          "With loose isolation the first is a deep hit")
     return SimpleNamespace(rate=main[3] / 100, limit=main[4] / 100, loose=[v / 100 for v in with_loose[3:]], every=every, tests=tests,
                            rule=rule, wide=loose, deep=deep, real=real, twin=twin, others=depth2[clear2 & ~noaa6])
 
@@ -860,9 +899,10 @@ def test_4():
     outcome["4. Ozone"] = "no result" if abs(a.difference - a.usual) < 3 * a.noise else "passed"
     check("the largest signal to be expected, in Dobson units", max(b.expected for b in both),
           "the signal could reach [1.1] Dobson units")
-    check("difference on 17 October, change from day to day, ratio", (a.difference, a.noise, (a.difference - a.usual) / a.noise),
-          "The measured difference is [9.7] units, but it changes by [6.5] from day to day, "
-          "so it stands out by only [1.4] times this noise")
+    check("difference on 17 October, on other days, their scatter, ratio",
+          (a.difference, a.usual, a.noise, (a.difference - a.usual) / a.noise),
+          "On the 17th the area had [9.7] units more ozone than its surroundings, against [0.7] on other days with a scatter "
+          "of [6.5]. It stands out by only [1.4] times the scatter")
     check("the same in Table 1", (a.difference, a.noise), "[9.7] units, with a noise of [6.5]")
     return both
 
@@ -912,16 +952,18 @@ def section_6(cloud, air, humidity, strip, natural):
           "with the two worst of the other choices")
     check("least favourable values with these two", weight(**loose, shares=4) < 1, "make a natural cloud the likelier explanation")
     check("so many times more natural clouds undo the verdict", central / supported,
-          "If natural clouds were [12] times as frequent on that day")
+          "If natural clouds were more than [12] times as frequent on that day")
     check("verdict without the image, and without the humidity",
           {verdict(weight(before=1)), verdict(weight(dry=1))} == {"supported"},
           "The verdict would be the same without the image before the explosion or without the humidity")
     check("verdict with HIRS as written: a natural cloud is likelier", weight(before=image["failed"], dry=1) < 1,
           "and a natural cloud was the likelier explanation")
     check("verdict with the corrected limit", verdict(weight(before=image["unclear"])),
-          "the test was unclear and the claim [supported]")
-    check("verdict if a similar cloud had been there", verdict(weight(before=image["failed"], dry=1), True),
-          "in its unseen part the verdict would be [undetermined] as well")
+          "it was unclear and the claim [supported]")
+    similar = verdict(weight(before=image["failed"], dry=1), True)
+    check("verdict if HIRS still counted", similar, "if that still counted, the verdict would be [undetermined]")
+    check("verdict if a similar cloud had been there", similar,
+          "It would also be [undetermined] with a cloud like ours in the unseen part of the first pass")
 
 
 def sections_7_and_8(cloud, air, images, eve, humidity, natural):
@@ -936,14 +978,37 @@ def sections_7_and_8(cloud, air, images, eve, humidity, natural):
         return km.flat[k], compass(to.flat[k])
 
     check("next spots of 285 K or less, km", next_cloud(285)[0], "The next colder spots lie about [150] km away", within=5)
-    check("next cloud of 270 K or less, km and direction", next_cloud(270),
-          "a large natural cloud begins [320] km to the [south]", within=5)
+    check("next cloud of 270 K or less, km and direction", next_cloud(270), "the next clouds begin [320] km to the [south]", within=5)
     check("next cloud as cold as ours, km and direction", next_cloud(cloud.coldest),
-          "and [560] km to the [east-southeast] it is as cold as ours", within=5)
-    wet = [humidity_at(humidity.clouds, "1979-10-28", float(r["colder_k"]))[0] for r in natural.twin]
-    check("humidity at the look-alike and at the cloud of the day before is above the limit",
-          min(*wet, humidity_at(humidity.clouds, "1980-10-15", eve.depth)[0]) >= humidity.limit,
-          "By ERA5 the air around both was moist")
+          "and one [560] km to the [east-southeast] is as cold as ours", within=5)
+    # natural clouds within 100 km of the place of ours, all with the slanted view corrected for a top at 9.5 km
+    away = distance(*cloud.patch.place, column(humidity.clouds, "lat"), column(humidity.clouds, "lon"))[0]
+    natural.near = sorted(((r, km) for r, km in zip(humidity.clouds, away) if km < 100), key=lambda q: q[0]["hour_utc"])
+    near = [(r, km) for r, km in natural.near if r["hour_utc"][:4] == "1980"]
+    found = [next(p for p in table("natural_patches.csv") if p["time_utc"][:10] == r["hour_utc"][:10]
+                  and abs(float(p["colder_k"]) - float(r["colder_k"])) < 0.06) for r, _ in near]
+    days = tuple(int(p["time_utc"][8:10]) for p in found)
+    for page in (PAPER, FRONT):
+        check("days in October 1980 with natural clouds within 100 km of the place of ours", days,
+              "stood near the same place on [1], [7] and [15] October 1980", page=page)
+    says = [(p["isolation"], float(p["colder_k"]), km) for p, (_, km) in zip(found, near)]
+    check("the first one: isolation, contrast, km from the place of ours", says[0],
+          "On 1 October a [strict]ly isolated one, [54] K colder than its surroundings, "
+          "stood [36] km from where ours was on the 16th")
+    check("the second one", says[1], "On 7 October a [loose]ly isolated one of [62] K stood [67] km from it")
+    check("it lies in the area of a test at ground zero",
+          any((r["orbit"], r["place"], r["loose_k"]) == (found[1]["orbit"], "0", found[1]["colder_k"]) for r in natural.every),
+          "stood 67 km from it, where a test cloud would have been")
+    check("the third one is that of Section 3.2", abs(near[2][1] - distance(*cloud.patch.place, *eve.place)[0]) < 1,
+          "The third is the cloud of the day before")
+    twin = [humidity_at(humidity.clouds, "1979-10-28", float(r["colder_k"]))[0] for r in natural.twin]
+    wet = [float(r["humidity_over_ice"]) for r, _ in near]
+    check("humidity at the look-alike and these three is above the limit, on 1 October by less than 0.05",
+          min(*twin, *wet) == wet[0] >= humidity.limit > wet[0] - 0.05,
+          "By our limit the air around all four was moist in ERA5, though on 1 October only just")
+    check("their coldest cells and that of our cloud, K",
+          (*(float(p["coldest_k"]) for p in found), np.nanmin(cloud.view.t[cloud.patch.cells])),
+          "The coldest cells of the three read [259], [250] and [267] K, that of ours [229.5] K")
     check("scan lines and samples of the cloud", (int(cloud.body.any(1).sum()), int(cloud.body.sum())),
           "the cloud spans [8] scan lines and [23] samples")
     vapour = unpack(images, "1980-10-16_0634/water_vapour_kelvin64", 64)
@@ -970,7 +1035,7 @@ def table_1():
     r = rows[5]
     check("hours between the rule for the original recording and its opening",
           (seconds(r["data_opened"]) - seconds(r["rules_on_github"])) / 3600,
-          "though [seven] hours before we opened the recording", within=0.5)
+          "we knew the result of HIRS, [seven] hours before we opened the recording", within=0.5)
     results = [outcome[names[k]] for k in (0, 1, 5, 6, 8, 9)]
     check("three tests are passed, one is not, one has no result",
           results == ["passed", "passed", "passed", "not passed", "no result", "passed"],
@@ -1002,6 +1067,10 @@ def details(cloud, air, images, eve, humidity, before, natural, ozone):
     record = lambda start: next(r for r in records if r["source"].startswith(start))
     alamos = [float(record("Carmichael")[k]) for k in ("lat", "lon")]
     note("place of Los Alamos, km from Gupta's", distance(*ZERO, *alamos)[0], "It has the explosion [9] km from Gupta's place")
+    isc, others = record("ISC"), [b for b in table("air_bursts.csv") if b["date"] != "1980-10-16"]
+    km = distance(float(isc["lat"]), float(isc["lon"]), column(others, "lat"), column(others, "lon"))[0]
+    note("place of the International Seismological Centre, nearest other air burst, their number", (km.min(), len(others)),
+         "lies at least [56] km from the [6] other air bursts in Gupta's list")
     late = {r["source"]: seconds(r["time_utc"]) - SHOT for r in records if r["time_utc"]}
     note("times in the records", all(abs(v) <= 30 for k, v in late.items() if not k.startswith("Wang")),
          "All records except the soldier's have the time of the explosion to within half a minute")
@@ -1009,6 +1078,8 @@ def details(cloud, air, images, eve, humidity, before, natural, ozone):
     samples = (("Roberts", "lowest_km"), ("Roberts", "highest_km"), ("Leifer", "highest_km"))
     note("samples over America, km", tuple(float(record(who)[k]) for who, k in samples),
          "was at [11.3] to [13.1] km, that over North America in April 1981 at up to [19.2] km")
+    note("lowest of them, km", min(float(record(who)["lowest_km"]) for who in ("Roberts", "Leifer", "Mason")),
+         "We found no samples over America from below [11.3] km")
 
     # the image
     places = [(r["version"], float(r["lat"]), float(r["lon"])) for r in table("cloud_places.csv")]
@@ -1048,10 +1119,26 @@ def details(cloud, air, images, eve, humidity, before, natural, ozone):
          "It differs from 93 balloon winds between 190 and 400 hPa by 2.1 m/s in each direction")
     cover = column(humidity.clouds, "era5_cloud_cover")
     note("natural clouds where ERA5 has as little cloud as at ours", (int((cover <= 0.008).sum()), len(cover)),
-         "but as little as that at [110] of the [484] natural clouds")
+         "But it has as little as at ours at [110] of the [484] natural clouds")
+    note("one of them is the first of those near the place of ours",
+         any(r["hour_utc"][:10] == "1980-10-01" and float(r["era5_cloud_cover"]) <= 0.008 for r, _ in natural.near),
+         "among them that of 1 October 1980 near the same place")
     lat, lon, _ = air.from_zero(np.array([0.9]), cloud.time, vertical=False)
     km, to = distance(*ZERO, lat[0], lon[0])
     note("the lowest air", (km, compass(to)), "the lowest air moves [30] km to the [west-northwest]")
+
+    strips = [r for r in table("strip_on_other_days.csv") if r["time_utc"][:10] != "1980-10-16"
+              and float(r["middle_k"]) - float(r["coldest_twentieth_k"]) < 8]
+    warmer, slanted = -column(strips, "strip_colder_k"), column(strips, "view_deg") > 60
+    note("the place of the far end of the strip in other clear images: number, K warmer than its sides, scatter",
+         (len(strips), warmer.mean(), warmer.std(ddof=1)),
+         "In the [83] other clear images this place is on average [1.2] K warmer than its sides, with a scatter of [1.3] K")
+    as_strong = warmer <= -1.59
+    note("images that show one as strong, those seen at a slant", (int(as_strong.sum()), int(slanted.sum())),
+         "The [2] images that show one as strong belong to the [21] seen more than 60 degrees from the vertical")
+    few = column(strips, "samples_in_strip")[slanted]
+    note("samples of the strip in these", (few.min(), few.max()), "where it holds only [1] to [3] samples, as in ours")
+    note("both are among these", bool(slanted[as_strong].all()), "belong to the 21 seen more than 60 degrees")
 
     # Test 2
     note("samples of the recording in the area", len(before.inside), "The area holds [1,628] samples of the original recording")
@@ -1111,7 +1198,17 @@ def details(cloud, air, images, eve, humidity, before, natural, ozone):
     note("the deep hit of 1981, square km", int(found[1]["area_km2"]),
          "The deep hit of 4 October 1981 covers only [1,000] square kilometres")
     note("between the two deep hits, km", distance(*(float(p[k]) for p in found for k in ("lat", "lon")))[0],
-         "The two deep hits lie [22] km apart")
+         "The two deep hits lie [22] km apart as the images show them")
+    note("natural clouds within 100 km of the place of ours in October 1980, km",
+         tuple(km for r, km in natural.near if r["hour_utc"][:4] == "1980"),
+         "[36] km away on the 1st, [67] km on the 7th and [29] km on the 15th")
+    note("the same in the other two Octobers, km, day, K",
+         sum(((km, int(r["hour_utc"][8:10]), float(r["colder_k"])) for r, km in natural.near if r["hour_utc"][:4] != "1980"), ()),
+         "there was only one, [59] km away on [30] October 1981, loosely isolated and with [44] K")
+    patches = table("natural_patches.csv")
+    same = [any(p["time_utc"][:10] == r["hour_utc"][:10] and abs(float(p["colder_k"]) - float(r["colder_k"])) < 0.06
+                for p in patches) for r, _ in natural.near]
+    note("these clouds among the patches of Test 3", (sum(same), len(patches)), "All [four] are among the [796] patches of Test 3")
     says = []
     for r, name in zip(natural.twin, ("1979-10-28_0441", "1979-10-28_0624")):
         close = lambda p: distance(float(r["lat"]), float(r["lon"]), *p.seen_at)[0]
@@ -1119,8 +1216,10 @@ def details(cloud, air, images, eve, humidity, before, natural, ozone):
         says += [p.km2, p.depth]
     note("the look-alike in the images here, square km and K", tuple(says),
          "give the look-alike [13,500] square kilometres and [52.2] K at 04:41, and [10,400] and [69.6] K at 06:24")
-    note("loosely isolated hits at ground zero", count(natural.wide & (column(tests, "place") == 0), column(tests, "loose_k"))[0],
-         "With loose isolation there are [4] hits at ground zero itself")
+    at_zero, loose_k = natural.wide & (column(tests, "place") == 0), column(tests, "loose_k")
+    deep_days = [r["time_utc"][:10] for r, m in zip(tests, at_zero & (loose_k >= DEEP)) if m]
+    note("loosely isolated hits at ground zero, deep ones", (count(at_zero, loose_k)[0], len(deep_days), int(deep_days[0][8:])),
+         "With loose isolation there are [4] hits at ground zero itself. [One] of them is deep, the cloud of [7] October 1980")
     note("our own scene word by word", 100 * float(natural.real["words_clear"]), "Word by word our own scene has [81] of 100 clear parts")
     year = lambda y: rule & np.array([r["time_utc"][:4] == y for r in tests])
     note("hits and imagined tests by year", sum((count(year(y)) for y in ("1979", "1980", "1981")), ()),
