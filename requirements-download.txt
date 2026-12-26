@@ -1,8 +1,0 @@
-# only for downloading the original data again
--r requirements.txt
-requests==2.34.2
-h5py==3.16.0
-netCDF4==1.7.6
-fsspec==2026.9.0
-numcodecs==0.18.0
-aiohttp==3.14.5

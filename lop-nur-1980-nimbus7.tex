@@ -1,0 +1,600 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+% The lines and points of the figures are drawn from tables in data/. The satellite pictures are the images in figures/.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\definecolor{rust}{RGB}{190,84,18}
+\definecolor{glow}{RGB}{255,150,40}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={A Candidate Nuclear Test Cloud in a Weather Satellite Image of 16 October 1980},
+    pdfsubject={An infrared image of Nimbus 7 two hours after the last nuclear test in the atmosphere}]{hyperref}
+\hypersetup{pdfkeywords={Nimbus 7, THIR, NOAA-6, Lop Nur, nuclear test, 1980, cirrus, ERA5}}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\hyphenation{December Nimbus Taklamakan}
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\record}{https://github.com/ZachL111/lop-nur-1980-nimbus7/tree/e6f6f1331392a01bf408ce853cc292dcdcb93568}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+
+\pgfplotsset{
+  colormap={cold}{rgb255(0cm)=(255,255,255) rgb255(18cm)=(222,234,243) rgb255(38cm)=(166,194,216) rgb255(56cm)=(104,145,178)
+    rgb255(72cm)=(57,100,138) rgb255(86cm)=(28,65,101) rgb255(100cm)=(10,33,58)},
+  map/.style={scale only axis, enlargelimits=false, axis on top, tick align=outside, tick pos=left, tick style={black!60},
+    axis line style={black!60}, tick label style={font=\scriptsize}, label style={font=\footnotesize}, title style={font=\footnotesize, yshift=-5pt}},
+  curve/.style={scale only axis, axis lines=left, axis line style={-, black!60}, tick align=outside, tick style={black!60},
+    tick label style={font=\scriptsize}, label style={font=\footnotesize}, title style={font=\footnotesize, yshift=-5pt}, minor tick style={draw=none}},
+  zero/.style={only marks, mark=x, mark size=3pt, mark options={draw=glow, line width=1.2pt}},
+  only/.style 2 args={x filter/.code={\edef\rowvalue{\thisrow{#1}}\edef\wanted{#2}\ifx\rowvalue\wanted\else\def\pgfmathresult{nan}\fi}}}
+\newcommand{\groundzero}{\addplot[zero] coordinates {(89.651,40.719)};}
+\newcommand{\site}[1]{\addplot graphics[xmin=86.9, xmax=94.1, ymin=38.35, ymax=42.65] {figures/site_#1.png};
+  \groundzero \draw[glow, line width=.7pt] (axis cs:91.69,40.21) ellipse [x radius=1.02, y radius=.42];}
+\newcommand{\likeness}[1]{\addplot graphics[xmin=0, xmax=391, ymin=0, ymax=322] {figures/like_#1.png};}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\textsc{A candidate nuclear test cloud of 1980}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries A Candidate Nuclear Test Cloud\\[3pt]
+  in a Weather Satellite Image of 16 October 1980\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+On 16~October 1980 China exploded a nuclear weapon in the air above Lop Nur, the last test of any country in the atmosphere. Two hours
+later an infrared image of the weather satellite Nimbus~7 shows a cloud 154~km from ground zero, 73~K colder than the desert and with
+clear sky around it. Is it the cloud of the test? We set up five tests and fixed their rules, each time before we opened new data. The wind
+could have carried air from ground zero to the cloud, but only at the upper edge of the heights that the rule allows. In a weather
+reanalysis the air there is drier than at most natural clouds, but the satellite points to moister air. An image from 93~minutes
+before the explosion shows no cold cloud upwind, but there is none from the 3.6~hours before ours. In 16 of 1,604 imagined tests at other
+times and places a natural cloud would have fooled us. Two of these stood out almost as strongly as ours, so this test is not passed. One of
+them looks much like ours, and a weaker natural one passed nearly the same place on the day before. A faulty rule for a second instrument
+left the question undetermined until the original recording of the earlier image came. How often a test cloud can still be seen after two
+hours has never been measured, and the result depends on it. The evidence supports the claim that this is the cloud of the test, but does
+not confirm it. A verifier recomputes the numbers from the data supplied with the paper.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+At 04:30 on 16~October 1980, half past noon in Beijing, China exploded a nuclear weapon in the air above its test site near Lop Nur. No
+country has tested in the atmosphere since~\cite{reed}. The weather satellite Nimbus~7 crossed the region twice around noon. Its first pass,
+20~minutes after the explosion, is lost in a gap of the file from 04:08 to 04:54. The second, at 06:34, shows a small, very cold cloud
+(Figure~\ref{fig:cloud}). Is it the cloud of the test? Times are Universal Time.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[map, width=.83\textwidth, height=.4695\textwidth, xmin=86, xmax=98, ymin=37.4, ymax=42.6, xtick={86,88,...,98}, ytick={38,39,...,42},
+  xlabel={Degrees east}, ylabel={Degrees north}, point meta min=225, point meta max=310, colorbar,
+  colorbar style={width=6pt, at={(1.018,1)}, anchor=north west, ytick={230,250,270,290,310}, ytick pos=right, ytick align=outside,
+    title={K}, title style={font=\scriptsize, yshift=-1pt}, tick label style={font=\scriptsize}, tick style={black!60}, axis line style={black!60}}]
+\addplot graphics[xmin=86, xmax=98, ymin=37.4, ymax=42.6] {figures/cloud.png};
+\addplot[zero, mark size=4pt, mark options={draw=glow, line width=1.6pt}] coordinates {(89.651,40.719)};
+\addplot[only marks, mark=*, mark size=1.7pt, mark options={fill=glow, draw=ink, line width=.4pt}] coordinates {(91.345,40.217)};
+\node[white, font=\footnotesize, anchor=south east, inner sep=5pt] at (axis cs:89.651,40.719) {ground zero};
+\node[white, font=\footnotesize, anchor=south west, inner sep=2pt] at (axis cs:92.05,40.42) {the cloud};
+\draw[white, line width=1pt] (axis cs:86.4,37.8) -- (axis cs:88.676,37.8);
+\node[white, font=\scriptsize, anchor=south, inner sep=2pt] at (axis cs:87.54,37.8) {200 km};
+\draw[white, line width=.6pt] (axis cs:86.4,38.42) rectangle (axis cs:86.908,38.55);
+\node[white, font=\scriptsize, anchor=west, inner sep=3pt] at (axis cs:86.908,38.485) {one sample};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{4pt}
+\begin{tikzpicture}
+\begin{groupplot}[map, ticks=none, width=.1905\textwidth, height=.1493\textwidth, xmin=86.9, xmax=94.1, ymin=38.35, ymax=42.65,
+  group style={group size=5 by 1, horizontal sep=4pt}]
+\nextgroupplot[title={14 October, 04:14}] \site{1980-10-14_0414}
+\nextgroupplot[title={14 October, 05:56}] \site{1980-10-14_0556}
+\nextgroupplot[title={15 October, 04:32}] \site{1980-10-15_0432}
+\nextgroupplot[title={15 October, 06:15}] \site{1980-10-15_0615}
+\nextgroupplot[title={17 October, 05:09}] \site{1980-10-17_0509}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Top: the infrared image of Nimbus~7 of 16~October 1980, 06:34. White is cold. The cross is ground zero. The dot is the true place
+of the middle of the cloud for a top at 10.5~km, which the slanted view shows 30~km farther east. The lighter ground in the south is high
+land, and the white area in the southeast is a natural cloud. Bottom: the same place in our other images of 14 to 17~October. The
+ellipse marks where the cloud was on the 16th.}
+\label{fig:cloud}
+\end{figure}
+
+\begin{result}\label{res:main}
+The image shows a cloud of 6,500~square kilometres, 73~K colder than its surroundings and with clear sky all around it. For a top at
+10.5~km it stood 154~km east-southeast of ground zero, 2~hours 4~minutes after the explosion. Of five tests, each with rules fixed before
+new data were opened, three were passed. The test against natural clouds was not, because two natural clouds stood out almost as strongly,
+and the ozone test could decide nothing. The evidence supports the claim that this is the cloud of the explosion, but does not confirm it.
+\end{result}
+
+\subsection{Earlier work}\label{sec:earlier}
+
+We found no earlier report of this cloud and no satellite picture of this test, in about 300~searches of the web, GitHub, Zenodo, SkyDex and
+databases of papers, most of them in English. The papers about the test deal with its fallout~\cite{sadasivan,momoshima,eml}. Whether the
+American satellite Vela~6911 saw its flash has not been made public~\cite{wright}.
+
+Other tests have been seen from space. Nimbus~4 measured less ozone above a test cloud three hours after the explosion, though not certainly
+because of the bomb~\cite{miller}. Vela~6911 recorded what must have been the Chinese test of 14~December 1978~\cite{wright}. In December
+2026 the X~user nitarshan, who credits the AI model Claude Opus~5.6, showed what is very likely the flash of the Chinese test of 27~December
+1968 in Apollo~8 photographs. Others checked this and agree, two with the help of AI. One reads a small brown patch in later pictures as the
+cloud~\cite{apollo}.
+
+\section{The explosion and its records}\label{sec:records}
+
+The US Energy Department announced the test on the same day, with 200~kilotons to 1~megaton, and China confirmed it in one
+line~\cite{upi,aec}. Later sources say 0.6~\cite{unscear}, 0.7~\cite{reed,wright} and 1.15~megatons, the last with a range from 0.58 to
+2.31~\cite{carmichael}. We use the time and place of Gupta, 04:30:29.67 at 40.719~N, 89.651~E, computed from seismic waves with an explosion
+seen from satellites as a fixed point~\cite{gupta}. The International Seismological Centre, without one and from 7~readings, has it 72~km
+farther northeast~\cite{isc}, at least 56~km from the 6~other air bursts in Gupta's list.
+
+We found no official height of the burst and no measured base or top of the cloud. Later writers put the burst at 0.8~\cite{carmichael},
+2~\cite{wang} or 8~km~\cite{lipikhina}. On 18~October the news agency UPI had the main cloud at 30,000 to 40,000~feet, or 9.1 to 12.2~km,
+with other debris lower and slower, but names no source~\cite{upi}. Aircraft met fresh debris over Poland on the ninth day~\cite{kownacka}
+and later over America up to 19.2~km~\cite{eml}, with no samples below 11.3~km there~\cite{roberts}. An average curve from older tests gives
+8.5 to 15.5~km for 0.6~megatons and 10 to 18~km for 1.15~\cite{telegadas}. A soldier who watched wrote in 2020 that after two hours the
+cloud had slowly drifted far away~\cite{wang}.
+
+\section{The image}\label{sec:image}
+
+\subsection{Place, temperature and height}\label{sec:place}
+
+The radiometer THIR on Nimbus~7 scanned from side to side and measured, at 11.5~micrometres, the temperature of the ground or of cloud
+tops~\cite{thir}. Our cloud lies near the edge of the view, 70~degrees from the vertical, where one sample covers about 14 by 43~km. Our
+decoder corrects the timing and the stored positions of the samples and fits the pointing to a terrain map. The slanted view also shifts a
+cloud top away from the satellite, here 2.8~km to the east per km of height. For a top at 10.5~km the cloud's middle was at 40.22~N,
+91.35~E, good to about 10~km.
+
+The coldest sample reads 229.5~K. The cloud does not fill the samples, so it is colder. A second channel, at 6.7~micrometres, lets us
+separate cloud from ground. The method, tried on artificial clouds of known temperature, gives 219~K for ours. Two thirds of the cases lie
+between 204 and 224~K, and in 39 of 40 the top was no warmer than 229~K. There is no such limit on the cold side. Two errors would make the
+cloud look too cold, by about 2~K for the water vapour above it and by 8~K if the second channel sees as wide a spot as NASA's guide says.
+In the weather reanalysis ERA5~\cite{era5} the air there has 219~K at 10.5~km and stays between 219 and 210~K up to about 20~km. So the top
+was at least about 9~km high, with no upper limit.
+
+A separate session of the same AI model decoded the raw file on its own. It confirms the time and the coldest reading, puts the cloud 6~km
+from our place and ranks it first among 12~isolated cold patches over clear land in the orbit. Two longer cloud groups with a little more
+contrast just missed its size limit. It was not fully blind. The prompt named the question, its first search rule missed the cloud, and it
+wrote the second after it had recognised the region. This and a later review showed that our first two positions, up to 34~km away, and our
+first temperature, 225~K, were wrong. We then ran the tests again.
+
+\subsection{Cold patches, and the days around the test}\label{sec:days}
+
+One program looks for cold patches in all images. On a grid of 10~km it compares each cell with the clear surroundings within 150~km,
+corrected for the height of the ground. A patch is a connected group of cells at least 15~K colder than these, with a core at least 30~K
+colder and an area of 500 to 30,000~square kilometres. It is strictly isolated if 95 of 100~parts of a ring 20 to 60~km around it are clear,
+and loosely from 80 on. Our cloud covers 6,500~square kilometres with a core 73~K colder than its surroundings, and the whole ring is clear.
+
+On 14 and 17~October the place was clear (Figure~\ref{fig:cloud}). On the 15th natural clouds crossed it. At 04:32 one lay 56~km from ground
+zero. At 06:15 one lay 29~km from where our cloud was a day later. It covered 5,000~square kilometres, stood out by 35~K, half as much as
+ours, and nine tenths of its ring were clear. A third was strictly isolated like ours, with 44~K and 7,700~square kilometres, but 200~km
+north-northeast of ground zero, where no debris would have gone.
+
+\section{Rules fixed in advance}\label{sec:rules}
+
+For every test we wrote down what to expect of a test cloud and of a natural one, the exact rules, and how much each result counts. This
+file, \code{PREDICTIONS.md}, went to GitHub before the data were opened (Table~\ref{tab:tests}). It is kept with the log of all steps and
+mistakes, the programs and the reviews in the \href{\record}{state of the repository at commit e6f6f13}, which we call the record.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{The tests, with the times of 24~December 2026 at which the rules were on GitHub, by its clock, and at which the data were opened, by our own record.}
+\label{tab:tests}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Test & Rules & Opened & Result & What decided it \\
+\midrule
+1. Wind & 08:04:40 & 08:12:13 & passed & air from 11~km ends 34~km from the cloud \\
+1. Humidity & 14:25:41 & 14:26:03 & passed & at most 0.68 of saturation, limit 0.74 \\
+2. NOAA-6, public record & 08:28:29 & 08:31:09 & unclear & only parts of the area seen, all clear \\
+2. NOAA-6, sounder & 08:46:20 & 08:46:22 & failed & faulty rule, unclear when corrected \\
+2. NOAA-6, version 7 of it & 09:25:46 & 09:25:55 & unclear & 74 of 100~parts of the area seen, all clear \\
+2. NOAA-6, original & 10:20:20 & 17:39:37 & passed & the whole area seen, no cold cloud \\
+3. Natural clouds & 08:04:40 & 14:18:05 & not passed & 16~hits in 1,604, but two of them deep \\
+3. Other satellites & 08:58:40 & 09:00:17 & for comparison & 8~hits in 678, one of them deep \\
+4. Ozone & 08:21:45 & 08:21:53 & no result & 9.7~units, with a noise of 6.5 \\
+5. Records of the time & 08:04:40 & 08:05:23 & passed & main cloud at 9.1 to 12.2~km in one story \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Some answers were half known. Balloon winds had already carried air from 9.3~km to a place near the cloud, so a good fit of the wind earns
+nothing. We had counted natural patches in seven passes before we chose the strict rule, which our cloud meets, and had been told the
+heights in the UPI story. In Test~2 the later rules were written after about half of the area had been seen clear, and the way to read the
+original recording after about three quarters.
+
+\section{The tests}\label{sec:tests}
+
+\subsection{Wind and humidity (Test 1)}\label{sec:air}
+
+We released air above ground zero at every half kilometre from 3 to 18~km and followed it in the ERA5 winds to the time of the image
+(Figure~\ref{fig:tests}b). By the rule, air from one height between 8 and 11~km has to end within 2~expected errors of the cloud, each about
+22~km. Air from 11~km ends 34~km from it, at 1.5~errors. So the wind fits, but only at the edge of the window. Air from 10.5~km, which goes
+best with the temperature, just misses, at 2.1, and air from 9.5~km clearly, at 3.1. Higher up, air from 11.5 to 12.5 and from 14.5 to 18~km
+fits, best from 17.5~km, at 0.3. If this is the cloud of the test, we see debris from about 11~km and above. This is weak evidence, because
+the wind carries natural clouds too and draws them out in the same direction. Test~3 counts how often one would fit as well.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline]
+\begin{axis}[map, width=.309\textwidth, height=.300\textwidth, xmin=85.4, xmax=95.2, ymin=37.25, ymax=44.45, xtick={86,88,...,94}, ytick={38,40,42,44},
+  xlabel={Degrees east}, ylabel={Degrees north}, title={a. NOAA-6 before the explosion, 02:57}]
+\addplot graphics[xmin=85.4, xmax=95.2, ymin=37.25, ymax=44.45] {figures/before.png};
+\addplot[glow, line width=1.1pt] table[x=lon, y=lat, col sep=comma] {data/search_area.csv};
+\groundzero
+\addplot[only marks, mark=o, mark size=3.2pt, mark options={draw=white, line width=1pt}] coordinates {(91.345,40.217)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline]
+\begin{axis}[curve, width=.465\textwidth, height=.300\textwidth, xmin=-147, xmax=64, ymin=-60, ymax=76.1, xtick={-100,-50,0,50}, ytick={-50,0,50},
+  xlabel={km east of the cloud}, ylabel={km north of the cloud}, title={b. Where the wind carries air from ground zero}]
+\draw[fill=black!7, draw=black!35, line width=.4pt] (axis cs:0,0) ellipse [x radius=45.2, y radius=43.4];
+\addplot[black!45, line width=.6pt, mark=*, mark size=1.4pt, mark options={fill=white, draw=black!55}]
+  table[x=east_of_cloud_km, y=north_of_cloud_km, col sep=comma] {data/drift_by_height.csv};
+\addplot[ink, line width=1pt, mark=*, mark size=1.8pt, restrict expr to domain={\thisrow{start_km}}{8:11}]
+  table[x=east_of_cloud_km, y=north_of_cloud_km, col sep=comma] {data/drift_by_height.csv};
+\addplot[only marks, mark=diamond*, mark size=3.2pt, mark options={fill=rust, draw=white, line width=.4pt}] coordinates {(0,0)};
+\node[font=\scriptsize, anchor=south, inner sep=4pt] at (axis cs:-131,53.1) {3 km};
+\node[font=\scriptsize, anchor=south west, inner sep=3pt] at (axis cs:-100.3,.6) {8 km};
+\node[font=\scriptsize, anchor=north, inner sep=5pt] at (axis cs:-27.7,-20.4) {11 km};
+\node[font=\scriptsize, anchor=north, inner sep=7pt] at (axis cs:46.3,-29) {14 km};
+\node[font=\scriptsize, anchor=east, inner sep=4pt] at (axis cs:-9.3,-2.9) {18 km};
+\end{axis}
+\end{tikzpicture}
+\caption{a: the original recording, with the colours of Figure~\ref{fig:cloud}. The line encloses the area where a natural cloud would have
+been. The cross is ground zero, the ring the place of the later cloud. b: where air from ground zero is at 06:34, seen from the cloud, for
+start heights of 3 to 18~km. The filled points are the heights of the rule, the grey ellipse holds 2~expected errors.}
+\label{fig:tests}
+\end{figure}
+
+Natural ice cloud needs moist air. For 484~natural clouds in the images of Test~3 we took the highest humidity over ice that ERA5 has near
+them between 8 and 11~km. One in five has less than 0.74 of saturation, and this became the limit before we opened the humidity of our day.
+At our cloud ERA5 has 0.60, and along its path never more than 0.68. By the rule this air was too dry for cirrus. Such air is 2.5~times as
+common on clear days as at natural clouds.
+
+This is a hint and not a proof. Of the 484~natural clouds 66 stood in air that was drier still, among them 10 of the 81 that were at least
+50~K colder than their surroundings. By 5 of 15~other ways to set the rule the air was moist. And the satellite disagrees with ERA5: the
+water vapour that it measured around the cloud points to air 1.2~times as moist (0.9 to 1.5). Corrected by this, the air counts as moist in
+58 to 71 of 100~draws, or in 18 to 46 if only natural clouds that are surely high are used. How good ERA5 is there in 1980 is not known.
+
+One detail speaks against the claim. A faint strip, 1.6~K cooler than its sides, runs from the cloud over ground zero and 20 to 40~km beyond
+it, against the wind at the height of the cloud. Low dust could do this only if the wind near the ground blew the other way. In ERA5 it
+does, but only 93 of 1,000~parts of the low debris would appear there, just short of the 100 that our rule asks for. This counts against the
+claim by a factor of 0.6.
+
+\subsection{An image before the explosion (Test 2)}\label{sec:before}
+
+A natural cloud could have been there before the explosion, farther upwind. The satellite NOAA-6 passed at 01:17 and 02:57. Before we opened
+any of its images we followed the cloud backward in the ERA5 winds to find the area where a natural one would have been. After each
+correction of the position we computed it again by the same rule. The original recording of the second pass~\cite{eumetsat} shows this whole
+area, 57,500~square kilometres, and no cold cloud in it (Figure~\ref{fig:tests}a). The coldest sample reads 277~K, and the greatest contrast
+is 9~K, against 73~K for ours. The rule asks for four fifths of the area and no patch 30~K or more colder than its surroundings, so the test
+is passed. A separate session, which knew our outline and that the verdict was open, sees no cloud either. The test could miss clouds much
+smaller than 500~square kilometres, thin cloud hiding less than a tenth to a fifth of what is behind it, and low, warm, patchy cloud.
+
+By itself this proves little, because a natural cloud can form later. The rule supposes that one natural cloud in two passes this test. Of
+120~natural clouds with an image from 1.7~hours earlier 29 pass it, and 5 of the 16 strictly isolated ones. If clouds come and go at a
+steady rate, this makes 44 in 100 (31 to 55) for the 3.6~hours between the two images, or 54 (14 to 80) for the strictly isolated ones.
+Another session found 55 to 65. There were cold natural clouds in the region that morning, one of them as cold as ours, but the wind would
+have brought none closer than 284~km to our cloud. So if ours was natural, it formed in those 3.6~hours or grew out of something too faint
+to see. We have no image from that time.
+
+The recording came last and changed the verdict. Until then we had a public record that joins neighbouring passes~\cite{patmosx}. It shows
+24 of 100~parts of the area of the first pass and 74 of the second, all clear, which is unclear by the rule. The sounder HIRS on the same
+satellite records the full width of a pass~\cite{hirs}, but was calibrating itself over the middle of the area. Our rule did not foresee
+this: its limit for a cold patch shrank to 0.5~K, and warm desert at 284 to 287~K counted as cloud. As written it gave a fail, and a natural
+cloud was the likelier explanation. With the limit of 11~K that follows from a number written down beforehand the test was unclear and the
+claim supported, but we corrected it only after seeing the data. As promised, the verdict stayed undetermined until an image like this one
+came.
+
+That the original recordings would replace HIRS was on GitHub before we opened its data, but that rule named both passes. That the second
+one is enough we fixed only when we knew the result of HIRS, though seven hours before we opened the recording. This matters: by the rule as
+written HIRS fails in the first pass too, and if that still counted, the verdict would be undetermined. Of the first pass we have only the
+public record. With a cloud like ours in its unseen part the verdict would be undetermined as well. But such a cloud would have had to cross
+the area of the second pass, which shows none.
+
+\subsection{Natural clouds (Test 3)}\label{sec:natural}
+
+For every pass over the region in October of 1979, 1980 and 1981 we imagine a test, at ground zero and at 20~other desert places, as long
+before the image as the real one. The program looks for a strictly isolated cold patch where its cloud should be. Every hit is a natural
+cloud that would have fooled us. Only clear scenes count. China fired nothing into the air in October 1979 and 1981. Of the 155~files we
+knew 2 as a whole and 6 in part before we wrote the rules.
+
+In 1,604~imagined tests there are 16~hits, or 1 in 100, with an upper limit of 1.8 (Table~\ref{tab:counts}). The rule allows 3. But it
+allows no hit that is 60~K or more colder than its surroundings, and two are, by 70 and 67~K. So the test is not passed, and its result is
+unclear. A separate session counted again from the raw files, without our programs and numbers, and its result is unclear too. It has 9 of
+our 16~hits, and only one deep hit is in both counts. In 12~other ways to count the rate lay between 0.6 and 1.0 in 100, and two of them had
+no deep hit. The rate is low in every count, but the result hangs on a few deep clouds.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\caption{Other ways to count natural clouds. Deep hits are 60~K or more colder than their surroundings. The limit should hold in
+19 of 20~cases.}
+\label{tab:counts}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Count & Imagined tests & Hits & Deep & Hits in 100 & Limit \\
+\midrule
+The rule & 1,604 & 16 & 2 & 1.0 & 1.8 \\
+The rule word by word & 1,609 & 14 & 2 & 0.9 & 1.6 \\
+Loose instead of strict isolation & 1,626 & 60 & 6 & 3.7 & 5.0 \\
+Seen more than 60 degrees from the vertical & 398 & 5 & 0 & 1.3 & -- \\
+Tests at ground zero itself & 103 & 0 & 0 & 0.0 & -- \\
+Separate session & 1,549 & 13 & 3 & 0.8 & 1.6 \\
+TIROS-N 1979 and NOAA-7 1981, afternoon & 678 & 8 & 1 & 1.2 & 2.7 \\
+NOAA-6 1980, morning and evening, cooler ground & 722 & 2 & 0 & 0.3 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One of the two deep hits is the best look-alike (Figure~\ref{fig:natural}). On 28~October 1979 a natural cloud stood over the western
+Taklamakan, 890~km west of ground zero and apart from the large cloud fields. Nimbus~7 saw it twice. At 04:41, under almost the same slanted
+view as ours, it was 52~K colder than the desert and covered 13,700~square kilometres. At 06:24, seen more from above, it was 70~K colder
+and covered 10,200. So its look alone cannot tell what our cloud is. What speaks for the test is the place, the hour and, by ERA5, the dry
+air: at our cloud ERA5 has a humidity of 0.60 and a cloud cover of 0.01, at the look-alike up to 1.13 and 0.86.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline]
+\begin{axis}[curve, width=.335\textwidth, height=.215\textwidth, xmode=log, xmin=420, xmax=36000, ymin=28, ymax=101, xtick={1000,10000}, xticklabels={{1,000},{10,000}},
+  ytick={30,50,70,90}, xlabel={Area in square kilometres}, ylabel={K colder}]
+\addplot[only marks, mark=o, mark size=.9pt, black!38, only={isolation}{loose}] table[x=area_km2, y=colder_k, col sep=comma] {data/natural_patches.csv};
+\addplot[only marks, mark=*, mark size=1.2pt, ink, only={isolation}{strict}] table[x=area_km2, y=colder_k, col sep=comma] {data/natural_patches.csv};
+\addplot[only marks, mark=diamond*, mark size=3.6pt, mark options={fill=rust, draw=white, line width=.4pt}] coordinates {(6500,72.9)};
+\node[font=\scriptsize, anchor=south east, inner sep=3pt] at (axis cs:6500,72.9) {our cloud};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline]
+\begin{groupplot}[map, ticks=none, width=.18\textwidth, height=.1482\textwidth, xmin=0, xmax=391, ymin=0, ymax=322,
+  group style={group size=3 by 1, horizontal sep=4pt}, xlabel style={yshift=2pt}]
+\nextgroupplot[title={16 October 1980}, xlabel={06:34, 73 K colder}] \likeness{ours}
+  \draw[white, line width=.9pt] (axis cs:25,32) -- (axis cs:125,32); \node[white, font=\scriptsize, anchor=south, inner sep=2pt] at (axis cs:75,32) {100 km};
+\nextgroupplot[title={28 October 1979}, xlabel={04:41, 52 K colder}] \likeness{1979-10-28_0441}
+\nextgroupplot[title={28 October 1979}, xlabel={06:24, 70 K colder}] \likeness{1979-10-28_0624}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Left: how strongly the 796~isolated natural patches of three Octobers stand out from their surroundings. Filled: the
+109~strictly isolated ones. Right: our cloud beside the natural cloud that looks most like it, in two passes and on one scale.}
+\label{fig:natural}
+\end{figure}
+
+Our cloud stands out more than all 109~strictly isolated natural patches, but not by much: the deepest reaches 70~K. Three loosely isolated
+ones stand out more, by 75, 76 and 96~K. Both deep hits came at one place in different years, so the mountains there may favour such clouds.
+Our own scene only just counts as clear, with 80.1 of 100~parts where 80 are needed. Almost all the rest is the blurred edge of the cloud
+itself. The cloud of the day before would have lain in the area of a test two hours before its image. It is no hit, because it is only
+loosely isolated and only 37 of 100~parts of the area were clear. One file is damaged, and the program departs from the words of the rule in
+two small points (\code{data/README.md}). No result changes.
+
+\subsection{Ozone (Test 4) and the records of the time (Test 5)}\label{sec:ozone}
+
+The heat of a fireball makes nitrogen oxides and its radiation makes ozone, but whether this shows above a cloud is
+disputed~\cite{miller,ozone}. On the next day the ozone mapper TOMS on Nimbus~7 passed over the region downwind~\cite{toms}. We had computed
+that the signal could reach 1.1~Dobson units. The measured difference is 9.7~units, but it changes by 6.5 from day to day, so it stands out
+by only 1.4~times this noise. The test could hardly find anything, and it did not.
+
+The records pass by our rule, because UPI has the main cloud at 9.1 to 12.2~km, time and place agree, and no record puts all debris above
+our cloud. It is a soft pass that rests on one story without a named source. With the place of the International Seismological Centre alone
+the result would be unclear, and with the soldier's memory of the time, half an hour off, the test would fail. UNSCEAR puts 0.39 of the
+0.5~megatons of fission into the stratosphere, by calculation~\cite{unscear}, and a report from Livermore has the debris in the upper
+troposphere and lower stratosphere~\cite{dickerson}. The records allow our cloud to be a part of the real one. They do not show it, and this
+test has no weight in the verdict.
+
+\section{The verdict}\label{sec:verdict}
+
+How the results add up was fixed beforehand too. We ask how much better the image fits a test cloud than a natural one. We suppose that a
+test cloud is still visible after two hours in three cases of ten and then lies in the predicted area in nine of ten, as ours does. For a
+natural cloud we take the rate of Test~3. The result is multiplied by 2.5 for the dry air, by 0.6 for the strip and by 1.9 for the image
+before the explosion. A second, least favourable set of values takes one case of ten for the visibility, the upper limit of the rate and the
+square root of every factor that helps the claim. The verdict is confirmed, supported, undetermined or refuted.
+
+By these rules the claim is supported. It is not confirmed, because for that Test~3 would have to be passed and the least favourable values
+would have to reach a limit that they miss.
+
+The result is a number that looks more certain than it is, so we do not print it. The record gives it for both sets of values. It rests on
+our own assumptions. One matters most: how often a test cloud can still be seen after two hours has never been measured. With one case in
+ten instead of three the evidence is 3.9~times weaker. Three other choices that one could defend cost about as much: a division by four,
+because we looked at four Chinese tests, moist air after all, against ERA5 (4.0), and loose instead of strict isolation (3.7). Any one of
+the four leaves the claim supported, any two make it undetermined. The least favourable values with the two worst of the other
+choices make a natural cloud the likelier explanation. If natural clouds were 12~times as frequent on that day as in the three Octobers,
+the claim would not be supported.
+
+The verdict would be the same without the image before the explosion or without the humidity. The depth of the cloud would help the claim,
+since only 6 of the 109~strictly isolated natural patches reach 60~K. It does not count, because how cold a test cloud is by then is not
+known. The recording of NOAA-6 moved the verdict by a whole step, but the strength of the evidence only a little. A cloud like ours in the
+area would have moved both far the other way. After the public record this was unlikely.
+
+\section{Other explanations}\label{sec:other}
+
+Natural cirrus is the main rival. It would have to have formed within 3.6~hours, in air that ERA5 calls dry, but natural clouds do stand in
+such air. The best arguments for it are the look-alike of October 1979 and the cloud of the day before, which passed nearly the same place
+at nearly the same hour. By ERA5 the air around both was moist. On the 16th itself the sky was clear only around our cloud. The next colder
+spots lie about 150~km away, a large natural cloud begins 320~km to the south, and 560~km to the east-southeast it is as cold as ours.
+
+A fault of the instrument can be ruled out, because the cloud spans 8~scan lines and 23~samples and shows in both channels. So can low dust
+alone, because nothing near the ground is as cold on such a day. What we see was ice or debris high in the troposphere or above it.
+
+We had listed beforehand what would refute the claim: a similar cloud upwind before the explosion, winds that carry nothing from ground zero
+to the cloud, natural patches in a tenth of the imagined tests, or records that put all debris far above the cloud. We found none of these.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item It is one image with a very slanted view. The shape is blurred, the length cannot be told from the depth, and the place depends on the
+height. The pass before it is lost. At 12:37 NOAA-6 shows no separate cold patch where the cloud should then have been.
+\item The cloud is fainter than expected. A thick top above 12~km would be as cold as the air, 210 to 217~K, and fill many samples. If ours is from
+the test, it was thin or broken up.
+\item The search was not blind. We looked at images of four Chinese tests, and only this one showed a clear candidate. Such clouds may thus be
+seen less often than we suppose.
+\item The factors are multiplied as if they were independent. For the humidity and the image before the explosion this may not hold.
+\item Two sources are missing, and by our rules they can only weaken the evidence or leave it as it is: the original recording of the first
+NOAA-6 pass, and the films of the Japanese satellite GMS-1, which took an infrared picture every three hours. The scanned
+films~\cite{msc} should hold pictures from about two hours before the explosion and one hour after it.
+\item We made mistakes on the way: two wrong positions, a wrong temperature, an overlooked seam between two passes, so that Test~2 first came
+out as a pass, the rule for HIRS, an image of NOAA-6 about 20~km too far west, a damaged file, and two places where the program does not do
+exactly what the rule says. Checks found them. There may be more.
+\end{enumerate}
+
+\section{Data and verification}\label{sec:data}
+
+The directory \code{data/} holds cut-outs of the images, the ERA5 air, all imagined tests, natural patches, humidity samples and ozone maps,
+with their sources and terms. The program \code{verify.py} recomputes the numbers of Sections~\ref{sec:image} to~\ref{sec:other} from them
+and compares them with the text. It finds the patches again, follows the air both ways and counts the hits. The corrected positions of the
+samples and the predicted areas of the imagined tests come from the full programs in the record. The program does not check
+the literature, the separate sessions and a few numbers listed in \code{data/README.md}, which also has details left out here.
+
+\section*{AI assistance and verification}
+\addcontentsline{toc}{section}{AI assistance and verification}
+
+Zachary J. Lewis is the sole author. The author credits \textbf{Claude Opus 5.6} (Anthropic) as AI research assistant. It found the cloud in
+a search of old satellite images for Chinese tests, wrote the rules and the programs, ran the tests and prepared the manuscript under the
+author's direction. Of twelve separate sessions four repeated a part of the work without our programs, and eight looked for errors. They
+found wrong numbers and statements too kind to our own work, and the record lists them with our answers. They read an earlier version of
+this text. All sessions ran the same model and may share its blind spots. The tests took less than a day. The entries of the Git history
+carry the author's name, but the AI made them. This is a research preprint. It has not been reviewed by a human expert.
+
+\section*{Acknowledgements}
+
+The data come from NASA GES DISC (THIR, TOMS), EUMETSAT (NOAA-6, CC~BY~4.0), NOAA, CEDA and Terrain Tiles. This work contains modified
+Copernicus Climate Change Service information, 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made
+of the Copernicus information or data it contains.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{reed}
+T.~C. Reed, The Chinese nuclear tests, 1964--1996, Phys.\ Today \textbf{61}(9) (2008), 47--53. \doi{10.1063/1.2982122}.
+\bibitem{sadasivan}
+S.~Sadasivan and U.~C. Mishra, Studies on fallout debris from the recent Chinese test, J. Geophys.\ Res.\ Oceans \textbf{87} (1982),
+7343--7345. \doi{10.1029/JC087iC09p07343}.*
+\bibitem{momoshima}
+N.~Momoshima and T.~Takashima, Variations in radionuclide concentrations and size distribution of radioactive particles from the Chinese
+nuclear weapon test of October 16, 1980, J. Radioanal.\ Chem.\ \textbf{76} (1983), 7--18. \doi{10.1007/BF02519650}.*
+\bibitem{eml}
+R.~Leifer, L.~Toonkel and R.~Larsen, Radioactivity in the lower stratosphere, and A.~S. Mason, Stratospheric tritium injection by the
+October 16, 1980 Chinese test, both in Environmental Measurements Laboratory report EML-405 (1982). \doi{10.2172/5180737}.
+\bibitem{wright}
+C.~M. Wright and L.-E. De~Geer, The 22 September 1979 Vela incident: the detected double-flash, Sci.\ Glob.\ Secur.\ \textbf{25} (2017),
+95--124. \doi{10.1080/08929882.2017.1394047}.
+\bibitem{miller}
+A.~J. Miller, A.~J. Krueger, C.~Prabhakara and E.~Hilsenrath,
+\href{https://ntrs.nasa.gov/citations/19750039894}{Nuclear weapons tests and short-term effects on atmospheric ozone}, conference paper
+(1974).*
+\bibitem{apollo}
+R.~H. Deese, \href{https://rh.deese.org/posts/apollo-8-flash/}{Apollo 8 very likely photographed a Chinese H-bomb}, A.~Panda,
+\href{https://panda.substack.com/p/verifying-if-apollo-8s-crew-saw-chinas}{Verifying if Apollo 8's crew saw China's 8th nuclear test from
+space}, and J.~Serrano,
+\href{https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729}{Did AI just help find a
+Chinese nuclear bomb test in Apollo 8 photos from 1968?}, web articles (December 2026).
+\bibitem{upi}
+United Press International,
+\href{https://www.upi.com/Archives/1980/10/17/China-announced-today-it-exploded-an-atmospheric-nuclear-bomb/8580340603200/}{China
+announced today it exploded an atmospheric nuclear bomb} and
+\href{https://www.upi.com/Archives/1980/10/18/A-cloud-of-radiactivity-from-a-Chinese-nuclear-test/1357340689600/}{A cloud of radioactivity
+from a Chinese nuclear test} (17 and 18~October 1980).
+\bibitem{aec}
+Nuclear Safety Bureau of Japan, \href{https://www.aec.go.jp/kettei/ugoki/geppou/V25/N10/198014V25N10.html}{On the 26th Chinese nuclear
+test} (in Japanese), Monthly Report of the Atomic Energy Commission of Japan \textbf{25}(10) (1980).
+\bibitem{unscear}
+UNSCEAR, Sources and effects of ionizing radiation, UNSCEAR 2000 Report,
+\href{https://www.unscear.org/unscear/uploads/documents/publications/UNSCEAR_2000_Annex-C-CORR.pdf}{Annex~C}, corrected version.
+\bibitem{carmichael}
+J.~D. Carmichael and B.~J. Williams, Yield estimates of three historical atmospheric nuclear explosions at Lop Nor, Los Alamos report
+LA-UR-25-29941 (2026). \doi{10.2172/3366847}.
+\bibitem{gupta}
+V.~Gupta, Locating nuclear explosions at the Chinese test site near Lop Nor, Sci.\ Glob.\ Secur.\ \textbf{5} (1995), 205--244.
+\doi{10.1080/08929889508426423}.
+\bibitem{isc}
+International Seismological Centre, ISC Bulletin, event 637150. \doi{10.31905/D808B830}.
+\bibitem{wang}
+Wang Daoquan, \href{https://m.163.com/dy/article/FIQ709JA053720YN.html}{Malan base: a nuclear test that I saw myself and will never
+forget} (in Chinese, 2020).
+\bibitem{lipikhina}
+A.~Lipikhina and others, Radioactive contamination of southeast Abai oblast, Kazakhstan, from the Chinese nuclear weapons testing program
+at Lop Nor, J. Radiat.\ Res.\ \textbf{66} (2025), 24--30. \doi{10.1093/jrr/rrae101}.
+\bibitem{kownacka}
+L.~Kownacka, Z.~Jaworowski and B.~Zajac, \href{https://www.osti.gov/etdeweb/servlets/purl/20047715}{Measurement of concentrations of
+Be-7, Sr-90, Cs-134 and 137, Pb-210 and Ra-226 in the tropospheric and lower stratospheric air in 1997 and 1998}, Warsaw (1999).
+\bibitem{roberts}
+W.~K. Roberts and E.~A. Lezberg, Observations of bomb debris in the lower stratosphere, in report EML-390 (1981).
+\doi{10.2172/6451623}.
+\bibitem{telegadas}
+K.~Telegadas, An estimate of maximum credible atmospheric radioactivity concentrations from nuclear tests, in report HASL-328 (1977).
+\doi{10.2172/7083409}.
+\bibitem{thir}
+P.~H. Hwang (editor), \href{https://docserver.gesdisc.eosdis.nasa.gov/repository/Mission/Nimbus/3.3_Product_Documentation/3.3.5_Product_Quality/N7THIRDataUserGuide_0582.pdf}{Nimbus~7
+Temperature Humidity Infrared Radiometer (THIR) Data User's Guide}, NASA (1982). Data: L.~Stowe, GES DISC (2015).
+\doi{10.5067/4LBMY8AVCDPG}.
+\bibitem{era5}
+H.~Hersbach and others, The ERA5 global reanalysis, Q. J. R. Meteorol.\ Soc.\ \textbf{146} (2020), 1999--2049. \doi{10.1002/qj.3803}.*
+Data: \doi{10.24381/cds.bd0915c6} and \doi{10.5065/BH6N-5N20}.
+\bibitem{eumetsat}
+EUMETSAT, AVHRR Fundamental Data Record, Release~1 (2023).
+\href{https://doi.org/10.15770/EUM_SEC_CLM_0060}{doi:10.15770/EUM\_SEC\_CLM\_0060}.
+\bibitem{patmosx}
+A.~K. Heidinger and others, \href{https://doi.org/10.1175/BAMS-D-12-00246.1}{The Pathfinder Atmospheres-Extended AVHRR climate dataset},
+Bull.\ Am.\ Meteorol.\ Soc.\ \textbf{95} (2014), 909--922.* Data: \doi{10.7289/V56W982J} and \doi{10.25921/8grd-2m57}.
+\bibitem{hirs}
+NOAA, \href{https://catalogue.ceda.ac.uk/uuid/41d0dfd6d2064b158f244c0123c83972}{FIDUCEO: Fundamental Climate Data Record of brightness
+temperatures for HIRS 1978--2016}, version 2.0, CEDA (2022).
+\bibitem{ozone}
+H.~S. Johnston, Expected short-term local effect of nuclear bombs on stratospheric ozone, J. Geophys.\
+Res.\ \textbf{82} (1977), 3119. \doi{10.1029/JC082i021p03119}. A.~D. Christie, Atmospheric ozone depletion by nuclear weapons testing,
+J. Geophys.\ Res.\ \textbf{81} (1976), 2583. \doi{10.1029/JC081i015p02583}.* E.~Bauer and F.~R. Gilmore, \href{https://doi.org/10.1029/RG013i004p00451}{Effect of atmospheric nuclear explosions on total ozone},
+Rev.\ Geophys.\ \textbf{13} (1975), 451.*
+\bibitem{toms}
+TOMS Nimbus-7 total column ozone, version~8, GES DISC (2004). \doi{10.5067/TOMS/N7/8301}.
+\bibitem{dickerson}
+M.~H. Dickerson, P.~H. Gudiksen and T.~J. Sullivan, The Atmospheric Release Advisory Capability, Livermore report UCRL-52802-83 (1983).
+\doi{10.2172/6409007}.
+\bibitem{msc}
+M.~Mayuzumi and others,
+\href{https://www.data.jma.go.jp/mscweb/technotes/msctechrep53-3.pdf}{Digital image data acquired from the original photographic film} (in
+Japanese), Meteorological Satellite Center Technical Note \textbf{53} (2009), 43--57.
+
+\medskip\noindent * We read the abstract, and of Johnston's paper the preprint of 1976.
+\end{thebibliography}
+
+\end{document}

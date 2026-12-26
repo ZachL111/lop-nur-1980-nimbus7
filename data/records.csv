@@ -1,0 +1,13 @@
+source,kind,time_utc,lat,lon,lowest_km,highest_km,what_it_says,link
+"UPI, Peking, 17 October 1980",press of the time,04:30:00,,,,,"explosion at 12:30 a.m. EDT on Thursday, 200 kt to 1 Mt",https://www.upi.com/Archives/1980/10/17/China-announced-today-it-exploded-an-atmospheric-nuclear-bomb/8580340603200/
+"UPI, Washington, 18 October 1980",press of the time,04:30:00,,,9.144,12.192,"main cloud at 30,000 to 40,000 feet, other debris lower and slower",https://www.upi.com/Archives/1980/10/18/A-cloud-of-radiactivity-from-a-Chinese-nuclear-test/1357340689600/
+"Nuclear Safety Bureau of Japan, 20 October 1980",official note of the time,04:30:00,,,,,"about 13:30 Japan time, Lop Nor area, in the atmosphere, 200 kt to 1 Mt",https://www.aec.go.jp/kettei/ugoki/geppou/V25/N10/198014V25N10.html
+"ISC Bulletin, event 637150",measured later,04:30:29.47,41.1012,90.3414,,,"7 arrivals at 6 stations, mb 4.4",http://www.isc.ac.uk/fdsnws/event/1/query?eventid=637150&includeallorigins=true&format=isf
+"Gupta 1995, Table 2",measured later,04:30:29.67,40.719,89.651,,,relocated together with other explosions at the test site,https://scienceandglobalsecurity.org/archive/sgs05gupta.pdf
+"Carmichael and Williams 2026, Table 1",list,04:30:00,40.78,89.727,,,place and time in a list without origin,https://www.osti.gov/servlets/purl/3366847
+Dickerson and others 1983 (Livermore),report,,,,,,"debris in the upper troposphere and lower stratosphere, no numbers",https://www.osti.gov/servlets/purl/6409007
+"Kownacka, Jaworowski and Zajac 1999",measured later,,,,12,15,radiocaesium in the stratosphere over Poland on the ninth day; samples from 12 to 15 km,https://www.osti.gov/etdeweb/servlets/purl/20047715
+Roberts and Lezberg 1981 (NASA),measured later,,,,11.28,13.11,"fresh fission products over Michigan on 23 December 1980, stronger with height",https://www.osti.gov/servlets/purl/6451623
+Mason 1982 (Los Alamos),measured later,,,,12.192,19.507,"tritium from this test, worked out for the layer from 40,000 to 64,000 feet in April 1981",https://www.osti.gov/servlets/purl/5180737
+"Leifer, Toonkel and Larsen 1982 (EML)",measured later,,,,12.2,19.2,"fresh zirconium-95 (half-life 64 days) over North America in April 1981, up to the highest level flown",https://www.osti.gov/servlets/purl/5180737
+"Wang Daoquan, memoir, 2020",memory,04:00:00,,,,,12:00 sharp Beijing time; burst about 2 km above the ground,https://m.163.com/dy/article/FIQ709JA053720YN.html

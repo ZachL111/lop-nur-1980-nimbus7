@@ -1,0 +1,204 @@
+Sections 1 and 2: searches, and the records of the explosion
+  [PASS] searches for an earlier report: 316
+  [PASS] most of them in English: yes
+  [PASS] time and place of the explosion: 04:30:29.67 40.7190 89.6510
+  [PASS] place of the International Seismological Centre, nearest other air burst, their number: 71.9 northeast 56.0 6
+  [PASS] main cloud by UPI, feet and km: 30,000.0 40,000.0 9.14 12.19
+  [PASS] the same in Table 1: 9.14 12.19
+  [PASS] highest and lowest aircraft samples over America, km: 19.20 11.28
+Section 3.1: place, temperature and height of the cloud
+  [PASS] time of the image: 06:34
+  [PASS] hours and minutes after the explosion: 2 3.8
+  [PASS] first pass, minutes after the explosion, and the gap: 19.55 04:08 04:54
+  [PASS] the first pass lies in the gap: yes
+  [PASS] distance from ground zero and contrast: 153.8 72.9
+  [PASS] area and contrast: 6,500 72.9
+  [PASS] distance and direction: 153.8 east-southeast
+  [PASS] slant of the view, size of a sample: 70.46 14.47 43.3
+  [PASS] shift by the slanted view, km per km, and its direction: 2.82 east
+  [PASS] the shift for a top at 10.5 km: 29.6
+  [PASS] place of the middle: 40.217 91.3450
+  [PASS] the dot in Figure 1: 91.3450 40.2169
+  [PASS] the ring in Figure 2a: 91.3450 40.2169
+  [PASS] coldest sample: 229.453
+  [PASS] temperature by both channels, from their reading of 217.2 K: 219.2 204.4 224.2
+  [PASS] air there at 10.5 km, warmest and coldest from there to 20 km: 219.2 219.2 210.4
+  [PASS] height where this air has 229 K: 8.9
+  [PASS] place found by the separate session, km from ours: 6.3
+  [PASS] largest error of the earlier positions, km: 34.4
+Section 3.2: cold patches, and the days around the test
+  [PASS] grid and surroundings, km: 10 150
+  [PASS] limits of a patch: 15 30 500 30,000
+  [PASS] limits of isolation: 95.0 80.0
+  [PASS] our cloud: 6,500 72.9
+  [PASS] its ring is clear: yes
+  [PASS] no cold cell within 100 km on the 14th and 17th: yes
+  [PASS] 15 October, 04:32, nearest patch to ground zero, km: 55.8
+  [PASS] 06:15, nearest patch to the place of our cloud, km: 29.0
+  [PASS] its area, contrast, contrast against ours, clear part of its ring: 5,000 35.0 0.48 0.9
+  [PASS] a third one is strictly isolated: yes
+  [PASS] its contrast, area, distance and direction: 44.3 7,700 200.0 north-northeast
+Section 5.1: the wind (Test 1)
+  [PASS] heights, km: 3.0 18.0
+  [PASS] one expected error, mean of both directions, km: 22.1
+  [PASS] best height from 8 to 11 km, its distance and errors: 11.0 34.4 1.546
+  [PASS] the same in Table 1: 11.0 34.4
+  [PASS] errors for 10.5 and 9.5 km: 2.13 3.054
+  [PASS] heights above 11 km that fit, the best one: 11.50 12.50 14.50 18.0 17.50 0.32
+  [PASS] the points of Figure 2b: yes
+  [PASS] the ellipse of Figure 2b, km: 45.20 43.40
+Section 5.1: the humidity (Test 1)
+  [PASS] natural clouds: 484
+  [PASS] part of them below the limit, limit: 0.2 0.738
+  [PASS] humidity at our cloud, and highest along its path: 0.5950 0.682
+  [PASS] the same in Table 1: 0.682 0.738
+  [PASS] dry air on clear days against natural clouds: 2.50
+  [PASS] natural clouds in drier air, deep ones among them, all deep ones: 66 10 81
+Section 5.1: the strip beyond ground zero (Test 1)
+  [PASS] strip against its sides, K: 1.60
+  [PASS] low debris that the wind of ERA5 brings there, parts of 1,000: 93.2
+  [PASS] factor by the rule: 0.60
+Section 5.2: images before the explosion (Test 2)
+  [PASS] minutes before the explosion: 92.9
+  [PASS] hours before our image: 3.61
+  [PASS] size of the area, square km: 57,500
+  [PASS] all of it is seen, and no cold patch is in it: yes
+  [PASS] coldest sample, greatest contrast, contrast of our cloud: 276.9 9.0 72.9
+  [PASS] a natural cloud elsewhere is as cold as ours: yes
+  [PASS] closest that the wind brings one of them to our cloud, km: 283.9
+  [PASS] the line in Figure 2a encloses this area: yes
+  [PASS] public record, times of the passes: 01:17 02:57
+  [PASS] parts of 100 of the area that it shows: 24.2 74.4
+  [PASS] all that is seen is clear: yes
+  [PASS] the same in Table 1: 74.4
+Section 5.2: the sounder HIRS (Test 2)
+  [PASS] limit for a cold patch as written, coldest and warmest view that counted as cloud: 0.53 284.4 286.51
+  [PASS] result as written: yes
+  [PASS] limit from the number written down beforehand, K: 11.1
+  [PASS] result with this limit in both passes: yes
+  [PASS] result of the first pass as written: yes
+Section 5.2: how often a natural cloud passes this test
+  [PASS] natural clouds, hours between the images, clouds that pass, the strictly isolated ones: 120 1.72 29 5 16
+  [PASS] in 100 for the hours of the real test, with ranges: 43.9 31.2 55.4 3.60 54.3 14.3 80.1
+Section 5.3: natural clouds (Test 3)
+  [PASS] imagined tests and hits: 16 1,604
+  [PASS] the same, with hits in 100 and upper limit: 1,604 16 1.0 1.79
+  [PASS] the same in Table 1: 16 1,604 2
+  [PASS] deep hits, K: 69.6 67.0
+  [PASS] they came at one place in different years: yes
+  [PASS] places besides ground zero: 20
+  Table 2: imagined tests, hits, deep hits, hits in 100, upper limit
+  [PASS] The rule: 1,604 16 2 1.00 1.79
+  [PASS] The rule word by word: 1,609 14 2 0.87 1.63
+  [PASS] Loose instead of strict isolation: 1,626 60 6 3.69 4.97
+  [PASS] Seen more than 60 degrees from the vertical: 398 5 0 1.26
+  [PASS] Tests at ground zero itself: 103 0 0 0.00
+  [PASS] TIROS-N 1979 and NOAA-7 1981, afternoon: 678 8 1 1.18 2.68
+  [PASS] NOAA-6 1980, morning and evening, cooler ground: 722 2 0 0.28
+  [PASS] other satellites in Table 1: 8 678 1
+  [PASS] Separate session: 1,549 13 3 0.84
+  [PASS] its other ways to count, lowest and highest rate in 100, ways without a deep hit: 12 0.58 1.03 2
+  [PASS] natural patches, strictly isolated ones: 796 109
+  [PASS] the deepest strictly isolated one: 109 70.1
+  [PASS] loosely isolated ones that stand out more: 75.47 76.0 96.4
+  [PASS] strictly isolated ones from 60 K: 6 109
+  [PASS] our cloud in Figure 3: 6,500 72.89
+  [PASS] the look-alike, first pass: 04:41 51.9 13,700
+  [PASS] second pass: 06:24 69.6 10,200
+  [PASS] its distance from ground zero, km: 891.2
+  [PASS] humidity and cloud cover in ERA5 at our cloud, highest at the look-alike: 0.5950 0.008 1.128 0.859
+  [PASS] our own scene, clear parts of 100: 80.10
+  [PASS] the scene of the day before, clear parts of 100: 37.4
+Section 5.4: ozone (Test 4)
+  [PASS] the largest signal to be expected, in Dobson units: 1.14
+  [PASS] difference on 17 October, change from day to day, ratio: 9.72 6.46 1.40
+  [PASS] the same in Table 1: 9.72 6.46
+Section 6: the verdict
+  [PASS] our cloud lies in the predicted area: yes
+  [PASS] factors for the dry air, the strip and the image before the explosion: 2.50 0.60 1.90
+  [PASS] verdict: supported
+  [PASS] not confirmed, for both reasons: yes
+  [PASS] weaker with one case in ten instead of three: 3.86
+  [PASS] weaker in moist air, and with loose isolation: 4.02 3.70
+  [PASS] verdict with any one of the four choices: yes
+  [PASS] verdict with any two of them: yes
+  [PASS] the two worst of the other choices: yes
+  [PASS] least favourable values with these two: yes
+  [PASS] so many times more natural clouds undo the verdict: 12.2
+  [PASS] verdict without the image, and without the humidity: yes
+  [PASS] verdict with HIRS as written: a natural cloud is likelier: yes
+  [PASS] verdict with the corrected limit: supported
+  [PASS] verdict if a similar cloud had been there: undetermined
+Sections 7 and 8: other clouds in the image, and the air
+  [PASS] next spots of 285 K or less, km: 153.3
+  [PASS] next cloud of 270 K or less, km and direction: 317.4 south
+  [PASS] next cloud as cold as ours, km and direction: 564.0 east-southeast
+  [PASS] humidity at the look-alike and at the cloud of the day before is above the limit: yes
+  [PASS] scan lines and samples of the cloud: 8 23
+  [PASS] the second channel shows it too: yes
+  [PASS] air from 12 to 18 km, coldest and warmest: 210.4 217.4
+Table 1: times and results
+  [PASS] all rules were on GitHub before the data were opened: yes
+  [PASS] 1. Wind: 08:04:40 08:12:13 passed
+  [PASS] 1. Humidity: 14:25:41 14:26:03 passed
+  [PASS] 2. NOAA-6, public record, only the times: 08:28:29 08:31:09
+  [PASS] 2. NOAA-6, sounder: 08:46:20 08:46:22 failed
+  [PASS] 2. NOAA-6, version 7 of it: 09:25:46 09:25:55 unclear
+  [PASS] 2. NOAA-6, original: 10:20:20 17:39:37 passed
+  [PASS] 3. Natural clouds: 08:04:40 14:18:05 not passed
+  [PASS] 3. Other satellites, only the times: 08:58:40 09:00:17
+  [PASS] 4. Ozone: 08:21:45 08:21:53 no result
+  [PASS] 5. Records of the time: 08:04:40 08:05:23 passed
+  [PASS] hours between the rule for the original recording and its opening: 7.3
+  [PASS] three tests are passed, one is not, one has no result: yes
+README.md
+  [PASS] 10 numbers of the result stand in the paper as well: yes
+Details in data/README.md
+  [PASS] every file is described, with the right number of rows: yes
+  [PASS] place of Los Alamos, km from Gupta's: 9.3
+  [PASS] times in the records: yes
+  [PASS] the soldier's time, minutes too early: 30.49
+  [PASS] samples over America, km: 11.28 13.11 19.20
+  [PASS] all corrections, km east and north: 42.7 8.2
+  [PASS] other choices in the fit, km: 6.7
+  [PASS] height where the air has 225.6 K, km: 9.40
+  [PASS] the natural cloud of 15 October, km from ground zero: 185.0
+  [PASS] air from 11 km, released at once, after ten minutes, without vertical wind: 1.484 1.648 1.519
+  [PASS] a cloud from 8.5 to 15.5 km: 20.2 218.4
+  [PASS] a cloud from 10 to 18 km: 20.8 214.4
+  [PASS] direction from the place of the air from 8 km to that from 12 km: 100.2
+  [PASS] balloon winds, and their difference from ERA5 to the east and north in m/s: yes
+  [PASS] natural clouds where ERA5 has as little cloud as at ours: 110 484
+  [PASS] the lowest air: 30.0 west-northwest
+  [PASS] samples of the recording in the area: 1,628
+  [PASS] samples around the later place, coldest and warmest: 44 284.48 289.2
+  [PASS] all paths clear for 7 to 12 and for 5 to 18 km: yes
+  [PASS] no cold patch in the area with the recording moved: yes
+  [PASS] the nearest natural cloud, square km, contrast, km outside the area: 8,200 40.9 108.2
+  [PASS] the next one, with its coldest reading: 17,700 48.9 228.8 205.2
+  [PASS] closest that the wind brings them, km: 283.9 397.6
+  [PASS] clear paths in the public record: 98.1
+  [PASS] public record against the recording: 0.984 0.02
+  [PASS] views of HIRS in the first pass that count as a cloud like ours, coldest ground around them: 2 274
+  [PASS] natural clouds that pass this test, with range: 24.2 16.4 32.1
+  [PASS] without the damaged file: 16 1,602
+  [PASS] passes used: 149
+  [PASS] days with hits, hits below 50 K: 15 11
+  [PASS] the deep hit of 1981, square km: 1,000
+  [PASS] between the two deep hits, km: 22.4
+  [PASS] the look-alike in the images here, square km and K: 13,500 52.20 10,400 69.64
+  [PASS] loosely isolated hits at ground zero: 4
+  [PASS] our own scene word by word: 81.3
+  [PASS] hits and imagined tests by year: 8 558 5 566 3 480
+  [PASS] in any sky: 17 2,268
+  [PASS] deepest hit of the afternoon satellites, K: 63.54
+  [PASS] the predicted area for ozone, square km: 637,669.4
+  [PASS] its middle: 37.46 109.74
+  [PASS] largest signals for both areas, Dobson units: 0.86 1.14
+  [PASS] the other days, units: 30 0.68 5
+  [PASS] the area for debris at 12 to 18 km, units: 6.90 4.03 9.39
+  [PASS] predicted area of the real test, square km: 21,600
+  [PASS] its inner part: 7,700
+  [PASS] our cloud lies in the inner part: yes
+
+ALL 185 CHECKS PASSED

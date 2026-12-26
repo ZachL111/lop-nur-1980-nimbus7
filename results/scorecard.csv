@@ -1,6 +1,0 @@
-test,name,result,"result with the rule exactly as first written, if it differs",key number,file
-1,Air: wind and moisture,PASS,,"of the heights from 8 to 11 km, 11 km fits best: its air ends 34 km (1.5 sigma) from the cloud; at most 68 % humidity over ice, limit 74 %","results/test1_wind.json, results/test1_moisture.json"
-2,Image before the test (NOAA-6),PASS,,"100 % of the search area seen at 02:57 UTC, 0 cold patches",results/test2_orbits.json
-3,How often nature fools us,UNCLEAR,,"16 hits in 1604 trials, 1.0 % (95 % limit 1.8 %); 2 of the hits are 60 K deep or more, and the rule allows none",results/test3_placebo.json
-4,Ozone downwind,NEUTRAL,,+9.7 DU against a noise of 6.5 DU (1.4 sigma),results/test4_ozone.json
-5,Records of the time,PASS,,a news story of 18 October puts the main cloud at 9.1 to 12.2 km; the lowest aircraft sample is from 11.3 km,results/test5_records.json

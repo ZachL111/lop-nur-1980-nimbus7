@@ -1,0 +1,15 @@
+choice,isolation,tests,hits,hits_from_60_k,deepest_k
+main count,strict,1549,13,3,69.4
+main count,loose,1549,43,7,69.4
+usual clear: 75th percentile,strict,1598,13,3,69.4
+usual clear: 95th percentile,strict,1367,12,3,69.4
+4 neighbours,strict,1552,9,0,49.6
+centre = coldest cell,strict,1549,16,3,69.4
+ring: unobserved cells left out,strict,1549,13,3,69.4
+height shift h x tan without ground height,strict,1546,14,3,69.4
+only trials with all wind files,strict,1119,9,3,69.4
+only strict patches set aside,strict,1517,12,3,69.4
+damaged orbit 9923 included,strict,1548,13,3,69.4
+average of samples in a cell,strict,1548,14,0,56.6
+"no terrain fit of the single pass (limb roll, mean offsets)",strict,1543,14,2,69.4
+grid shifted by half a cell,strict,1549,16,3,67.9

@@ -1,0 +1,11 @@
+test,rules_on_github,data_opened,result_committed,commit_of_rules,commit_of_result
+1. The air: wind,08:04:40,08:12:13,08:13:26,0dc17b7,7d413f5
+1. The air: humidity,14:25:41,14:26:03,14:26:36,1ed30a6,9517d86
+2. Before the test: public record,08:28:29,08:31:09,08:34:00,2b9a826,2ddbddd
+2. Before the test: sounder,08:46:20,08:46:22,08:48:23,9ff70c2,9983256
+"2. Before the test: public record, version 7",09:25:46,09:25:55,09:31:24,6870cd2,b47dbfb
+2. Before the test: original recording,10:20:20,17:39:37,17:46:02,27b6003,5ed896c
+3. Natural clouds,08:04:40,14:18:05,14:25:39,0dc17b7,1ed30a6
+3. Natural clouds: other satellites,08:58:40,09:00:17,09:47:46,26a5072,f992647
+4. Ozone,08:21:45,08:21:53,08:22:57,f793674,4e29e55
+5. Records of the time,08:04:40,08:05:23,09:31:24,0dc17b7,b47dbfb

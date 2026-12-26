@@ -1,0 +1,11 @@
+version,lat,lon,note
+in the file,40.1411,91.1901,positions as NASA's file gives them
+first,40.1666,91.2929,"wrong: timing inside the lines, slanted view of high ground and sunlit slopes left out"
+second,40.2176,91.5524,wrong: took positions drawn as straight lines for computed ones
+used,40.2138,91.6934,all corrections
+other fit,40.2107,91.7080,"ground out to 1,000 km"
+other fit,40.2107,91.7173,seen more than 55 degrees from vertical
+other fit,40.2147,91.6554,seen less than 55 degrees from vertical
+other fit,40.1540,91.6850,without sunlit slopes
+"used, top at 10 km",40.2168,91.3616,moved toward the satellite for a top at 10 km
+"separate session, top at 10 km",40.2332,91.2900,own decoder and own corrections
