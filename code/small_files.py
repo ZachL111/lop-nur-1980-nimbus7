@@ -13,7 +13,9 @@ import pathlib
 import sys
 
 import numpy as np
+from scipy.ndimage import gaussian_filter
 
+import lookalikes
 import patches
 import placebo
 import plain_areas
@@ -200,10 +202,17 @@ def trials(out):
         if k in ends:
             for t in plain_areas.by_the_words((str(f), ends[k], plist.get(k, []), own.get(k, []))):
                 words[t["orbit"], t["site"]] = t
+    plain_areas.winds.predicted_area = plain_areas.SMOOTHED                       # back to the areas of the program, for the slant of the view
+    plain_areas.winds.gaussian_filter = gaussian_filter
+    slant = {}
+    for f in sorted((DER / "passes").glob("*.npz")):
+        if int(f.stem) in ends:
+            q = {s: np.array(r[1:]) for s, r in ends[int(f.stem)].items()}
+            slant.update({key: view for key, view, _ in lookalikes.trial_views((str(f), q))})
     rows = []
     for t in ours:
         w = words[int(t["orbit"]), t["site"]]
-        rows.append(dict(orbit=t["orbit"], time_utc=t["time"], place=int(t["site"][1:]), view_deg=f"{w['view']:.2f}", area_km2=f"{float(t['area_km2']):.0f}", seen=t["seen"], clear=t["clear"], clear_loose=t["clear_loose"],
+        rows.append(dict(orbit=t["orbit"], time_utc=t["time"], place=int(t["site"][1:]), view_deg=f"{slant[int(t['orbit']), t['site']]:.3f}", area_km2=f"{float(t['area_km2']):.0f}", seen=t["seen"], clear=t["clear"], clear_loose=t["clear_loose"],
                          strict_k=f"{float(t['strict']):.2f}", loose_k=f"{float(t['loose']):.2f}", words_seen=f"{w['seen']:.4f}", words_clear=f"{w['clear']:.4f}", words_strict_k=f"{w['strict']:.2f}"))
     table(out / "imagined_tests.csv", rows)
     other = [dict(satellite=r["set"].split("_")[0], node=dict(asc="northward", des="southward")[r["set"].split("_")[1]], **r) for r in csv.DictReader(open(RES / "extra_avhrr.csv"))]
