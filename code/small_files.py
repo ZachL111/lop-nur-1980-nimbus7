@@ -277,6 +277,25 @@ def records(out):
     table(out / "nimbus7_passes.csv", rows)
 
 
+def drawing(out):
+    """Two tables from which the figures are drawn: where the wind carries air from ground zero, and the outline of the area for the NOAA-6 image."""
+    import contourpy
+    rows = [dict(start_km=f"{q['release_km']:.1f}", end_km=f"{q['end_km']:.2f}", lat=f"{q['lat']:.4f}", lon=f"{q['lon']:.4f}", east_of_cloud_km=f"{q['miss_east']:.1f}", north_of_cloud_km=f"{q['miss_north']:.1f}",
+                 distance_km=f"{q['miss_km']:.1f}", distance_in_expected_errors=f"{q['sigma']:.2f}") for q in load("test1_wind")["heights"]]
+    table(out / "drift_by_height.csv", rows)
+    cells = next(p for p in load("test2_orbits")["passes"] if p["pass_time"] == "02:57")["areas"]["corrected"]["cells"]
+    m = np.zeros(patches.GLAT.shape)
+    m[tuple(np.array(cells).T)] = 1
+    lines = contourpy.contour_generator(patches.X, patches.Y, m).lines(0.5)
+    x, y = max(lines, key=len).T
+    r = np.maximum(np.hypot(x, y), 1e-9)                                     # from the grid back to latitude and longitude
+    c, p0 = 2 * np.arcsin(r / (2 * thir.R_EARTH)), np.radians(patches.LAT_C)
+    lat = np.degrees(np.arcsin(np.cos(c) * np.sin(p0) + y * np.sin(c) * np.cos(p0) / r))
+    lon = patches.LON_C + np.degrees(np.arctan2(x * np.sin(c), r * np.cos(p0) * np.cos(c) - y * np.sin(p0) * np.sin(c)))
+    print("closed outlines:", len(lines))
+    table(out / "search_area.csv", [dict(lon=f"{a:.4f}", lat=f"{b:.4f}") for a, b in zip(lon, lat)])
+
+
 def recount(out):
     """The second count of Test 3, by a session that wrote its own programs and fixed its own choices before it counted: the main count and
     the same count with one choice changed at a time."""
@@ -307,6 +326,6 @@ def cloud_places(out):
 if __name__ == "__main__":
     folder = pathlib.Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
-    for step in (nimbus7, era5, noaa6, hirs, natural, ozone, records, recount, cloud_places, trials):
+    for step in (nimbus7, era5, noaa6, hirs, natural, ozone, records, drawing, recount, cloud_places, trials):
         if len(sys.argv) < 3 or step.__name__ in sys.argv[2:]:
             step(folder)
