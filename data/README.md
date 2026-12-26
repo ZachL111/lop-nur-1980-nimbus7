@@ -8,7 +8,7 @@ The paper and this page call it the record. It holds
 - [the log](https://github.com/ZachL111/lop-nur-1980-nimbus7/blob/e6f6f1331392a01bf408ce853cc292dcdcb93568/DECISIONS.md) of all steps and mistakes,
 - [the points of the separate sessions](https://github.com/ZachL111/lop-nur-1980-nimbus7/blob/e6f6f1331392a01bf408ce853cc292dcdcb93568/REVIEW.md) with our answers,
 - [all programs](https://github.com/ZachL111/lop-nur-1980-nimbus7/tree/e6f6f1331392a01bf408ce853cc292dcdcb93568/code), among them `small_files.py`, which wrote the files here, and `small_pictures.py`, which drew the pictures in `figures/`,
-- [the list of all original files](https://github.com/ZachL111/lop-nur-1980-nimbus7/blob/e6f6f1331392a01bf408ce853cc292dcdcb93568/data/manifest/downloads.tsv) with address, size and checksum.
+- [the list of the original files](https://github.com/ZachL111/lop-nur-1980-nimbus7/blob/e6f6f1331392a01bf408ce853cc292dcdcb93568/data/manifest/downloads.tsv) with address, size and checksum.
 
 The data were read on 24 December 2026. Times are Universal Time, positions degrees north and east,
 heights km above sea level. Most arrays in the `.npz` files hold whole numbers, and the end of a name gives
@@ -79,15 +79,16 @@ of 02:57 in averages over nine cells. The sounder HIRS measured at 11.1 micromet
 following before.
 
 - They decoded the THIR files, corrected the timing and the positions of the samples and fitted the
-  pointing to a terrain map.
+  pointing to a map of ground heights and lakes.
 - They read both channels of the cloud together (217.2 K) and tried this method on artificial clouds.
 - They worked out the predicted area of every imagined test, how much of it is seen and clear, and
   the strongest patch in it. `verify.py` repeats this only for the real test.
 - They took the humidity at the natural clouds and on clear days from ERA5.
 - They worked out the contrasts of the sounder views and the two areas for the ozone.
 
-Another program in the record compares the larger extracts with the originals. All 46 comparisons
-agree.
+Another program in the record compares the extracts of the images, of the air and of the ozone with the
+originals. All 46 comparisons agree. It does not cover the ground heights, the balloon winds and what our
+programs worked out, such as the natural patches, the humidity samples and the clouds one pass earlier.
 
 ## Numbers of the paper that the program cannot check
 
@@ -130,9 +131,10 @@ agree.
   NOAA's open access terms.
 - **Weather balloons**: Integrated Global Radiosonde Archive, version 2, NOAA,
   [doi:10.7289/V5X63K0Q](https://doi.org/10.7289/V5X63K0Q). Free to use.
-- **Height of the ground**: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). They ask for this credit:
-  global ETOPO1 terrain data by the U.S. National Oceanic and Atmospheric Administration, SRTM and GMTED2010
-  terrain data courtesy of the U.S. Geological Survey.
+- **Height of the ground**: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), averaged to a grid of
+  0.04 degree. They ask for this credit: global ETOPO1 terrain data by the U.S. National Oceanic and Atmospheric
+  Administration, SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey. The lakes for the fit
+  are from [Natural Earth](https://www.naturalearthdata.com), in the public domain.
 - **Records**: the texts are not copied here. Each row of `records.csv` has the link to its source. The
   places in `air_bursts.csv` are from [Gupta 1995](https://doi.org/10.1080/08929889508426423), Table 2.
 
@@ -232,7 +234,8 @@ Test 3:
 - One file, orbit 9923 of 11 October 1980, is damaged and reads 20 K too cold (record). A separate session
   found this, we had not. Without this file there are 16 hits in 1,602 imagined tests.
 - Of the 155 files 147 had never been opened before, and six have a gap over the region, one of them the
-  pass before ours (record). The other 149 are used.
+  pass before ours (record). The other 149 are used. Of these 137 could be fitted to the ground heights on
+  their own, and 12 use the middle value of all (record).
 - The 16 hits fall on 15 days. Two of them are the same cloud in two passes, and 11 are less than 50 K
   colder than their surroundings. The deep hit of 4 October 1981 covers only 1,000 square kilometres. The
   two deep hits lie 22 km apart.
@@ -273,9 +276,11 @@ The verdict and the missing sources:
 - To weigh the place of the cloud by the heights that its temperature allows would help the claim. It does
   not count.
 - If the missing sources and NOAA-6 disagree, the result that is worse for the claim counts.
-- The Japanese agency has scanned the films of GMS-1 from April 1978 to March 1981. By
-  [one account](https://thespacereview.com/article/4412/2) the American military had no working weather
-  satellite between August 1980 and December 1982. The
-  [colour scanner](https://doi.org/10.5067/NIMBUS-7/CZCS/L1A/DATA/2) of Nimbus 7 did not look that far to the side.
+- EUMETSAT gives the original recording of the first NOAA-6 pass to registered users.
+- The Japanese agency has scanned the films of GMS-1 from April 1978 to March 1981 and gives the pictures out
+  on request. By [one account](https://thespacereview.com/article/4412/2) the American military had no working
+  weather satellite between August 1980 and December 1982. The
+  [colour scanner](https://doi.org/10.5067/NIMBUS-7/CZCS/L1A/DATA/2) of Nimbus 7 did not look that far to the
+  side.
 - The four sessions that repeated a part of the work did the reading of the image, the count of natural
   clouds, the humidity, and the image before the explosion. No other session has read the present text.

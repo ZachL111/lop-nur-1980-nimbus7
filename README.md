@@ -37,9 +37,11 @@ These points weaken the claim or leave it open:
 - A natural cloud of 28 October 1979 looks much like ours, so its look alone cannot tell what our cloud is. A
   weaker natural cloud passed nearly the same place on the day before the test.
 - How often a test cloud can still be seen after two hours has never been measured. We suppose three cases in
-  ten. This choice and three others matter most. With one of the four made less favourable the claim is still
-  supported. With two of them the question is undetermined, and with the least favourable values of all a
-  natural cloud is the likelier explanation.
+  ten, and with one in ten the evidence is about four times weaker. Three other points could cost as much. We
+  looked at images of four Chinese tests, and only this one showed a clear candidate. The air may have been
+  moist after all. And with a looser definition of an isolated cloud there are more natural ones. With any one
+  of these four the claim is still supported. With two of them the question is undetermined, and with the least
+  favourable values of all a natural cloud is the likelier explanation.
 - The rule for a second instrument was faulty and counted warm desert as cloud. This left the question
   undetermined until the original recording of the earlier image came.
 - The satellite that took the earlier image had passed once before, at 01:17. Of the area that matters in that
@@ -94,10 +96,11 @@ python3 -m venv .venv
 ```
 
 The program reads only the files in `data/`, compares the numbers with the values printed in the paper and
-takes a few seconds. It finds the cold patches again, follows the air both ways and counts the hits. The
-corrected positions of the samples and the predicted areas of the imagined tests come from the full programs
-in the record. [data/README.md](data/README.md) lists the numbers that it cannot check. Expected output is
-recorded in [verification.txt](verification.txt).
+takes a few seconds. We ran it on one computer, a Mac with an Apple chip, with Python 3.9 and 3.12. It
+finds the cold patches again, follows the air both ways and counts the hits. The corrected positions of the
+samples and the predicted areas of the imagined tests come from the full programs in the record.
+[data/README.md](data/README.md) lists the numbers that it cannot check. Expected output is recorded in
+[verification.txt](verification.txt).
 
 ## Status and disclosure
 
