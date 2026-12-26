@@ -61,7 +61,8 @@ Section 5.1: the strip beyond ground zero (Test 1)
   [PASS] its far end on 14 and 17 October, K: yes
   [PASS] its near part, 10 to 50 km from ground zero, on the 16th and on the 14th and 17th, K: 2.98 1.06 2.54
   [PASS] other clear images that show one as strong, and their number: 2 83
-  [PASS] both seen at least as much from the side: yes
+  [PASS] clear images seen more than 60 degrees from the vertical: 21
+  [PASS] both strong ones are among them, and ours was seen like this: yes
   [PASS] low debris that the wind of ERA5 brings there, parts of 1,000: 93.2
   [PASS] factor by the rule: 0.60
 Section 5.2: images before the explosion (Test 2)
@@ -147,8 +148,10 @@ Sections 7 and 8: other clouds in the image, and the air
   [PASS] next cloud as cold as ours, km and direction: 564.0 east-southeast
   [PASS] days in October 1980 with natural clouds within 100 km of the place of ours: 1 7 15
   [PASS] days in October 1980 with natural clouds within 100 km of the place of ours: 1 7 15
-  [PASS] the first one: isolation, contrast, km from the place of ours: strict 54.3 36.3
-  [PASS] the second one: loose 61.54 67.0
+  [PASS] the first one: isolation and contrast: strict 54.3
+  [PASS] km from the place of ours: 36.3
+  [PASS] the second one: isolation and contrast: loose 61.54
+  [PASS] km from the place of ours: 67.0
   [PASS] it lies in the area of a test at ground zero: yes
   [PASS] the third one is that of Section 3.2: yes
   [PASS] humidity at the look-alike and these three is above the limit, on 1 October by less than 0.05: yes
@@ -230,4 +233,4 @@ Details in data/README.md
   [PASS] its inner part: 7,700
   [PASS] our cloud lies in the inner part: yes
 
-ALL 214 CHECKS PASSED
+ALL 217 CHECKS PASSED

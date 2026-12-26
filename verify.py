@@ -605,8 +605,11 @@ def test_1_strip(cloud, air, images):
     check("other clear images that show one as strong, and their number", (len(strong), len(others)),
           "only [2] of [83] other clear images show one as strong")
     view = next(float(r["view_deg"]) for r in table("strip_on_other_days.csv") if r["time_utc"][:10] == "1980-10-16")
-    check("both seen at least as much from the side", all(float(r["view_deg"]) >= view for r in strong),
-          "both under a view as slanted as ours")
+    steep = [r for r in others if float(r["view_deg"]) > 60]
+    check("clear images seen more than 60 degrees from the vertical", len(steep),
+          "both among the [21] seen more than 60 degrees from the vertical")
+    check("both strong ones are among them, and ours was seen like this", all(r in steep for r in strong) and view > 60,
+          "more than 60 degrees from the vertical, as ours was")
     # 20,000 pieces of low debris, from the ground (0.85 km) to 5 km, with the expected errors, as the slanted view shows them
     rng, low = np.random.default_rng(1105), 0.846
     h, levels = rng.uniform(low, 5, 20000), np.arange(low, 5.001, 0.1)
@@ -992,13 +995,14 @@ def sections_7_and_8(cloud, air, images, eve, humidity, natural):
         check("days in October 1980 with natural clouds within 100 km of the place of ours", days,
               "stood near the same place on [1], [7] and [15] October 1980", page=page)
     says = [(p["isolation"], float(p["colder_k"]), km) for p, (_, km) in zip(found, near)]
-    check("the first one: isolation, contrast, km from the place of ours", says[0],
-          "On 1 October a [strict]ly isolated one, [54] K colder than its surroundings, "
-          "stood [36] km from where ours was on the 16th")
-    check("the second one", says[1], "On 7 October a [loose]ly isolated one of [62] K stood [67] km from it")
+    check("the first one: isolation and contrast", says[0][:2],
+          "On 1 October a [strict]ly isolated one, [54] K colder than its surroundings")
+    check("km from the place of ours", says[0][2], "stood about [40] km from where ours was on the 16th", within=5)
+    check("the second one: isolation and contrast", says[1][:2], "On 7 October a [loose]ly isolated one of [62] K")
+    check("km from the place of ours", says[1][2], "of 62 K stood about [65] km from it", within=5)
     check("it lies in the area of a test at ground zero",
           any((r["orbit"], r["place"], r["loose_k"]) == (found[1]["orbit"], "0", found[1]["colder_k"]) for r in natural.every),
-          "stood 67 km from it, where a test cloud would have been")
+          "stood about 65 km from it, where a test cloud would have been")
     check("the third one is that of Section 3.2", abs(near[2][1] - distance(*cloud.patch.place, *eve.place)[0]) < 1,
           "The third is the cloud of the day before")
     twin = [humidity_at(humidity.clouds, "1979-10-28", float(r["colder_k"]))[0] for r in natural.twin]

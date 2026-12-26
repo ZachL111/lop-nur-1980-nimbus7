@@ -192,8 +192,8 @@ Earlier cases:
 - The [report on the French test of 1970](https://ntrs.nasa.gov/citations/19760003846) says that Nimbus 4
   passed directly over the bomb cloud about three hours after the explosion, and "We believe the semicircular
   cloud is the nuclear bomb cloud." (page 50, source). A white square in the printed picture is about 200 km
-  wide. With it as the scale we measure 110 to 150 km for the length of the arc, by where one draws the edge.
-  Our cloud is about 150 km long (record). The grey tones have no scale, so the picture does not say how cold
+  wide. With it as the scale the arc is 110 to 150 km across, by where one draws the edge. Ours is about 150 km
+  long (record), but one of its samples is 43 km wide, so the two lengths cannot be compared closely. The grey tones have no scale, so the picture does not say how cold
   that cloud was.
 - Of the larger tests of those years the report says that the clouds were lost in the natural variability of
   the ozone field. Asked for the reason, Krueger said that the satellite did not pass over a cloud when they
@@ -299,7 +299,8 @@ Test 3:
   colder than their surroundings. The deep hit of 4 October 1981 covers only 1,000 square kilometres. The
   two deep hits lie 22 km apart as the images show them.
 - Three natural clouds of October 1980 lay within 100 km of the place of ours, with the slanted view of all
-  corrected for a top at 9.5 km: 36 km away on the 1st, 67 km on the 7th and 29 km on the 15th. In October 1979
+  corrected for a top at 9.5 km: 36 km away on the 1st, 67 km on the 7th and 29 km on the 15th. The paper rounds
+  the first two, because the distances change by some kilometres with the assumed height. In October 1979
   and 1981 there was only one, 59 km away on 30 October 1981, loosely isolated and with 44 K. All four are among
   the 796 patches of Test 3. The coldest single sample of the cloud of 7 October reads 248 K (original files),
   2 K less than its coldest cell on the grid.
@@ -358,4 +359,4 @@ The verdict and the missing sources:
   from the original files. It found the time, the temperature and the place of the cloud again, the latter to
   within 8 km, and 16 hits in 1,583 imagined tests, two of them deep. 9 of these hits and one of the deep ones
   are also ours. No result changed, but it named eleven points to correct, and the present text has the
-  corrections. No other session has read it since.
+  corrections. The same session then checked the corrected text once more.
